@@ -68,14 +68,20 @@ struct TodayView: View {
             if phase == .active { today = Day.today() }
         }
         #if DEBUG
-        .onAppear { if DemoLaunch.openNew { showingNewTask = true } }
+        .task {
+            try? await Task.sleep(for: .milliseconds(600))
+            if DemoLaunch.openNew { showingNewTask = true }
+            if DemoLaunch.openDetail, let first = model.tasks.first(where: { !$0.isDone }) { model.path = [first.id] }
+        }
         #endif
     }
 
     // MARK: Header: date, progress, filter
 
     private var header: some View {
+        // In a section header (not a row) so nothing is clipped and it lines up with the section titles.
         Section {
+        } header: {
             VStack(alignment: .leading, spacing: 12) {
                 Text(Day.long(today))
                     .font(.subheadline)
@@ -100,10 +106,10 @@ struct TodayView: View {
                 .pickerStyle(.segmented)
                 .onChange(of: filter) { _, f in announceFilter(f) }
             }
-            .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 0, leading: 4, bottom: 4, trailing: 4))
+            .textCase(nil)
+            .foregroundStyle(Color.primary)
+            .padding(.bottom, 4)
         }
-        .listSectionSpacing(8)
     }
 
     // MARK: Sections

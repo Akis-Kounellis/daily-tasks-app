@@ -11,6 +11,9 @@ xcrun simctl boot "$SIM" || true
 xcrun simctl bootstatus "$SIM" -b
 xcrun simctl status_bar booted override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 xcrun simctl install booted "$APP"
+# Skip the keyboard's first-use tips so they don't cover the New Task sheet.
+xcrun simctl spawn booted defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
+xcrun simctl spawn booted defaults write com.apple.keyboard.preferences DidShowGestureKeyboardIntroduction -bool true || true
 OUT=../shots/ios; mkdir -p "$OUT"
 BID=com.akiskounellis.dailytasks
 shot() {
@@ -18,7 +21,7 @@ shot() {
   xcrun simctl ui booted appearance "$appearance"
   xcrun simctl terminate booted $BID 2>/dev/null || true
   xcrun simctl launch booted $BID "$@" >/dev/null
-  sleep 6
+  sleep 8
   xcrun simctl io booted screenshot "$OUT/$name.png" >/dev/null
   echo "saved $name"
 }

@@ -25,6 +25,9 @@ jobs:
         run: ./gradlew --no-daemon testDebugUnitTest
       - name: Lint
         run: ./gradlew --no-daemon lintDebug
+      - name: Print lint findings
+        if: always()
+        run: cat app/build/reports/lint-results.txt || true
       - name: Build debug APK and unsigned release bundle
         run: ./gradlew --no-daemon assembleDebug bundleRelease
       - name: Upload outputs

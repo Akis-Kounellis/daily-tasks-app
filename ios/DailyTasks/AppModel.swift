@@ -36,7 +36,6 @@ final class AppModel {
         load()
         #if DEBUG
         if DemoLaunch.demo { tasks = DemoLaunch.sampleTasks(); isDemo = true }
-        if DemoLaunch.openDetail, let first = tasks.first(where: { !$0.isDone }) { path = [first.id] }
         #endif
     }
 
