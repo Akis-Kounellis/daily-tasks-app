@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Tally — dark-mode refinement</title>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/m3.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/base.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/actions/actions.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
+  <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
+  <style>
+    body{margin:0;background:#EDE6E1}
+    a{color:#7A3319}
+    a:hover{color:#5C1A05}
+  </style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;padding:56px 64px 96px;display:flex;flex-direction:column;gap:48px;font-family:var(--md-ref-typeface-plain);color:#211A17;background:#EDE6E1">
+
+  <header style="display:flex;flex-direction:column;gap:12px;max-width:980px">
+    <div class="md-typescale-label-large" style="color:#52443E">Daily Tasks • Tally mascot • Dark-mode refinement • Not applied to the app</div>
+    <h1 class="md-typescale-display-small" style="margin:0">Making Tally read in the dark</h1>
+    <p class="md-typescale-body-large" style="margin:0;color:#52443E;text-wrap:pretty">Same character, same welcome layout and type; only Tally’s colour mapping and the backdrop behind it change. Every option uses approved 1c dark tokens from color-directions.json, assigned through M3 colour roles. Light mode is unchanged.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap" class="md-typescale-label-large">
+      <a href="#cur">Current</a><a href="#2a">2a Paper card</a><a href="#2b">2b Bright outline + halo</a><a href="#2c">2c Peach tonal</a><a href="#2d">2d Recommended</a>
+    </div>
+  </header>
+
+  <section data-screen-label="Dark options" style="display:flex;gap:32px;align-items:flex-start">
+    <sc-for list="{{ options }}" as="o" hint-placeholder-count="4">
+      <article id="{{ o.id }}" style="flex:none;width:426px;display:flex;flex-direction:column;gap:20px;padding:24px 16px 28px;box-sizing:border-box;border-radius:28px;background:#F7F1EC">
+        <div style="display:flex;flex-direction:column;gap:6px;padding:0 8px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span class="md-typescale-label-large" style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:14px;background:{{ o.badgeBg }};color:#FFFFFF">{{ o.badge }}</span>
+            <h2 class="md-typescale-title-large" style="margin:0">{{ o.name }}</h2>
+          </div>
+          <p class="md-typescale-body-medium" style="margin:0;color:#52443E;text-wrap:pretty">{{ o.what }}</p>
+        </div>
+
+        <div data-theme-key="dark" style="position:relative;flex:none;width:378px;height:820px;margin:0 8px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 6px #211A17, 0 16px 40px rgba(0,0,0,.18);display:flex;flex-direction:column">
+          <div aria-hidden="true" class="md-typescale-label-large" style="flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box">
+            <span>9:30</span>
+            <span style="display:flex;align-items:center;gap:4px">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+              <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
+            </span>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:0 4px 0 24px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <dc-import name="Mascot" kind="note" mood="idle" size="{{ 28 }}" palette="{{ o.palette }}" hint-size="28px,28px"></dc-import>
+              <span class="md-typescale-title-medium">Daily Tasks</span>
+            </div>
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" dc-props="{{ skipProps }}" hint-size="auto,48px">Skip</x-import>
+          </div>
+          <div aria-hidden="true" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+            <div style="position:relative;width:264px;height:264px;display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{ o.bHeavy }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:var(--md-sys-color-secondary-container);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+              </sc-if>
+              <sc-if value="{{ o.bQuiet }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:var(--md-sys-color-surface-container-high);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+              </sc-if>
+              <sc-if value="{{ o.bHighest }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:0;background:var(--md-sys-color-surface-container-highest);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+              </sc-if>
+              <sc-if value="{{ o.bHalo }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent) 0%, color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent) 55%, transparent 100%)"></div>
+              </sc-if>
+              <sc-if value="{{ o.bSoftHalo }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;inset:36px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 0%, transparent 100%)"></div>
+              </sc-if>
+              <div style="position:relative">
+                <dc-import name="Mascot" kind="note" mood="welcome" size="{{ 184 }}" palette="{{ o.palette }}" hint-size="184px,184px"></dc-import>
+              </div>
+            </div>
+          </div>
+          <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px">
+            <h1 class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance">Make room for what matters.</h1>
+            <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
+          </div>
+          <div style="flex:none;padding:0 24px 32px">
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" size="m" dc-props="{{ ctaProps }}" hint-size="100%,56px">Get started</x-import>
+          </div>
+        </div>
+
+        <div data-theme-key="dark" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 8px;padding:8px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+          <sc-for list="{{ states }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;background:var(--md-sys-color-surface-container-low)">
+              <dc-import name="Mascot" kind="note" mood="{{ s.mood }}" size="{{ 76 }}" palette="{{ o.palette }}" label="{{ s.alt }}" hint-size="76px,76px"></dc-import>
+              <span class="md-typescale-label-medium" style="padding-top:4px">{{ s.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div data-theme-key="dark" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:0 8px;padding:14px 20px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+          <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+              <dc-import name="Mascot" kind="note" mood="idle" size="{{ z.px }}" palette="{{ o.palette }}" hint-size="48px,48px"></dc-import>
+              <span class="md-typescale-label-small">{{ z.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 72px;margin:0 8px;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Dark-mode pair (needs 3:1)</span>
+          <span class="md-typescale-label-medium" style="padding:8px 6px;color:#52443E;background:#F1E9E4">Ratio</span>
+          <sc-for list="{{ o.contrast }}" as="c" hint-placeholder-count="5">
+            <span class="md-typescale-body-small" style="padding:6px 12px;border-top:1px solid #F1E9E4">{{ c.label }}</span>
+            <span class="md-typescale-body-small" style="padding:6px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums;color:{{ c.color }}">{{ c.v }}</span>
+          </sc-for>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;padding:0 8px">
+          <sc-for list="{{ o.notes }}" as="n" hint-placeholder-count="3">
+            <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty">{{ n }}</p>
+          </sc-for>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <section id="2d" data-screen-label="Recommended" style="width:1800px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px;padding:28px 32px 32px;border-radius:28px;background:#F7F1EC">
+    <div style="display:flex;flex-direction:column;gap:8px;max-width:1100px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="md-typescale-label-large" style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:14px;background:#7A3319;color:#FFFFFF">2d</span>
+        <h2 class="md-typescale-headline-medium" style="margin:0">Recommended: Paper card on a quiet stage</h2>
+      </div>
+      <p class="md-typescale-body-large" style="margin:0;text-wrap:pretty">2a’s light paper card, refined. In dark mode, Tally becomes the same peach notecard it is in light mode (on-primary-container in dark is the same peach as primary-container in light). It now has a thinner terracotta outline, deep-ink features, and terracotta arms and legs that stand out against the night surface. The heavy brown cookie is replaced by a quiet surface-container-high cookie with a faint terracotta glow behind the card, so Tally is the brightest object on screen.</p>
+    </div>
+
+    <div style="display:flex;gap:32px;align-items:flex-start">
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+        <span class="md-typescale-label-large" style="color:#52443E">Dark (refined)</span>
+        <div data-theme-key="dark" style="position:relative;flex:none;width:378px;height:820px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 6px #211A17, 0 16px 40px rgba(0,0,0,.18);display:flex;flex-direction:column">
+          <div aria-hidden="true" class="md-typescale-label-large" style="flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box">
+            <span>9:30</span>
+            <span style="display:flex;align-items:center;gap:4px">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+              <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
+            </span>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:0 4px 0 24px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <dc-import name="Mascot" kind="note" mood="idle" size="{{ 28 }}" palette="final" hint-size="28px,28px"></dc-import>
+              <span class="md-typescale-title-medium">Daily Tasks</span>
+            </div>
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" dc-props="{{ skipProps }}" hint-size="auto,48px">Skip</x-import>
+          </div>
+          <div aria-hidden="true" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+            <div style="position:relative;width:264px;height:264px;display:flex;align-items:center;justify-content:center">
+              <div style="position:absolute;inset:0;background:var(--md-sys-color-surface-container-high);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+              <div style="position:absolute;inset:36px;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 0%, transparent 100%)"></div>
+              <div style="position:relative">
+                <dc-import name="Mascot" kind="note" mood="welcome" size="{{ 184 }}" palette="final" hint-size="184px,184px"></dc-import>
+              </div>
+            </div>
+          </div>
+          <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px">
+            <h1 class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance">Make room for what matters.</h1>
+            <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
+          </div>
+          <div style="flex:none;padding:0 24px 32px">
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" size="m" dc-props="{{ ctaProps }}" hint-size="100%,56px">Get started</x-import>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;align-items:center">
+        <span class="md-typescale-label-large" style="color:#52443E">Light (unchanged, for reference)</span>
+        <div data-theme-key="light" style="position:relative;flex:none;width:378px;height:820px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 6px #211A17, 0 16px 40px rgba(0,0,0,.18);display:flex;flex-direction:column">
+          <div aria-hidden="true" class="md-typescale-label-large" style="flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box">
+            <span>9:30</span>
+            <span style="display:flex;align-items:center;gap:4px">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+              <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
+            </span>
+          </div>
+          <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:0 4px 0 24px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <dc-import name="Mascot" kind="note" mood="idle" size="{{ 28 }}" palette="role" hint-size="28px,28px"></dc-import>
+              <span class="md-typescale-title-medium">Daily Tasks</span>
+            </div>
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" dc-props="{{ skipProps }}" hint-size="auto,48px">Skip</x-import>
+          </div>
+          <div aria-hidden="true" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+            <div style="position:relative;width:264px;height:264px;display:flex;align-items:center;justify-content:center">
+              <div style="position:absolute;inset:0;background:var(--md-sys-color-secondary-container);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+              <div style="position:relative">
+                <dc-import name="Mascot" kind="note" mood="welcome" size="{{ 184 }}" palette="role" hint-size="184px,184px"></dc-import>
+              </div>
+            </div>
+          </div>
+          <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px">
+            <h1 class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance">Make room for what matters.</h1>
+            <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
+          </div>
+          <div style="flex:none;padding:0 24px 32px">
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" size="m" dc-props="{{ ctaProps }}" hint-size="100%,56px">Get started</x-import>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <h3 class="md-typescale-title-medium" style="margin:0">Emotional states (dark)</h3>
+        <div data-theme-key="dark" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+          <sc-for list="{{ states }}" as="s" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 8px 14px;border-radius:12px;background:var(--md-sys-color-surface-container-low)">
+              <dc-import name="Mascot" kind="note" mood="{{ s.mood }}" size="{{ 128 }}" palette="final" label="{{ s.alt }}" hint-size="128px,128px"></dc-import>
+              <span class="md-typescale-title-small" style="padding-top:6px">{{ s.label }}</span>
+              <span class="md-typescale-body-small" style="text-align:center;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">{{ s.copy }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <h3 class="md-typescale-title-medium" style="margin:8px 0 0">Small sizes</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div data-theme-key="dark" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:16px 20px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+            <sc-for list="{{ sizesFinal }}" as="z" hint-placeholder-count="5">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+                <dc-import name="Mascot" kind="note" mood="idle" size="{{ z.px }}" palette="final" hint-size="48px,48px"></dc-import>
+                <span class="md-typescale-label-small">{{ z.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div data-theme-key="light" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:16px 20px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+            <sc-for list="{{ sizesFinal }}" as="z" hint-placeholder-count="5">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+                <dc-import name="Mascot" kind="note" mood="idle" size="{{ z.px }}" palette="role" hint-size="48px,48px"></dc-import>
+                <span class="md-typescale-label-small">{{ z.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <h3 class="md-typescale-title-medium" style="margin:8px 0 0">Role mapping and contrast (dark)</h3>
+        <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.3fr) 80px;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Part</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Current dark</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Refined dark (2d)</span>
+          <span class="md-typescale-label-medium" style="padding:8px 6px;color:#52443E;background:#F1E9E4">2d ratio</span>
+          <sc-for list="{{ mapping }}" as="r" hint-placeholder-count="7">
+            <span class="md-typescale-body-small" style="padding:6px 12px;border-top:1px solid #F1E9E4">{{ r.part }}</span>
+            <span class="md-typescale-body-small" style="padding:6px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace);color:#52443E">{{ r.cur }}</span>
+            <span class="md-typescale-body-small" style="padding:6px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace)">{{ r.fin }}</span>
+            <span class="md-typescale-body-small" style="padding:6px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ r.ratio }}</span>
+          </sc-for>
+        </div>
+        <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">Ratios are calculated from the 1c dark tokens. The halo is decorative and isn’t used to separate anything, so the card-to-backdrop ratio is measured against the cookie colour itself. Welcome-screen text, buttons and focus ring are unchanged from the previous board.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rec" data-screen-label="Recommendation" style="width:1800px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:28px 32px;border-radius:28px;background:#F7F1EC">
+    <h2 class="md-typescale-headline-small" style="margin:0">Why <a href="#2d">2d</a></h2>
+    <sc-for list="{{ why }}" as="w" hint-placeholder-count="5">
+      <p class="md-typescale-body-large" style="margin:0;max-width:1100px;text-wrap:pretty">{{ w }}</p>
+    </sc-for>
+    <p class="md-typescale-body-medium" style="margin:0;color:#52443E">Not applied to Daily Tasks.dc.html. Mascot.dc.html gained an optional palette prop for this exploration; its default rendering is unchanged.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { T: null };
+  componentDidMount() {
+    fetch('color-directions.json').then(r => r.json()).then(T => this.setState({ T })).catch(() => {});
+    this.mo = new MutationObserver(() => this.applyThemes());
+    this.mo.observe(document.body, { childList: true, subtree: true });
+  }
+  componentWillUnmount() { this.mo && this.mo.disconnect(); }
+  componentDidUpdate() { this.applyThemes(); }
+  applyThemes() {
+    const T = this.state.T; if (!T || !T.C) return;
+    document.querySelectorAll('[data-theme-key]').forEach(el => {
+      const mode = el.dataset.themeKey, t = T.C[mode]; if (!t || el.dataset.themed === mode) return;
+      const all = { ...t, background: t.surface, 'on-background': t['on-surface'], 'surface-variant': t['surface-container-highest'], 'surface-tint': t.primary, 'surface-dim': t['surface-container-highest'], 'surface-bright': t['surface-container-lowest'], scrim: '#000000', shadow: '#000000' };
+      for (const k in all) el.style.setProperty('--md-sys-color-' + k, all[k]);
+      el.style.setProperty('--md-focus-ring-color', t.secondary);
+      el.style.colorScheme = mode; el.dataset.themed = mode;
+    });
+  }
+  lum(h) { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  cr(a, b) { const x = this.lum(a), y = this.lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  renderVals() {
+    const D = this.state.T && this.state.T.C && this.state.T.C.dark;
+    const r = (f, b) => D ? this.cr(D[f], D[b]) : 0;
+    const fmt = v => D ? v.toFixed(2) : '…';
+    // Role names mirror the Mascot palettes (card, outline, face, limbs, checkbox) and each option's backdrop.
+    const P = {
+      role: { card: 'primary-container', line: 'primary', face: 'on-primary-container', limb: 'primary', box: 'primary' },
+      paper: { card: 'on-primary-container', line: 'primary-container', face: 'on-primary', limb: 'primary', box: 'primary-container' },
+      outline: { card: 'primary-container', line: 'on-primary-container', face: 'on-primary-container', limb: 'on-primary-container', box: 'on-primary-container' },
+      peach: { card: 'primary', line: 'primary', face: 'on-primary', limb: 'primary', box: 'on-primary' },
+      final: { card: 'on-primary-container', line: 'primary', face: 'on-primary', limb: 'primary', box: 'primary-container' }
+    };
+    const pairs = (p, bd) => {
+      const m = P[p];
+      return [
+        ['Card fill vs backdrop', m.card, bd], ['Outline vs backdrop', m.line, bd], ['Face vs card', m.face, m.card],
+        ['Arms & legs vs surface', m.limb, 'surface'], ['Checkbox vs card', m.box, m.card]
+      ].map(([label, f, b]) => { const v = r(f, b); return { label, v: fmt(v) + (D ? (v >= 3 ? ' ✓' : ' ✗') : ''), color: !D || v >= 3 ? '#211A17' : '#93000A' }; });
+    };
+    const opt = (id, badge, name, palette, back, bd, what, notes) => ({
+      id, badge, name, palette, what, notes, badgeBg: id === 'cur' ? '#52443E' : '#211A17',
+      bHeavy: back === 'heavy', bQuiet: back === 'quiet', bHighest: back === 'highest', bHalo: back === 'halo', bSoftHalo: false,
+      contrast: pairs(palette, bd)
+    });
+    const options = [
+      opt('cur', 'Now', 'Current dark', 'role', 'heavy', 'secondary-container',
+        'Dark terracotta card (primary-container) with a peach outline, on a brown secondary-container cookie.',
+        ['The problem: the card fill is about 1:1 against the cookie, so only the thin outline separates Tally. The cookie itself is the heaviest, warmest shape on screen and pulls focus from the character.',
+         'Face and checklist sit on a dark card, so the expression reads as low-key.']),
+      opt('2a', '2a', 'Paper card', 'paper', 'quiet', 'surface-container-high',
+        'Invert the card to light peach paper with deep-ink features. The backdrop becomes a quiet surface-container-high cookie.',
+        ['Tally is now the brightest object on screen, and very close to its light-mode look.',
+         'The dark primary-container outline almost disappears against the night surface, so the card relies on its fill for its edge. That’s fine at large sizes, but softer at 24 dp.']),
+      opt('2b', '2b', 'Bright outline + halo', 'outline', 'halo', 'surface',
+        'Keep the dark card but draw it in bright peach (on-primary-container): outline, face, limbs and checks. The cookie is replaced by a soft terracotta halo.',
+        ['The most “night-mode” feel, like a chalk line drawing.',
+         'The card interior is still dark, so the character reads as an outline, not a solid shape. The halo is atmospheric but is the least editorial treatment here.']),
+      opt('2c', '2c', 'Peach tonal', 'peach', 'highest', 'surface-container-highest',
+        'A solid primary-peach card with on-primary ink features and checks, on a surface-container-highest cookie.',
+        ['Strong silhouette and the warmest presence of the options.',
+         'Tally turns terracotta-peach rather than paper, and the card no longer matches its light-mode identity. The solid fill also loses the “notecard” cue.'])
+    ];
+    const s = (mood, label, copy, alt) => ({ mood, label, copy, alt });
+    return {
+      options,
+      states: [
+        s('welcome', 'Welcome', 'Waves with one item ticked.', 'Tally waving hello'),
+        s('idle', 'Idle', 'Stands calmly, arms down.', 'Tally standing calmly'),
+        s('empty', 'Empty', 'Points to a plus beside two empty lines.', 'Tally pointing to a plus sign'),
+        s('done', 'All done', 'Both lines ticked, arms up.', 'Tally celebrating')
+      ],
+      sizes: [{ px: 64, label: '64' }, { px: 48, label: '48' }, { px: 32, label: '32' }, { px: 24, label: '24' }],
+      sizesFinal: [{ px: 96, label: '96' }, { px: 64, label: '64' }, { px: 48, label: '48' }, { px: 32, label: '32 · simple' }, { px: 24, label: '24 · simple' }],
+      skipProps: { style: { height: 48 } },
+      ctaProps: { style: { width: '100%' } },
+      mapping: [
+        { part: 'Card fill', cur: 'primary-container', fin: 'on-primary-container', ratio: fmt(r('on-primary-container', 'surface-container-high')) + ' vs backdrop' },
+        { part: 'Outline', cur: 'primary · 4', fin: 'primary · 3', ratio: fmt(r('primary', 'surface-container-high')) + ' vs backdrop' },
+        { part: 'Eyes & mouth', cur: 'on-primary-container', fin: 'on-primary', ratio: fmt(r('on-primary', 'on-primary-container')) + ' vs card' },
+        { part: 'Arms & legs', cur: 'primary · 5', fin: 'primary · 5.5', ratio: fmt(r('primary', 'surface')) + ' vs surface' },
+        { part: 'Checkbox', cur: 'primary on dark card', fin: 'primary-container on paper', ratio: fmt(r('primary-container', 'on-primary-container')) + ' vs card' },
+        { part: 'Clip', cur: 'tertiary', fin: 'tertiary', ratio: fmt(r('tertiary', 'surface-container-high')) + ' vs backdrop' },
+        { part: 'Backdrop', cur: 'secondary-container cookie', fin: 'surface-container-high cookie + primary 16% glow', ratio: fmt(r('surface-container-high', 'surface')) + ' vs surface' }
+      ],
+      why: [
+        'One Tally across themes. In dark mode the card uses on-primary-container, which is the same peach (#FFDBCE) as the light-mode card. Tally reads as the same paper notecard in both themes instead of turning into a different, darker character at night.',
+        'Clear hero hierarchy. The card is now about 12:1 against its backdrop (previously about 1:1), and the backdrop dropped from a heavy brown to a quiet surface-container-high. Tally is the brightest object on screen, while the headline and Get started keep their existing contrast.',
+        'Separation without noise. 2a’s near-invisible dark outline is swapped for a thinner terracotta primary line (3 dp), so the silhouette holds even at 24 dp. The single, faint glow sits inside the cookie; there are no extra rings, shadows or textures.',
+        'Expression reads at a glance. Deep-ink eyes and mouth on paper (about 12:1) make the welcome, empty and celebration states easy to tell apart, and the checklist marks stay crisp.',
+        'Why not the others: 2b makes Tally an outline drawing with a dark interior, which is softer and less editorial. 2c has a strong silhouette but changes Tally’s colour identity between themes.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<svg viewBox="0 0 120 120" width="{{ size }}" height="{{ size }}" role="{{ role }}" aria-label="{{ ariaLabel }}" aria-hidden="{{ ariaHidden }}" focusable="false" style="display:block;overflow:visible">
+  <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
+    <ellipse data-part="shadow" cx="60" cy="112" rx="30" ry="4" style="fill:var(--md-sys-color-on-surface);opacity:.1"></ellipse>
+  </sc-if>
+
+  <g data-part="rig">
+  <sc-if value="{{ isGeo }}" hint-placeholder-val="{{ false }}">
+    <g>
+      <path d="M60 36 L60 22" style="fill:none;stroke:var(--md-sys-color-primary);stroke-width:4;stroke-linecap:round"></path>
+      <circle cx="60" cy="16" r="7" style="fill:var(--md-sys-color-tertiary)"></circle>
+      <sc-if value="{{ armsDown }}" hint-placeholder-val="{{ false }}">
+        <path d="M24 74 L14 90 M96 74 L106 90" style="fill:none;stroke:var(--md-sys-color-primary);stroke-width:8;stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armWave }}" hint-placeholder-val="{{ false }}">
+        <path d="M24 74 L14 90 M96 70 L110 48" style="fill:none;stroke:var(--md-sys-color-primary);stroke-width:8;stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armPoint }}" hint-placeholder-val="{{ false }}">
+        <path d="M24 74 L14 90 M96 76 L112 70" style="fill:none;stroke:var(--md-sys-color-primary);stroke-width:8;stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armsUp }}" hint-placeholder-val="{{ false }}">
+        <path d="M24 68 L10 46 M96 68 L110 46" style="fill:none;stroke:var(--md-sys-color-primary);stroke-width:8;stroke-linecap:round"></path>
+      </sc-if>
+      <rect x="40" y="96" width="12" height="16" rx="6" style="fill:var(--md-sys-color-primary)"></rect>
+      <rect x="68" y="96" width="12" height="16" rx="6" style="fill:var(--md-sys-color-primary)"></rect>
+      <rect x="22" y="34" width="76" height="70" rx="26" style="fill:var(--md-sys-color-primary)"></rect>
+    </g>
+  </sc-if>
+
+  <sc-if value="{{ isOrg }}" hint-placeholder-val="{{ false }}">
+    <g>
+      <path d="M60 34 C60 26 61 22 63 17" style="fill:none;stroke:var(--md-sys-color-tertiary);stroke-width:3.5;stroke-linecap:round"></path>
+      <path d="{{ leafR }}" style="fill:var(--md-sys-color-tertiary)"></path>
+      <path d="{{ leafL }}" style="fill:var(--md-sys-color-tertiary)"></path>
+      <path d="M58 32 C84 30 102 54 100 79 C98 99 82 107 60 107 C36 107 20 98 20 79 C20 55 34 33 58 32 Z" style="fill:var(--md-sys-color-primary)"></path>
+      <sc-if value="{{ handsRest }}" hint-placeholder-val="{{ false }}">
+        <ellipse cx="22" cy="88" rx="7" ry="9" style="fill:var(--md-sys-color-primary)"></ellipse>
+        <ellipse cx="98" cy="88" rx="7" ry="9" style="fill:var(--md-sys-color-primary)"></ellipse>
+      </sc-if>
+      <sc-if value="{{ handWave }}" hint-placeholder-val="{{ false }}">
+        <ellipse cx="22" cy="88" rx="7" ry="9" style="fill:var(--md-sys-color-primary)"></ellipse>
+        <ellipse cx="102" cy="62" rx="7" ry="9" transform="rotate(-30 102 62)" style="fill:var(--md-sys-color-primary)"></ellipse>
+      </sc-if>
+      <sc-if value="{{ handsFront }}" hint-placeholder-val="{{ false }}">
+        <ellipse cx="50" cy="98" rx="8" ry="6" style="fill:var(--md-sys-color-primary);stroke:var(--md-sys-color-on-primary);stroke-width:2"></ellipse>
+        <ellipse cx="70" cy="98" rx="8" ry="6" style="fill:var(--md-sys-color-primary);stroke:var(--md-sys-color-on-primary);stroke-width:2"></ellipse>
+      </sc-if>
+      <sc-if value="{{ handsUp }}" hint-placeholder-val="{{ false }}">
+        <ellipse cx="18" cy="62" rx="7" ry="9" transform="rotate(30 18 62)" style="fill:var(--md-sys-color-primary)"></ellipse>
+        <ellipse cx="102" cy="62" rx="7" ry="9" transform="rotate(-30 102 62)" style="fill:var(--md-sys-color-primary)"></ellipse>
+      </sc-if>
+    </g>
+  </sc-if>
+
+  <sc-if value="{{ isNote }}" hint-placeholder-val="{{ false }}">
+    <g>
+      <sc-if value="{{ armsDown }}" hint-placeholder-val="{{ false }}">
+        <path data-part="arm-l" d="M28 70 L16 84" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+        <path data-part="arm-r" d="M92 70 L104 84" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armWave }}" hint-placeholder-val="{{ false }}">
+        <path data-part="arm-l" d="M28 70 L16 84" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+        <path data-part="arm-r" d="M92 66 L106 46" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armPoint }}" hint-placeholder-val="{{ false }}">
+        <path data-part="arm-l" d="M28 70 L16 84" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+        <path data-part="arm-r" d="M92 72 L110 66" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armsUp }}" hint-placeholder-val="{{ false }}">
+        <path data-part="arm-l" d="M28 64 L14 44" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+        <path data-part="arm-r" d="M92 64 L106 44" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      </sc-if>
+      <sc-if value="{{ armOpen }}" hint-placeholder-val="{{ false }}">
+        <path data-part="arm-l" d="M28 70 L16 84" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+        <path data-part="arm-r" d="M92 70 L106 60" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      </sc-if>
+      <path data-part="legs" d="M48 104 L46 114 M72 104 L74 114" style="fill:none;stroke:{{ tc.limb }};stroke-width:{{ tc.limbW }};stroke-linecap:round"></path>
+      <path d="M38 26 L78 26 L94 42 L94 96 Q94 106 84 106 L36 106 Q26 106 26 96 L26 38 Q26 26 38 26 Z" style="fill:{{ tc.card }};stroke:{{ tc.line }};stroke-width:{{ tc.lineW }};stroke-linejoin:round"></path>
+      <path d="M78 26 L78 36 Q78 42 84 42 L94 42" style="fill:{{ tc.fold }};stroke:{{ tc.line }};stroke-width:{{ tc.lineW }};stroke-linejoin:round"></path>
+      <rect x="44" y="19" width="24" height="12" rx="4" style="fill:{{ tc.clip }}"></rect>
+      <sc-if value="{{ full }}" hint-placeholder-val="{{ false }}">
+        <g>
+          <rect x="36" y="78" width="10" height="10" rx="3" style="fill:{{ box1Fill }};stroke:{{ tc.box }};stroke-width:2.5"></rect>
+          <path d="M51 83 L82 83" style="fill:none;stroke:{{ tc.rule }};stroke-width:3;stroke-linecap:round;opacity:{{ tc.ruleOp }}"></path>
+          <rect x="36" y="92" width="10" height="10" rx="3" style="fill:{{ box2Fill }};stroke:{{ tc.box }};stroke-width:2.5"></rect>
+          <path d="M51 97 L74 97" style="fill:none;stroke:{{ tc.rule }};stroke-width:3;stroke-linecap:round;opacity:{{ tc.ruleOp }}"></path>
+          <sc-if value="{{ check1 }}" hint-placeholder-val="{{ false }}">
+            <path data-part="check1" d="M38.5 83 L40.5 85.5 L44 80.5" style="fill:none;stroke:{{ tc.check }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+          </sc-if>
+          <sc-if value="{{ check2 }}" hint-placeholder-val="{{ false }}">
+            <path data-part="check2" d="M38.5 97 L40.5 99.5 L44 94.5" style="fill:none;stroke:{{ tc.check }};stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path>
+          </sc-if>
+        </g>
+      </sc-if>
+    </g>
+  </sc-if>
+
+  <g style="fill:{{ featureColor }};stroke:{{ featureColor }}">
+    <sc-if value="{{ eyesOpen }}" hint-placeholder-val="{{ false }}">
+      <g data-part="eyes">
+        <ellipse cx="{{ eyeLX }}" cy="{{ eyeY }}" rx="{{ eyeRX }}" ry="{{ eyeRY }}" style="stroke:none"></ellipse>
+        <ellipse cx="{{ eyeRXpos }}" cy="{{ eyeY }}" rx="{{ eyeRX }}" ry="{{ eyeRY }}" style="stroke:none"></ellipse>
+      </g>
+    </sc-if>
+    <sc-if value="{{ eyesHappy }}" hint-placeholder-val="{{ false }}">
+      <path data-part="eyes-happy" d="{{ happyEyes }}" style="fill:none;stroke-width:3.5;stroke-linecap:round"></path>
+    </sc-if>
+    <sc-if value="{{ mouthSmile }}" hint-placeholder-val="{{ false }}">
+      <path data-part="mouth" d="{{ smilePath }}" style="fill:none;stroke-width:3.5;stroke-linecap:round"></path>
+    </sc-if>
+    <sc-if value="{{ mouthOpen }}" hint-placeholder-val="{{ false }}">
+      <path data-part="mouth" d="{{ openPath }}" style="stroke-width:2;stroke-linejoin:round"></path>
+    </sc-if>
+  </g>
+  <sc-if value="{{ showCheeks }}" hint-placeholder-val="{{ false }}">
+    <circle cx="{{ cheekLX }}" cy="{{ cheekY }}" r="5" style="fill:var(--md-sys-color-primary-container);opacity:.7"></circle>
+    <circle cx="{{ cheekRX }}" cy="{{ cheekY }}" r="5" style="fill:var(--md-sys-color-primary-container);opacity:.7"></circle>
+  </sc-if>
+
+  <sc-if value="{{ showPlus }}" hint-placeholder-val="{{ false }}">
+    <path data-part="plus" d="M114 46 L114 58 M108 52 L120 52" style="fill:none;stroke:var(--md-sys-color-tertiary);stroke-width:4;stroke-linecap:round"></path>
+  </sc-if>
+  <sc-if value="{{ showSignal }}" hint-placeholder-val="{{ false }}">
+    <g data-part="signal" style="fill:none;stroke:var(--md-sys-color-tertiary);stroke-width:2.5;stroke-linecap:round">
+      <path d="M97 25 Q106 17 115 25"></path>
+      <path d="M100.5 29.5 Q106 25 111.5 29.5"></path>
+      <circle cx="106" cy="34" r="1.4" style="fill:var(--md-sys-color-tertiary);stroke:none"></circle>
+      <path d="M98 19 L114 37"></path>
+    </g>
+  </sc-if>
+  <sc-if value="{{ showSparkle }}" hint-placeholder-val="{{ false }}">
+    <path d="M100 18 Q101 25 108 26 Q101 27 100 34 Q99 27 92 26 Q99 25 100 18 Z" style="fill:var(--md-sys-color-tertiary)"></path>
+  </sc-if>
+  <sc-if value="{{ showConfetti }}" hint-placeholder-val="{{ false }}">
+    <rect data-part="confetti" data-i="0" x="16" y="20" width="8" height="4" rx="2" transform="rotate(-30 20 22)" style="fill:var(--md-sys-color-tertiary)"></rect>
+    <circle data-part="confetti" data-i="1" cx="100" cy="16" r="3.5" style="fill:var(--md-sys-color-secondary)"></circle>
+    <rect data-part="confetti" data-i="2" x="96" y="30" width="8" height="4" rx="2" transform="rotate(35 100 32)" style="fill:var(--md-sys-color-tertiary)"></rect>
+    <circle data-part="confetti" data-i="3" cx="30" cy="8" r="3" style="fill:var(--md-sys-color-secondary)"></circle>
+  </sc-if>
+  </g>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:160,&quot;height&quot;:160},&quot;kind&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;geo&quot;,&quot;org&quot;,&quot;note&quot;],&quot;default&quot;:&quot;geo&quot;,&quot;tsType&quot;:&quot;'geo'|'org'|'note'&quot;},&quot;mood&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;welcome&quot;,&quot;idle&quot;,&quot;empty&quot;,&quot;done&quot;,&quot;loading&quot;,&quot;error&quot;,&quot;offline&quot;],&quot;default&quot;:&quot;idle&quot;,&quot;tsType&quot;:&quot;'welcome'|'idle'|'empty'|'done'|'loading'|'error'|'offline'&quot;},&quot;size&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:120,&quot;min&quot;:16,&quot;max&quot;:320,&quot;tsType&quot;:&quot;number|string&quot;},&quot;simple&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;role&quot;,&quot;paper&quot;,&quot;outline&quot;,&quot;peach&quot;,&quot;final&quot;,&quot;auto&quot;],&quot;default&quot;:&quot;role&quot;,&quot;tsType&quot;:&quot;'role'|'paper'|'outline'|'peach'|'final'|'auto'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const kind = this.props.kind ?? 'geo', mood = this.props.mood ?? 'idle', size = this.props.size ?? 120;
+    const full = !(this.props.simple ?? size <= 32);
+    const label = this.props.label;
+    const g = kind === 'geo', o = kind === 'org', n = kind === 'note';
+    const W = mood === 'welcome', I = mood === 'idle', E = mood === 'empty', D = mood === 'done';
+    const Lo = mood === 'loading', Er = mood === 'error', Of = mood === 'offline';
+    // Face geometry per character (eye centres, mouth, cheeks), in the shared 120 viewBox.
+    const F = {
+      geo: { lx: 47, rx: 73, y: 63, erx: 5.5, ery: 7.5, my: 80, cy: 77, clx: 35, crx: 85 },
+      org: { lx: 49, rx: 71, y: 70, erx: 4.5, ery: 5.5, my: 84, cy: 82, clx: 37, crx: 83 },
+      note: { lx: 50, rx: 70, y: 54, erx: 4, ery: 5, my: 67, cy: 64, clx: 39, crx: 81 }
+    }[kind];
+    const look = E || Of ? 2 : Lo ? -1.5 : 0, lookY = E || Of ? -2 : 0;
+    const smile = (w, d) => 'M' + (60 - w) + ' ' + F.my + ' Q60 ' + (F.my + d) + ' ' + (60 + w) + ' ' + F.my;
+    const open = (w, d) => 'M' + (60 - w) + ' ' + (F.my - 2) + ' Q60 ' + (F.my + d) + ' ' + (60 + w) + ' ' + (F.my - 2) + ' Z';
+    const he = (cx) => 'M' + (cx - 6) + ' ' + (F.y + 2) + ' Q' + cx + ' ' + (F.y - 7) + ' ' + (cx + 6) + ' ' + (F.y + 2);
+    const sm = full ? 1 : 1.25;
+    // Tally colour treatments. "role" is the approved 1c mapping (used in light and as the current dark);
+    // the others are dark-mode refinements, still expressed only through M3 colour roles.
+    const C = v => 'var(--md-sys-color-' + v + ')';
+    const TP = {
+      role:  { card: C('primary-container'), line: C('primary'), fold: 'none', face: C('on-primary-container'), limb: C('primary'), clip: C('tertiary'), box: C('primary'), boxOn: C('primary'), boxOff: C('surface-container-lowest'), check: C('on-primary'), rule: C('on-primary-container'), ruleOp: 0.55, lineW: 4, limbW: 5 },
+      paper: { card: C('on-primary-container'), line: C('primary-container'), fold: C('primary'), face: C('on-primary'), limb: C('primary'), clip: C('tertiary'), box: C('primary-container'), boxOn: C('primary-container'), boxOff: 'none', check: C('on-primary-container'), rule: C('on-primary'), ruleOp: 0.45, lineW: 4, limbW: 5 },
+      outline: { card: C('primary-container'), line: C('on-primary-container'), fold: C('primary'), face: C('on-primary-container'), limb: C('on-primary-container'), clip: C('tertiary'), box: C('on-primary-container'), boxOn: C('on-primary-container'), boxOff: 'none', check: C('primary-container'), rule: C('on-primary-container'), ruleOp: 0.6, lineW: 4.5, limbW: 5.5 },
+      peach: { card: C('primary'), line: C('primary'), fold: C('on-primary-container'), face: C('on-primary'), limb: C('primary'), clip: C('tertiary'), box: C('on-primary'), boxOn: C('on-primary'), boxOff: 'none', check: C('primary'), rule: C('on-primary'), ruleOp: 0.5, lineW: 4, limbW: 5 },
+      // "auto": light = role, dark = final, switched by --dt-tally-* custom properties the host page defines per theme (CSS-resolved, no JS).
+      auto: { card: 'var(--dt-tally-card, ' + C('primary-container') + ')', line: 'var(--dt-tally-line, ' + C('primary') + ')', fold: 'var(--dt-tally-fold, none)', face: 'var(--dt-tally-face, ' + C('on-primary-container') + ')', limb: 'var(--dt-tally-limb, ' + C('primary') + ')', clip: C('tertiary'), box: 'var(--dt-tally-box, ' + C('primary') + ')', boxOn: 'var(--dt-tally-box-on, ' + C('primary') + ')', boxOff: 'var(--dt-tally-box-off, ' + C('surface-container-lowest') + ')', check: 'var(--dt-tally-check, ' + C('on-primary') + ')', rule: 'var(--dt-tally-rule, ' + C('on-primary-container') + ')', ruleOp: 'var(--dt-tally-rule-op, .55)', lineW: 'var(--dt-tally-line-w, 4)', limbW: 'var(--dt-tally-limb-w, 5)' },
+      final: { card: C('on-primary-container'), line: C('primary'), fold: C('primary'), face: C('on-primary'), limb: C('primary'), clip: C('tertiary'), box: C('primary-container'), boxOn: C('primary-container'), boxOff: 'none', check: C('on-primary-container'), rule: C('on-primary'), ruleOp: 0.45, lineW: 3, limbW: 5.5 }
+    };
+    const tc = TP[this.props.palette] || TP.role; // thicker, simpler features read better at small sizes
+    return {
+      size, full, role: label ? 'img' : undefined, ariaLabel: label || undefined, ariaHidden: label ? undefined : 'true',
+      isGeo: g, isOrg: o, isNote: n,
+      armsDown: full && (I || Lo || Of), armOpen: full && Er, armWave: full && W, armPoint: full && E, armsUp: full && D,
+      handsRest: full && (I || E), handWave: full && W, handsFront: false, handsUp: full && D,
+      leafR: D || W ? 'M63 18 C66 6 80 3 88 8 C83 18 72 22 63 18 Z' : 'M63 18 C67 8 78 6 84 10 C80 18 70 21 63 18 Z',
+      leafL: D || W ? 'M61 21 C54 10 42 9 36 14 C42 23 53 25 61 21 Z' : 'M61 21 C55 13 47 13 43 16 C47 22 55 24 61 21 Z',
+      box1Fill: (W || I || D || Er) ? tc.boxOn : tc.boxOff,
+      box2Fill: D ? tc.boxOn : tc.boxOff, tc,
+      check1: W || I || D || Er, check2: D,
+      featureColor: n ? tc.face : 'var(--md-sys-color-on-primary)',
+      eyesOpen: !D, eyesHappy: D,
+      eyeLX: F.lx + look, eyeRXpos: F.rx + look, eyeY: F.y + lookY, eyeRX: F.erx * sm, eyeRY: (I || Lo ? F.ery * 0.92 : F.ery) * sm,
+      happyEyes: he(F.lx) + ' ' + he(F.rx),
+      mouthSmile: I || E || Lo || Er || Of || !full, mouthOpen: full && (W || D),
+      smilePath: Lo ? smile(5, 3) : Er ? smile(6, 5) : Of ? smile(5, 2) : smile(I ? 7 : 8, I ? 6 : 8), openPath: open(W ? 9 : 11, W ? 14 : 18),
+      showCheeks: full && !n, cheekLX: F.clx, cheekRX: F.crx, cheekY: F.cy,
+      showPlus: full && E && !o, showSignal: full && Of, showSparkle: full && E && o, showConfetti: full && D
+    };
+  }
+}
+</script>
+</body>
+</html>

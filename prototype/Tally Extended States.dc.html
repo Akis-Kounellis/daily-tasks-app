@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Tally — extended states (concept)</title>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/m3.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/base.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/actions/actions.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/communication/communication.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/selection/selection.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
+  <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
+  <script src="tally-motion.js"></script>
+  <style>
+    body{margin:0;background:#EDE6E1}
+    a{color:#7A3319}
+    a:hover{color:#5C1A05}
+  </style>
+</helmet>
+<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:56px 64px 96px;display:flex;flex-direction:column;gap:40px;font-family:var(--md-ref-typeface-plain);color:#211A17;background:#EDE6E1">
+
+  <header style="display:flex;flex-direction:column;gap:14px;max-width:1080px">
+    <div class="md-typescale-label-large" style="color:#52443E">Daily Tasks • Tally • Extended states • Concept only, not in the app</div>
+    <h1 class="md-typescale-display-small" style="margin:0">Loading, error and offline</h1>
+    <p class="md-typescale-body-large" style="margin:0;color:#52443E;text-wrap:pretty">Three experimental states on the approved Tally artwork (Mascot.dc.html, original light and 2d dark). Motion runs through the same tally-motion.js used by the app, with the same tokens, caps and reduced-motion rules. In every state, text and a Material 3 control carry the meaning; Tally only sets the tone.</p>
+    <div data-theme-key="light" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:12px 16px;border-radius:16px;background:#F7F1EC">
+      <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" icon="PlayArrow" on-click="{{ playAll }}" hint-size="auto,40px">Play all</x-import>
+      <label style="display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer">
+        <span class="md-typescale-body-large">Simulate reduced motion</span>
+        <x-import component-from-global-scope="Material3DesignSystem_000db0.Switch" checked="{{ rmForced }}" on-change="{{ setRm }}" hint-size="52px,32px"></x-import>
+      </label>
+      <span role="status" class="md-typescale-body-medium" style="color:#52443E">{{ rmStatus }}</span>
+    </div>
+  </header>
+
+  <sc-for list="{{ states }}" as="a" hint-placeholder-count="3">
+    <section id="{{ a.id }}" data-screen-label="{{ a.title }}" style="width:1720px;box-sizing:border-box;display:flex;gap:28px;align-items:flex-start;padding:28px;border-radius:28px;background:#F7F1EC">
+      <div style="flex:none;display:flex;gap:16px">
+        <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+            <span class="md-typescale-label-large" style="color:#52443E">{{ m.label }}</span>
+            <div data-theme-key="{{ m.key }}" style="width:320px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:14px;padding:24px 20px 24px;border-radius:28px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+              <div data-stage="{{ a.id }}" aria-hidden="true" style="width:152px;height:152px;display:flex;align-items:center;justify-content:center">
+                <dc-import name="Mascot" kind="note" mood="{{ a.id }}" size="{{ 136 }}" palette="{{ m.palette }}" hint-size="136px,136px"></dc-import>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center">
+                <h3 class="md-typescale-title-medium" style="margin:0">{{ a.copyTitle }}</h3>
+                <p class="md-typescale-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">{{ a.copyBody }}</p>
+              </div>
+              <sc-if value="{{ a.isLoading }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.LoadingIndicator" label="Loading tasks" hint-size="48px,48px"></x-import>
+              </sc-if>
+              <sc-if value="{{ a.hasAction }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="{{ a.actionVariant }}" icon="{{ a.actionIcon }}" on-click="{{ a.play }}" hint-size="auto,40px">{{ a.actionLabel }}</x-import>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="md-typescale-label-large" style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:14px;background:#211A17;color:#FFFFFF">{{ a.n }}</span>
+          <h2 class="md-typescale-headline-small" style="margin:0">{{ a.title }}</h2>
+          <span class="md-typescale-label-large" style="color:#52443E">{{ a.total }}</span>
+        </div>
+        <p class="md-typescale-body-large" style="margin:0;text-wrap:pretty"><strong>UX purpose.</strong> {{ a.purpose }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="tonal" icon="PlayArrow" on-click="{{ a.play }}" hint-size="auto,40px">{{ a.playLabel }}</x-import>
+          <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" on-click="{{ a.stop }}" hint-size="auto,40px">Show static pose</x-import>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,1.4fr) 84px 92px minmax(130px,1.1fr);border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Part</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Motion</span>
+          <span class="md-typescale-label-medium" style="padding:8px 8px;color:#52443E;background:#F1E9E4">Start</span>
+          <span class="md-typescale-label-medium" style="padding:8px 8px;color:#52443E;background:#F1E9E4">Duration</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Easing</span>
+          <sc-for list="{{ a.spec }}" as="r" hint-placeholder-count="4">
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4">{{ r.part }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.motion }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 8px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ r.start }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 8px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ r.dur }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace)">{{ r.ease }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ a.rules }}" as="t" hint-placeholder-count="4">
+          <p class="md-typescale-body-medium" style="margin:0;color:#52443E;text-wrap:pretty">• {{ t }}</p>
+        </sc-for>
+      </div>
+
+      <div style="flex:none;width:252px;display:flex;flex-direction:column;gap:10px">
+        <h3 class="md-typescale-title-small" style="margin:0">Reduced-motion static</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+            <div data-theme-key="{{ m.key }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+              <dc-import name="Mascot" kind="note" mood="{{ a.id }}" size="{{ 88 }}" palette="{{ m.palette }}" label="{{ a.alt }}" hint-size="88px,88px"></dc-import>
+              <span class="md-typescale-label-small">{{ m.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <h3 class="md-typescale-title-small" style="margin:8px 0 0">Small sizes</h3>
+        <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+          <div data-theme-key="{{ m.key }}" style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;padding:12px 16px;border-radius:16px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+            <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+                <dc-import name="Mascot" kind="note" mood="{{ a.id }}" size="{{ z.px }}" palette="{{ m.palette }}" hint-size="48px,48px"></dc-import>
+                <span class="md-typescale-label-small">{{ z.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-for>
+        <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">{{ a.smallNote }}</p>
+      </div>
+    </section>
+  </sc-for>
+
+  <section id="system" data-screen-label="Motion system" style="width:1720px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:28px;background:#F7F1EC">
+    <h2 class="md-typescale-headline-small" style="margin:0">Six states, one motion system</h2>
+    <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+      <div data-theme-key="{{ m.key }}" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+        <sc-for list="{{ six }}" as="x" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border-radius:12px;background:var(--md-sys-color-surface-container-low)">
+            <dc-import name="Mascot" kind="note" mood="{{ x.mood }}" size="{{ 88 }}" palette="{{ m.palette }}" label="{{ x.alt }}" hint-size="88px,88px"></dc-import>
+            <span class="md-typescale-label-large">{{ x.label }}</span>
+            <span class="md-typescale-label-small" style="color:var(--md-sys-color-on-surface-variant)">{{ x.tag }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+    <div style="display:grid;grid-template-columns:120px minmax(0,1.3fr) minmax(0,0.9fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.2fr);border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">State</span>
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Trigger</span>
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Length</span>
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Energy</span>
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Always paired with</span>
+      <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Status</span>
+      <sc-for list="{{ six }}" as="x" hint-placeholder-count="6">
+        <span class="md-typescale-label-large" style="padding:8px 12px;border-top:1px solid #F1E9E4">{{ x.label }}</span>
+        <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ x.trigger }}</span>
+        <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4">{{ x.len }}</span>
+        <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4">{{ x.energy }}</span>
+        <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ x.pair }}</span>
+        <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;font-weight:500;color:{{ x.statusColor }}">{{ x.status }}</span>
+      </sc-for>
+    </div>
+    <sc-for list="{{ systemNotes }}" as="p" hint-placeholder-count="4">
+      <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>{{ p.k }}</strong> {{ p.v }}</p>
+    </sc-for>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { T: null, rmForced: false, osRm: false };
+  componentDidMount() {
+    fetch('color-directions.json').then(r => r.json()).then(T => this.setState({ T })).catch(() => {});
+    this.mqRm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onRm = () => this.setState({ osRm: !!(this.mqRm && this.mqRm.matches) });
+    if (this.mqRm) { this.onRm(); this.mqRm.addEventListener('change', this.onRm); }
+    this.mo = new MutationObserver(() => this.applyThemes());
+    this.mo.observe(document.body, { childList: true, subtree: true });
+    this.bootT = setTimeout(() => this.attach(), 400);
+  }
+  componentDidUpdate() { this.applyThemes(); }
+  componentWillUnmount() {
+    this.mo && this.mo.disconnect(); clearTimeout(this.bootT);
+    this.mqRm && this.mqRm.removeEventListener('change', this.onRm);
+    (this.ctrls || []).forEach(c => c.destroy());
+  }
+  TM() { const el = document.querySelector('[data-stage]'); return el && el.ownerDocument.defaultView.TallyMotion; }
+  // One controller per preview stage: plays once when first visible, pauses off-screen / in background tabs.
+  attach() {
+    const TM = this.TM(); if (!TM) { this.bootT = setTimeout(() => this.attach(), 300); return; }
+    this.ctrls = [...document.querySelectorAll('[data-stage]')].map(el => TM.controller(el, el.dataset.stage));
+  }
+  ctrl(id) { return (this.ctrls || []).filter(c => c.id === id); }
+  play(id) { this.ctrl(id).forEach(c => c.play()); }
+  stop(id) { this.ctrl(id).forEach(c => c.stop()); }
+  applyThemes() {
+    const T = this.state.T; if (!T || !T.C) return;
+    document.querySelectorAll('[data-theme-key]').forEach(el => {
+      const mode = el.dataset.themeKey, t = T.C[mode]; if (!t || el.dataset.themed === mode) return;
+      const all = { ...t, background: t.surface, 'on-background': t['on-surface'], 'surface-variant': t['surface-container-highest'], 'surface-tint': t.primary, scrim: '#000000', shadow: '#000000' };
+      for (const k in all) el.style.setProperty('--md-sys-color-' + k, all[k]);
+      el.style.setProperty('--md-focus-ring-color', t.secondary);
+      el.style.colorScheme = mode; el.dataset.themed = mode;
+    });
+  }
+
+  renderVals() {
+    const s = this.state, rm = s.rmForced || s.osRm;
+    const sp = (part, motion, start, dur, ease) => ({ part, motion, start, dur, ease });
+    const states = [
+      { id: 'loading', n: 'B1', title: 'Loading', total: 'Up to 4.8 s, then still • only for waits over 1 s', alt: 'Tally waiting calmly', isLoading: true, hasAction: false,
+        copyTitle: 'Loading your tasks…', copyBody: 'This usually takes a moment.',
+        purpose: 'Makes a longer wait feel calm and attended, without pretending to be progress. The Material 3 loading indicator stays the real signal: it’s announced and always visible. Tally only joins after 1 s, so quick loads never show a decorative character.',
+        playLabel: 'Replay loading', play: () => this.play('loading'), stop: () => this.stop('loading'),
+        spec: [sp('Eyes', 'Glance left 1.5 → right 2 → centre', '0 ms', '2 × 2.4 s', 'standard'), sp('Whole figure', 'Breathe scale 1 → 1.008', '0 ms', '2 × 2.4 s alternate', 'sine'), sp('Eyes', 'Blink', '1.15 s, 3.55 s', '180 ms', 'standard')],
+        rules: ['Show Tally only if loading is still running after 1 s; hide it the moment content is ready. Never delay content to finish an animation.', 'Never replace the LoadingIndicator or progress bar; use determinate progress whenever the duration is known.', 'Motion stops after 4.8 s even if loading continues; the indicator keeps moving and the text can update (e.g. “Still working…”).', 'Not for button-level or inline saves: those keep their own M3 progress feedback.'],
+        smallNote: 'At 24–32 dp the sideways glance still reads; the empty checklist rows drop out.' },
+      { id: 'error', n: 'B2', title: 'Error', total: '≈1.0 s • once per error screen', alt: 'Tally looking reassuring', isLoading: false, hasAction: true, actionLabel: 'Try again', actionIcon: 'Refresh', actionVariant: 'filled',
+        copyTitle: 'Couldn’t load your tasks', copyBody: 'Something went wrong on our side. Your tasks are safe.',
+        purpose: 'Softens a page-level failure. Tally gives a brief, puzzled “hmm” (slight tilt, small mouth), then settles into a reassuring pose with an open hand. The headline, explanation and “Try again” button do the real work.',
+        playLabel: 'Replay error', play: () => this.play('error'), stop: () => this.stop('error'),
+        spec: [sp('Whole figure', 'Tilt 0 → −4° (hold) → 0', '0 ms', '1000 ms', 'standard'), sp('Mouth', 'Small “hmm” 0.55 × 0.45 → smile', '0 ms', '900 ms', 'standard'), sp('Right arm', 'Rest → open hand (85° → 0)', '560 ms', '420 ms', 'emph. decelerate'), sp('Eyes', 'Blink', '760 ms', '180 ms', 'standard')],
+        rules: ['Only for page- or operation-level failures (load failed, save failed after retry). Never for form validation, which keeps inline error text.', 'Never sad, crying, panicked, shaking or flashing; the error colour stays on text and icons, not on Tally.', 'The heading states what happened and the button offers recovery. The expression alone never explains the problem.', 'Plays once when the error appears; a retry that fails again shows the static pose without replaying.'],
+        smallNote: 'Static pose: soft smile and open hand. The puzzled tilt exists only in motion, so the static fallback reads as calm, not confused.' },
+      { id: 'offline', n: 'B3', title: 'Offline', total: '≈1.4 s • once • future-ready only', alt: 'Tally thinking, glancing at a crossed-out signal', isLoading: false, hasAction: true, actionLabel: 'Retry', actionIcon: 'Refresh', actionVariant: 'tonal',
+        copyTitle: 'You’re offline', copyBody: 'Changes are saved on this device and will sync when you’re back online.',
+        purpose: 'A calm, informative pause for future network features. Tally glances thoughtfully at a crossed-out signal symbol, then returns to idle. The message says what still works, so the moment feels handled rather than broken.',
+        playLabel: 'Replay offline', play: () => this.play('offline'), stop: () => this.stop('offline'),
+        spec: [sp('Signal symbol', 'Fade in, then one soft pulse 1 → 0.6 → 1', '0 / 700 ms', '400 / 700 ms', 'standard'), sp('Eyes', 'Glance toward symbol (from −2, 2)', '200 ms', '500 ms', 'standard'), sp('Whole figure', 'Lean 0 → 2° → 0', '0 ms', '1200 ms', 'standard'), sp('Eyes', 'Blink', '1150 ms', '180 ms', 'standard')],
+        rules: ['Not wired into Daily Tasks: the app has no network dependency today, and no fake offline state is added.', 'Use for a full-screen or section-level offline state only. A brief connectivity blip gets a Snackbar, not a character.', 'The crossed-out signal is decorative; the heading and body state the connection status in words.', 'No looping pulse. The symbol settles after one beat.'],
+        smallNote: 'The signal glyph drops out below 32 dp; the upward glance alone carries the thoughtful tone, and the text carries the meaning.' }
+    ];
+    const six = [
+      { mood: 'welcome', label: 'Welcome', tag: 'Implemented', alt: 'Tally waving hello', trigger: 'Welcome screen appears (first visit)', len: '≈1.2 s, once', energy: 'Warm, friendly', pair: 'Headline + Get started', status: 'In app', statusColor: '#3D5B6B' },
+      { mood: 'empty', label: 'Empty', tag: 'Implemented', alt: 'Tally pointing to a plus sign', trigger: 'Task list is truly empty (not a filtered result)', len: '12 s gentle, then still', energy: 'Calm, inviting', pair: '“No tasks yet” + Add task button', status: 'In app', statusColor: '#3D5B6B' },
+      { mood: 'done', label: 'All done', tag: 'Implemented', alt: 'Tally celebrating', trigger: 'Last open task due today (or overdue) is completed by the user', len: '≈1.2 s, once per event', energy: 'Brief joy', pair: '“All done for today” card + Snackbar + live region', status: 'In app', statusColor: '#3D5B6B' },
+      { mood: 'loading', label: 'Loading', tag: 'Concept', alt: 'Tally waiting calmly', trigger: 'Load still running after 1 s', len: '≤4.8 s, then still', energy: 'Patient, low', pair: 'M3 LoadingIndicator / progress + text', status: 'Concept', statusColor: '#76574B' },
+      { mood: 'error', label: 'Error', tag: 'Concept', alt: 'Tally looking reassuring', trigger: 'Page- or operation-level failure', len: '≈1.0 s, once', energy: 'Gentle, steady', pair: 'Error heading + explanation + Try again', status: 'Concept', statusColor: '#76574B' },
+      { mood: 'offline', label: 'Offline', tag: 'Concept', alt: 'Tally thinking about the connection', trigger: 'Future: sustained loss of connection', len: '≈1.4 s, once', energy: 'Thoughtful, low', pair: 'Status heading + what still works + Retry', status: 'Concept (future)', statusColor: '#76574B' }
+    ];
+    return {
+      states, six, rmForced: s.rmForced, rmAttr: rm ? 'true' : 'false',
+      setRm: v => { const on = typeof v === 'boolean' ? v : !this.state.rmForced; this.setState({ rmForced: on }); if (on) ['loading', 'error', 'offline'].forEach(id => this.stop(id)); },
+      rmStatus: s.osRm ? 'Your device asks for reduced motion: static poses only.' : s.rmForced ? 'Reduced motion simulated: static poses only; buttons still work.' : 'Motion on. Each preview plays once when it first scrolls into view.',
+      playAll: () => ['loading', 'error', 'offline'].forEach(id => this.play(id)),
+      modes: [{ key: 'light', label: 'Light', palette: 'role' }, { key: 'dark', label: 'Dark · 2d', palette: 'final' }],
+      sizes: [{ px: 48, label: '48' }, { px: 32, label: '32' }, { px: 24, label: '24' }],
+      systemNotes: [
+        { k: 'One energy curve.', v: 'Only All done peaks (8 dp hop, confetti). Welcome is warm, and Empty, Loading, Error and Offline stay low (≤2 px travel, ≤4° tilt). Users never see two Tally states at once.' },
+        { k: 'Shared rules.', v: 'Same parts, tokens and stage; no colour or stroke changes per state; every sequence ends on its static pose; nothing loops forever; all motion pauses off-screen and in background tabs.' },
+        { k: 'Reduced motion.', v: 'All six states have a static pose that stands alone. With prefers-reduced-motion, no state plays at all, and text, controls and announcements are unchanged.' },
+        { k: 'Priority.', v: 'If states compete (e.g. an error during loading), the newest page-level state wins and the previous animation is cancelled. Tally never queues reactions.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

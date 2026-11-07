@@ -1,0 +1,127 @@
+/* M3 type scale — 15 roles × (baseline, emphasized) from the kit's Typescale + Font theme variables. Sizes/line-heights/tracking in px. */
+:root {
+  --md-ref-weight-regular: 400;
+  --md-ref-weight-medium: 500;
+  --md-ref-weight-bold: 600; /* kit "Bold" = Roboto SemiBold */
+  --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-large-size: calc(var(--static-display-large-size) * 1px);
+  --md-sys-typescale-display-large-line-height: calc(var(--static-display-large-line-height) * 1px);
+  --md-sys-typescale-display-large-tracking: calc(var(--static-display-large-tracking) * 1px);
+  --md-sys-typescale-display-large-weight: 400;
+  --md-sys-typescale-display-large-weight-emphasized: 500;
+  --md-sys-typescale-display-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-medium-size: calc(var(--static-display-medium-size) * 1px);
+  --md-sys-typescale-display-medium-line-height: calc(var(--static-display-medium-line-height) * 1px);
+  --md-sys-typescale-display-medium-tracking: calc(var(--static-display-medium-tracking) * 1px);
+  --md-sys-typescale-display-medium-weight: 400;
+  --md-sys-typescale-display-medium-weight-emphasized: 500;
+  --md-sys-typescale-display-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-display-small-size: calc(var(--static-display-small-size) * 1px);
+  --md-sys-typescale-display-small-line-height: calc(var(--static-display-small-line-height) * 1px);
+  --md-sys-typescale-display-small-tracking: calc(var(--static-display-small-tracking) * 1px);
+  --md-sys-typescale-display-small-weight: 400;
+  --md-sys-typescale-display-small-weight-emphasized: 500;
+  --md-sys-typescale-headline-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-size: calc(var(--static-headline-large-size) * 1px);
+  --md-sys-typescale-headline-large-line-height: calc(var(--static-headline-large-line-height) * 1px);
+  --md-sys-typescale-headline-large-tracking: calc(var(--static-headline-large-tracking) * 1px);
+  --md-sys-typescale-headline-large-weight: 400;
+  --md-sys-typescale-headline-large-weight-emphasized: 500;
+  --md-sys-typescale-headline-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium-size: calc(var(--static-headline-medium-size) * 1px);
+  --md-sys-typescale-headline-medium-line-height: calc(var(--static-headline-medium-line-height) * 1px);
+  --md-sys-typescale-headline-medium-tracking: calc(var(--static-headline-medium-tracking) * 1px);
+  --md-sys-typescale-headline-medium-weight: 400;
+  --md-sys-typescale-headline-medium-weight-emphasized: 500;
+  --md-sys-typescale-headline-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small-size: calc(var(--static-headline-small-size) * 1px);
+  --md-sys-typescale-headline-small-line-height: calc(var(--static-headline-small-line-height) * 1px);
+  --md-sys-typescale-headline-small-tracking: calc(var(--static-headline-small-tracking) * 1px);
+  --md-sys-typescale-headline-small-weight: 400;
+  --md-sys-typescale-headline-small-weight-emphasized: 500;
+  --md-sys-typescale-title-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-title-large-size: calc(var(--static-title-large-size) * 1px);
+  --md-sys-typescale-title-large-line-height: calc(var(--static-title-large-line-height) * 1px);
+  --md-sys-typescale-title-large-tracking: calc(var(--static-title-large-tracking) * 1px);
+  --md-sys-typescale-title-large-weight: 400;
+  --md-sys-typescale-title-large-weight-emphasized: 500;
+  --md-sys-typescale-title-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium-size: calc(var(--static-title-medium-size) * 1px);
+  --md-sys-typescale-title-medium-line-height: calc(var(--static-title-medium-line-height) * 1px);
+  --md-sys-typescale-title-medium-tracking: calc(var(--static-title-medium-tracking) * 1px);
+  --md-sys-typescale-title-medium-weight: 500;
+  --md-sys-typescale-title-medium-weight-emphasized: 600;
+  --md-sys-typescale-title-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small-size: calc(var(--static-title-small-size) * 1px);
+  --md-sys-typescale-title-small-line-height: calc(var(--static-title-small-line-height) * 1px);
+  --md-sys-typescale-title-small-tracking: calc(var(--static-title-small-tracking) * 1px);
+  --md-sys-typescale-title-small-weight: 500;
+  --md-sys-typescale-title-small-weight-emphasized: 600;
+  --md-sys-typescale-body-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large-size: calc(var(--static-body-large-size) * 1px);
+  --md-sys-typescale-body-large-line-height: calc(var(--static-body-large-line-height) * 1px);
+  --md-sys-typescale-body-large-tracking: calc(var(--static-body-large-tracking) * 1px);
+  --md-sys-typescale-body-large-weight: 400;
+  --md-sys-typescale-body-large-weight-emphasized: 500;
+  --md-sys-typescale-body-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-medium-size: calc(var(--static-body-medium-size) * 1px);
+  --md-sys-typescale-body-medium-line-height: calc(var(--static-body-medium-line-height) * 1px);
+  --md-sys-typescale-body-medium-tracking: calc(var(--static-body-medium-tracking) * 1px);
+  --md-sys-typescale-body-medium-weight: 400;
+  --md-sys-typescale-body-medium-weight-emphasized: 500;
+  --md-sys-typescale-body-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small-size: calc(var(--static-body-small-size) * 1px);
+  --md-sys-typescale-body-small-line-height: calc(var(--static-body-small-line-height) * 1px);
+  --md-sys-typescale-body-small-tracking: calc(var(--static-body-small-tracking) * 1px);
+  --md-sys-typescale-body-small-weight: 400;
+  --md-sys-typescale-body-small-weight-emphasized: 500;
+  --md-sys-typescale-label-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large-size: calc(var(--static-label-large-size) * 1px);
+  --md-sys-typescale-label-large-line-height: calc(var(--static-label-large-line-height) * 1px);
+  --md-sys-typescale-label-large-tracking: calc(var(--static-label-large-tracking) * 1px);
+  --md-sys-typescale-label-large-weight: 500;
+  --md-sys-typescale-label-large-weight-emphasized: 600;
+  --md-sys-typescale-label-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium-size: calc(var(--static-label-medium-size) * 1px);
+  --md-sys-typescale-label-medium-line-height: calc(var(--static-label-medium-line-height) * 1px);
+  --md-sys-typescale-label-medium-tracking: calc(var(--static-label-medium-tracking) * 1px);
+  --md-sys-typescale-label-medium-weight: 500;
+  --md-sys-typescale-label-medium-weight-emphasized: 600;
+  --md-sys-typescale-label-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small-size: calc(var(--static-label-small-size) * 1px);
+  --md-sys-typescale-label-small-line-height: calc(var(--static-label-small-line-height) * 1px);
+  --md-sys-typescale-label-small-tracking: calc(var(--static-label-small-tracking) * 1px);
+  --md-sys-typescale-label-small-weight: 500;
+  --md-sys-typescale-label-small-weight-emphasized: 600;
+}
+
+.md-typescale-display-large{font-family:var(--md-sys-typescale-display-large-font);font-size:var(--md-sys-typescale-display-large-size);line-height:var(--md-sys-typescale-display-large-line-height);letter-spacing:var(--md-sys-typescale-display-large-tracking);font-weight:var(--md-sys-typescale-display-large-weight)}
+.md-typescale-display-large-emphasized{font-family:var(--md-sys-typescale-display-large-font);font-size:var(--md-sys-typescale-display-large-size);line-height:var(--md-sys-typescale-display-large-line-height);letter-spacing:var(--md-sys-typescale-display-large-tracking);font-weight:var(--md-sys-typescale-display-large-weight-emphasized)}
+.md-typescale-display-medium{font-family:var(--md-sys-typescale-display-medium-font);font-size:var(--md-sys-typescale-display-medium-size);line-height:var(--md-sys-typescale-display-medium-line-height);letter-spacing:var(--md-sys-typescale-display-medium-tracking);font-weight:var(--md-sys-typescale-display-medium-weight)}
+.md-typescale-display-medium-emphasized{font-family:var(--md-sys-typescale-display-medium-font);font-size:var(--md-sys-typescale-display-medium-size);line-height:var(--md-sys-typescale-display-medium-line-height);letter-spacing:var(--md-sys-typescale-display-medium-tracking);font-weight:var(--md-sys-typescale-display-medium-weight-emphasized)}
+.md-typescale-display-small{font-family:var(--md-sys-typescale-display-small-font);font-size:var(--md-sys-typescale-display-small-size);line-height:var(--md-sys-typescale-display-small-line-height);letter-spacing:var(--md-sys-typescale-display-small-tracking);font-weight:var(--md-sys-typescale-display-small-weight)}
+.md-typescale-display-small-emphasized{font-family:var(--md-sys-typescale-display-small-font);font-size:var(--md-sys-typescale-display-small-size);line-height:var(--md-sys-typescale-display-small-line-height);letter-spacing:var(--md-sys-typescale-display-small-tracking);font-weight:var(--md-sys-typescale-display-small-weight-emphasized)}
+.md-typescale-headline-large{font-family:var(--md-sys-typescale-headline-large-font);font-size:var(--md-sys-typescale-headline-large-size);line-height:var(--md-sys-typescale-headline-large-line-height);letter-spacing:var(--md-sys-typescale-headline-large-tracking);font-weight:var(--md-sys-typescale-headline-large-weight)}
+.md-typescale-headline-large-emphasized{font-family:var(--md-sys-typescale-headline-large-font);font-size:var(--md-sys-typescale-headline-large-size);line-height:var(--md-sys-typescale-headline-large-line-height);letter-spacing:var(--md-sys-typescale-headline-large-tracking);font-weight:var(--md-sys-typescale-headline-large-weight-emphasized)}
+.md-typescale-headline-medium{font-family:var(--md-sys-typescale-headline-medium-font);font-size:var(--md-sys-typescale-headline-medium-size);line-height:var(--md-sys-typescale-headline-medium-line-height);letter-spacing:var(--md-sys-typescale-headline-medium-tracking);font-weight:var(--md-sys-typescale-headline-medium-weight)}
+.md-typescale-headline-medium-emphasized{font-family:var(--md-sys-typescale-headline-medium-font);font-size:var(--md-sys-typescale-headline-medium-size);line-height:var(--md-sys-typescale-headline-medium-line-height);letter-spacing:var(--md-sys-typescale-headline-medium-tracking);font-weight:var(--md-sys-typescale-headline-medium-weight-emphasized)}
+.md-typescale-headline-small{font-family:var(--md-sys-typescale-headline-small-font);font-size:var(--md-sys-typescale-headline-small-size);line-height:var(--md-sys-typescale-headline-small-line-height);letter-spacing:var(--md-sys-typescale-headline-small-tracking);font-weight:var(--md-sys-typescale-headline-small-weight)}
+.md-typescale-headline-small-emphasized{font-family:var(--md-sys-typescale-headline-small-font);font-size:var(--md-sys-typescale-headline-small-size);line-height:var(--md-sys-typescale-headline-small-line-height);letter-spacing:var(--md-sys-typescale-headline-small-tracking);font-weight:var(--md-sys-typescale-headline-small-weight-emphasized)}
+.md-typescale-title-large{font-family:var(--md-sys-typescale-title-large-font);font-size:var(--md-sys-typescale-title-large-size);line-height:var(--md-sys-typescale-title-large-line-height);letter-spacing:var(--md-sys-typescale-title-large-tracking);font-weight:var(--md-sys-typescale-title-large-weight)}
+.md-typescale-title-large-emphasized{font-family:var(--md-sys-typescale-title-large-font);font-size:var(--md-sys-typescale-title-large-size);line-height:var(--md-sys-typescale-title-large-line-height);letter-spacing:var(--md-sys-typescale-title-large-tracking);font-weight:var(--md-sys-typescale-title-large-weight-emphasized)}
+.md-typescale-title-medium{font-family:var(--md-sys-typescale-title-medium-font);font-size:var(--md-sys-typescale-title-medium-size);line-height:var(--md-sys-typescale-title-medium-line-height);letter-spacing:var(--md-sys-typescale-title-medium-tracking);font-weight:var(--md-sys-typescale-title-medium-weight)}
+.md-typescale-title-medium-emphasized{font-family:var(--md-sys-typescale-title-medium-font);font-size:var(--md-sys-typescale-title-medium-size);line-height:var(--md-sys-typescale-title-medium-line-height);letter-spacing:var(--md-sys-typescale-title-medium-tracking);font-weight:var(--md-sys-typescale-title-medium-weight-emphasized)}
+.md-typescale-title-small{font-family:var(--md-sys-typescale-title-small-font);font-size:var(--md-sys-typescale-title-small-size);line-height:var(--md-sys-typescale-title-small-line-height);letter-spacing:var(--md-sys-typescale-title-small-tracking);font-weight:var(--md-sys-typescale-title-small-weight)}
+.md-typescale-title-small-emphasized{font-family:var(--md-sys-typescale-title-small-font);font-size:var(--md-sys-typescale-title-small-size);line-height:var(--md-sys-typescale-title-small-line-height);letter-spacing:var(--md-sys-typescale-title-small-tracking);font-weight:var(--md-sys-typescale-title-small-weight-emphasized)}
+.md-typescale-body-large{font-family:var(--md-sys-typescale-body-large-font);font-size:var(--md-sys-typescale-body-large-size);line-height:var(--md-sys-typescale-body-large-line-height);letter-spacing:var(--md-sys-typescale-body-large-tracking);font-weight:var(--md-sys-typescale-body-large-weight)}
+.md-typescale-body-large-emphasized{font-family:var(--md-sys-typescale-body-large-font);font-size:var(--md-sys-typescale-body-large-size);line-height:var(--md-sys-typescale-body-large-line-height);letter-spacing:var(--md-sys-typescale-body-large-tracking);font-weight:var(--md-sys-typescale-body-large-weight-emphasized)}
+.md-typescale-body-medium{font-family:var(--md-sys-typescale-body-medium-font);font-size:var(--md-sys-typescale-body-medium-size);line-height:var(--md-sys-typescale-body-medium-line-height);letter-spacing:var(--md-sys-typescale-body-medium-tracking);font-weight:var(--md-sys-typescale-body-medium-weight)}
+.md-typescale-body-medium-emphasized{font-family:var(--md-sys-typescale-body-medium-font);font-size:var(--md-sys-typescale-body-medium-size);line-height:var(--md-sys-typescale-body-medium-line-height);letter-spacing:var(--md-sys-typescale-body-medium-tracking);font-weight:var(--md-sys-typescale-body-medium-weight-emphasized)}
+.md-typescale-body-small{font-family:var(--md-sys-typescale-body-small-font);font-size:var(--md-sys-typescale-body-small-size);line-height:var(--md-sys-typescale-body-small-line-height);letter-spacing:var(--md-sys-typescale-body-small-tracking);font-weight:var(--md-sys-typescale-body-small-weight)}
+.md-typescale-body-small-emphasized{font-family:var(--md-sys-typescale-body-small-font);font-size:var(--md-sys-typescale-body-small-size);line-height:var(--md-sys-typescale-body-small-line-height);letter-spacing:var(--md-sys-typescale-body-small-tracking);font-weight:var(--md-sys-typescale-body-small-weight-emphasized)}
+.md-typescale-label-large{font-family:var(--md-sys-typescale-label-large-font);font-size:var(--md-sys-typescale-label-large-size);line-height:var(--md-sys-typescale-label-large-line-height);letter-spacing:var(--md-sys-typescale-label-large-tracking);font-weight:var(--md-sys-typescale-label-large-weight)}
+.md-typescale-label-large-emphasized{font-family:var(--md-sys-typescale-label-large-font);font-size:var(--md-sys-typescale-label-large-size);line-height:var(--md-sys-typescale-label-large-line-height);letter-spacing:var(--md-sys-typescale-label-large-tracking);font-weight:var(--md-sys-typescale-label-large-weight-emphasized)}
+.md-typescale-label-medium{font-family:var(--md-sys-typescale-label-medium-font);font-size:var(--md-sys-typescale-label-medium-size);line-height:var(--md-sys-typescale-label-medium-line-height);letter-spacing:var(--md-sys-typescale-label-medium-tracking);font-weight:var(--md-sys-typescale-label-medium-weight)}
+.md-typescale-label-medium-emphasized{font-family:var(--md-sys-typescale-label-medium-font);font-size:var(--md-sys-typescale-label-medium-size);line-height:var(--md-sys-typescale-label-medium-line-height);letter-spacing:var(--md-sys-typescale-label-medium-tracking);font-weight:var(--md-sys-typescale-label-medium-weight-emphasized)}
+.md-typescale-label-small{font-family:var(--md-sys-typescale-label-small-font);font-size:var(--md-sys-typescale-label-small-size);line-height:var(--md-sys-typescale-label-small-line-height);letter-spacing:var(--md-sys-typescale-label-small-tracking);font-weight:var(--md-sys-typescale-label-small-weight)}
+.md-typescale-label-small-emphasized{font-family:var(--md-sys-typescale-label-small-font);font-size:var(--md-sys-typescale-label-small-size);line-height:var(--md-sys-typescale-label-small-line-height);letter-spacing:var(--md-sys-typescale-label-small-tracking);font-weight:var(--md-sys-typescale-label-small-weight-emphasized)}

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Tally — motion exploration</title>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/m3.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/base.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/actions/actions.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/selection/selection.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
+  <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
+  <style>
+    body{margin:0;background:#EDE6E1}
+    a{color:#7A3319}
+    a:hover{color:#5C1A05}
+  </style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;padding:56px 64px 96px;display:flex;flex-direction:column;gap:40px;font-family:var(--md-ref-typeface-plain);color:#211A17;background:#EDE6E1">
+
+  <header style="display:flex;flex-direction:column;gap:14px;max-width:1080px">
+    <div class="md-typescale-label-large" style="color:#52443E">Daily Tasks • Tally • Motion exploration • Not applied to the app</div>
+    <h1 class="md-typescale-display-small" style="margin:0">Bringing Tally to life, quietly</h1>
+    <p class="md-typescale-body-large" style="margin:0;color:#52443E;text-wrap:pretty">Three micro-interactions, played live on the approved Mascot.dc.html artwork: light uses the original Tally, dark uses 2d Paper card on a quiet stage. Only transform, opacity and stroke-offset are animated, using the Web Animations API. Colours, proportions, stroke widths and backdrops are untouched, and each animation ends exactly on its approved static pose.</p>
+    <div data-theme-key="light" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding:12px 16px;border-radius:16px;background:#F7F1EC">
+      <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" icon="PlayArrow" on-click="{{ playAll }}" hint-size="auto,40px">Play all</x-import>
+      <label style="display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer">
+        <span class="md-typescale-body-large">Simulate reduced motion</span>
+        <x-import component-from-global-scope="Material3DesignSystem_000db0.Switch" checked="{{ rmForced }}" on-change="{{ setRm }}" hint-size="52px,32px"></x-import>
+      </label>
+      <span role="status" class="md-typescale-body-medium" style="color:#52443E">{{ rmStatus }}</span>
+    </div>
+  </header>
+
+  <sc-for list="{{ anims }}" as="a" hint-placeholder-count="3">
+    <section id="{{ a.id }}" data-screen-label="{{ a.title }}" style="width:1720px;box-sizing:border-box;display:flex;gap:28px;align-items:flex-start;padding:28px;border-radius:28px;background:#F7F1EC">
+      <div style="flex:none;display:flex;gap:16px">
+        <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+            <span class="md-typescale-label-large" style="color:#52443E">{{ m.label }}</span>
+            <div data-theme-key="{{ m.key }}" style="width:320px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 20px 24px;border-radius:28px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+              <div data-stage="{{ a.id }}" style="position:relative;width:264px;height:264px;display:flex;align-items:center;justify-content:center">
+                <sc-if value="{{ m.light }}" hint-placeholder-val="{{ true }}">
+                  <div aria-hidden="true" style="position:absolute;inset:0;background:var(--md-sys-color-secondary-container);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+                </sc-if>
+                <sc-if value="{{ m.dark }}" hint-placeholder-val="{{ false }}">
+                  <div aria-hidden="true" style="position:absolute;inset:0;background:var(--md-sys-color-surface-container-high);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+                  <div aria-hidden="true" style="position:absolute;inset:13.6%;border-radius:50%;background:radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 0%, transparent 100%)"></div>
+                </sc-if>
+                <div style="position:relative">
+                  <dc-import name="Mascot" kind="note" mood="{{ a.mood }}" size="{{ 184 }}" palette="{{ m.palette }}" label="{{ a.alt }}" hint-size="184px,184px"></dc-import>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-height:44px">
+                <span class="md-typescale-title-medium">{{ a.copyTitle }}</span>
+                <span class="md-typescale-body-medium" style="color:var(--md-sys-color-on-surface-variant)">{{ a.copyBody }}</span>
+              </div>
+              <sc-if value="{{ a.isDone }}" hint-placeholder-val="{{ false }}">
+                <label style="align-self:stretch;display:flex;align-items:center;gap:4px;min-height:56px;padding:0 12px 0 4px;border-radius:16px;background:var(--md-sys-color-surface-container-low);cursor:pointer">
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.Checkbox" checked="{{ lastDone }}" on-change="{{ toggleLast }}" hint-size="48px,48px"></x-import>
+                  <span class="md-typescale-body-large" style="color:{{ lastColor }};text-decoration:{{ lastDeco }}">Water the plants</span>
+                </label>
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span class="md-typescale-label-large" style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:14px;background:#211A17;color:#FFFFFF">{{ a.n }}</span>
+          <h2 class="md-typescale-headline-small" style="margin:0">{{ a.title }}</h2>
+          <span class="md-typescale-label-large" style="color:#52443E">{{ a.total }}</span>
+        </div>
+        <p class="md-typescale-body-large" style="margin:0;text-wrap:pretty">{{ a.intent }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="tonal" icon="PlayArrow" on-click="{{ a.play }}" hint-size="auto,40px">{{ a.playLabel }}</x-import>
+          <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" on-click="{{ a.stop }}" hint-size="auto,40px">Show static pose</x-import>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,1.3fr) 76px 76px minmax(170px,1.4fr);border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Part</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Motion</span>
+          <span class="md-typescale-label-medium" style="padding:8px 8px;color:#52443E;background:#F1E9E4">Start</span>
+          <span class="md-typescale-label-medium" style="padding:8px 8px;color:#52443E;background:#F1E9E4">Duration</span>
+          <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Easing</span>
+          <sc-for list="{{ a.spec }}" as="r" hint-placeholder-count="5">
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4">{{ r.part }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.motion }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 8px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ r.start }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 8px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ r.dur }}</span>
+            <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace)">{{ r.ease }}</span>
+          </sc-for>
+        </div>
+        <sc-for list="{{ a.rules }}" as="t" hint-placeholder-count="3">
+          <p class="md-typescale-body-medium" style="margin:0;color:#52443E;text-wrap:pretty">{{ t }}</p>
+        </sc-for>
+      </div>
+
+      <div style="flex:none;width:236px;display:flex;flex-direction:column;gap:10px">
+        <h3 class="md-typescale-title-small" style="margin:0">Reduced-motion static</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+            <div data-theme-key="{{ m.key }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+              <dc-import name="Mascot" kind="note" mood="{{ a.staticMood }}" size="{{ 88 }}" palette="{{ m.palette }}" label="{{ a.staticAlt }}" hint-size="88px,88px"></dc-import>
+              <span class="md-typescale-label-small">{{ m.label }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">{{ a.rmNote }}</p>
+      </div>
+    </section>
+  </sc-for>
+
+  <section id="tokens" data-screen-label="Motion tokens" style="width:1720px;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:28px;background:#F7F1EC">
+      <h2 class="md-typescale-headline-small" style="margin:0">Motion tokens</h2>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.4fr);border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+        <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Token</span>
+        <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Value</span>
+        <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Used for</span>
+        <sc-for list="{{ tokens }}" as="t" hint-placeholder-count="8">
+          <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace)">{{ t.k }}</span>
+          <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;font-family:var(--md-ref-typeface-mono, monospace)">{{ t.v }}</span>
+          <span class="md-typescale-body-small" style="padding:7px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ t.u }}</span>
+        </sc-for>
+      </div>
+      <sc-for list="{{ principles }}" as="p" hint-placeholder-count="6">
+        <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>{{ p.k }}</strong> {{ p.v }}</p>
+      </sc-for>
+    </div>
+
+    <div id="tech" style="display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:28px;background:#F7F1EC">
+      <h2 class="md-typescale-headline-small" style="margin:0">Technical recommendation</h2>
+      <div style="display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+        <span class="md-typescale-label-medium" style="padding:8px 12px;background:#F1E9E4"></span>
+        <span class="md-typescale-label-medium" style="padding:8px 12px;background:#F1E9E4">Inline SVG + Web Animations (this board)</span>
+        <span class="md-typescale-label-medium" style="padding:8px 12px;background:#F1E9E4">Rive</span>
+        <span class="md-typescale-label-medium" style="padding:8px 12px;background:#F1E9E4">Lottie</span>
+        <sc-for list="{{ tech }}" as="r" hint-placeholder-count="7">
+          <span class="md-typescale-label-medium" style="padding:8px 12px;border-top:1px solid #F1E9E4">{{ r.k }}</span>
+          <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.svg }}</span>
+          <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.rive }}</span>
+          <span class="md-typescale-body-small" style="padding:8px 12px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.lottie }}</span>
+        </sc-for>
+      </div>
+      <h3 class="md-typescale-title-medium" style="margin:8px 0 0">Recommendation</h3>
+      <sc-for list="{{ recommend }}" as="p" hint-placeholder-count="4">
+        <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty">{{ p }}</p>
+      </sc-for>
+      <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">No Lottie or Rive file was produced. The previews are live Web Animations on the existing SVG. Mascot.dc.html only gained non-visual data-part hooks so its shapes can be targeted; its rendering is unchanged. Daily Tasks.dc.html is untouched.</p>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { T: null, rmForced: false, osRm: false, lastDone: false };
+  played = {};
+
+  componentDidMount() {
+    fetch('color-directions.json').then(r => r.json()).then(T => this.setState({ T })).catch(() => {});
+    this.mqRm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.onRm = () => { this.setState({ osRm: !!(this.mqRm && this.mqRm.matches) }); if (this.mqRm && this.mqRm.matches) this.stopAll(); };
+    if (this.mqRm) { this.onRm(); this.mqRm.addEventListener('change', this.onRm); }
+    this.mo = new MutationObserver(() => this.applyThemes());
+    this.mo.observe(document.body, { childList: true, subtree: true });
+    // Play each animation once when its section first becomes visible; pause everything while off-screen or in the background.
+    this.io = new IntersectionObserver(es => es.forEach(e => {
+      const id = e.target.id, stages = this.stages(id);
+      if (e.isIntersecting) {
+        if (!this.played[id] && id !== 'done') { this.played[id] = true; setTimeout(() => this.play(id), 250); }
+        else stages.forEach(s => this.animsIn(s).forEach(a => a.playState === 'paused' && a.play()));
+      } else stages.forEach(s => this.animsIn(s).forEach(a => a.playState === 'running' && a.pause()));
+    }), { threshold: 0.4 });
+    this.onVis = () => document.querySelectorAll('[data-stage]').forEach(s => this.animsIn(s).forEach(a => document.hidden ? a.playState === 'running' && a.pause() : a.playState === 'paused' && a.play()));
+    document.addEventListener('visibilitychange', this.onVis);
+    this.observeSections();
+  }
+  componentDidUpdate() { this.applyThemes(); this.observeSections(); }
+  componentWillUnmount() {
+    this.mo && this.mo.disconnect(); this.io && this.io.disconnect();
+    this.mqRm && this.mqRm.removeEventListener('change', this.onRm);
+    document.removeEventListener('visibilitychange', this.onVis);
+    clearTimeout(this.doneT);
+  }
+  observeSections() { ['welcome', 'empty', 'done'].forEach(id => { const el = document.getElementById(id); if (el && !el.dataset.io) { el.dataset.io = '1'; this.io.observe(el); } }); }
+  applyThemes() {
+    const T = this.state.T; if (!T || !T.C) return;
+    document.querySelectorAll('[data-theme-key]').forEach(el => {
+      const mode = el.dataset.themeKey, t = T.C[mode]; if (!t || el.dataset.themed === mode) return;
+      const all = { ...t, background: t.surface, 'on-background': t['on-surface'], 'surface-variant': t['surface-container-highest'], 'surface-tint': t.primary, scrim: '#000000', shadow: '#000000' };
+      for (const k in all) el.style.setProperty('--md-sys-color-' + k, all[k]);
+      el.style.setProperty('--md-focus-ring-color', t.secondary);
+      el.style.colorScheme = mode; el.dataset.themed = mode;
+    });
+  }
+
+  // ---- motion engine (Web Animations on Mascot data-part hooks) ----
+  rm() { return this.state.rmForced || this.state.osRm; }
+  stages(id) { return [...document.querySelectorAll('[data-stage="' + id + '"]')]; }
+  // Element.getAnimations({subtree}) misses SVG targets in some engines; filter the document list instead.
+  animsIn(stage) { return document.getAnimations().filter(a => a.effect && a.effect.target && stage.contains(a.effect.target)); }
+  stop(id) { this.stages(id).forEach(s => this.animsIn(s).forEach(a => a.cancel())); }
+  stopAll() { ['welcome', 'empty', 'done'].forEach(id => this.stop(id)); }
+  parts(stage, name) { return [...stage.querySelectorAll('[data-part="' + name + '"]')]; }
+  pivot(el, x, y) { el.style.transformBox = 'view-box'; el.style.transformOrigin = x + 'px ' + y + 'px'; }
+  run(els, frames, opts) { els.forEach(el => el.animate(frames, { fill: 'none', ...opts })); }
+
+  play(id) {
+    if (this.rm()) { this.stop(id); return; }
+    this.stop(id);
+    const E = { std: 'cubic-bezier(0.2, 0, 0, 1)', dec: 'cubic-bezier(0.05, 0.7, 0.1, 1)', acc: 'cubic-bezier(0.3, 0, 0.8, 0.15)', sine: 'cubic-bezier(0.45, 0, 0.55, 1)' };
+    this.stages(id).forEach(st => {
+      const P = n => this.parts(st, n), rig = P('rig'), sh = P('shadow');
+      rig.forEach(e => this.pivot(e, 60, 110)); sh.forEach(e => this.pivot(e, 60, 112));
+      P('eyes').forEach(e => this.pivot(e, 60, 54)); P('mouth').forEach(e => this.pivot(e, 60, 68));
+      const blink = delay => this.run(P('eyes'), [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0.1)', offset: 0.45 }, { transform: 'scaleY(1)' }], { duration: 180, delay, easing: E.std });
+      if (id === 'welcome') {
+        this.run(rig, [{ transform: 'translateY(5px)' }, { transform: 'translateY(-1.5px)', offset: 0.55 }, { transform: 'translateY(0)' }], { duration: 600, easing: E.std });
+        this.run(sh, [{ transform: 'scaleX(0.9)' }, { transform: 'scaleX(1)' }], { duration: 600, easing: E.std });
+        P('arm-r').forEach(e => this.pivot(e, 92, 66));
+        this.run(P('arm-r'), [
+          { transform: 'rotate(104deg)', easing: E.dec }, { transform: 'rotate(0deg)', offset: 0.33, easing: 'ease-in-out' },
+          { transform: 'rotate(-16deg)', offset: 0.5, easing: 'ease-in-out' }, { transform: 'rotate(10deg)', offset: 0.67, easing: 'ease-in-out' },
+          { transform: 'rotate(-8deg)', offset: 0.83, easing: E.std }, { transform: 'rotate(0deg)' }
+        ], { duration: 1150 });
+        this.run(P('mouth'), [{ transform: 'scale(0.6)' }, { transform: 'scale(1)' }], { duration: 300, delay: 150, easing: E.dec, fill: 'backwards' });
+        blink(820);
+      } else if (id === 'empty') {
+        this.run(rig, [{ transform: 'translateY(0) scale(1)' }, { transform: 'translateY(-1px) scale(1.012)' }], { duration: 3000, iterations: 4, direction: 'alternate', easing: E.sine });
+        P('arm-r').forEach(e => this.pivot(e, 92, 72));
+        this.run(P('arm-r'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(-7deg)', offset: 0.45 }, { transform: 'rotate(0deg)' }], { duration: 800, delay: 600, easing: E.std });
+        this.run(P('plus'), [{ opacity: 1 }, { opacity: 0.55, offset: 0.4 }, { opacity: 1 }], { duration: 800, delay: 600, easing: E.std });
+        [1600, 6200, 10400].forEach(blink);
+      } else if (id === 'done') {
+        P('check2').forEach(e => { e.style.strokeDasharray = '10'; });
+        this.run(P('check2'), [{ strokeDashoffset: 10 }, { strokeDashoffset: 0 }], { duration: 220, easing: E.std, fill: 'backwards' });
+        this.run(rig, [
+          { transform: 'translateY(0)', easing: E.dec }, { transform: 'translateY(-8px)', offset: 0.35, easing: E.acc },
+          { transform: 'translateY(0)', offset: 0.7, easing: E.dec }, { transform: 'translateY(-1.5px)', offset: 0.85, easing: E.std }, { transform: 'translateY(0)' }
+        ], { duration: 900, delay: 150 });
+        this.run(sh, [{ transform: 'scaleX(1)', opacity: 0.1 }, { transform: 'scaleX(0.8)', opacity: 0.06, offset: 0.35 }, { transform: 'scaleX(1)', opacity: 0.1, offset: 0.7 }, { transform: 'scaleX(1)', opacity: 0.1 }], { duration: 900, delay: 150, easing: E.std });
+        P('arm-l').forEach(e => this.pivot(e, 28, 64)); P('arm-r').forEach(e => this.pivot(e, 92, 64));
+        this.run(P('arm-l'), [{ transform: 'rotate(-104deg)' }, { transform: 'rotate(0deg)' }], { duration: 420, delay: 120, easing: E.dec, fill: 'backwards' });
+        this.run(P('arm-r'), [{ transform: 'rotate(104deg)' }, { transform: 'rotate(0deg)' }], { duration: 420, delay: 120, easing: E.dec, fill: 'backwards' });
+        this.run(P('mouth'), [{ transform: 'scale(0.7)' }, { transform: 'scale(1.08)', offset: 0.6 }, { transform: 'scale(1)' }], { duration: 320, delay: 150, easing: E.std, fill: 'backwards' });
+        P('confetti').forEach((c, i) => {
+          const dx = [14, -12, -10, 12][i] || 0, dy = [18, 22, 14, 24][i] || 16;
+          this.pivot(c, [20, 100, 100, 30][i] || 60, [22, 16, 32, 8][i] || 20);
+          c.animate([{ opacity: 0, transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.4)' }, { opacity: 1, transform: 'translate(0,0) scale(1)' }], { duration: 600, delay: 280 + i * 45, easing: E.dec, fill: 'backwards' });
+        });
+      }
+    });
+  }
+
+  toggleLast = v => {
+    const done = typeof v === 'boolean' ? v : !this.state.lastDone;
+    this.setState({ lastDone: done });
+    clearTimeout(this.doneT);
+    // Celebrate only on the qualifying transition (last task → completed), never on reopen or re-render.
+    if (done) this.doneT = setTimeout(() => this.play('done'), 40); else this.stop('done');
+  };
+  replayDone = () => {
+    if (!this.state.lastDone) return this.toggleLast(true);
+    this.play('done');
+  };
+
+  renderVals() {
+    const s = this.state, rm = this.rm(), done = s.lastDone;
+    const spec = (part, motion, start, dur, ease) => ({ part, motion, start, dur, ease });
+    const anims = [
+      { id: 'welcome', n: '1', title: 'Welcome', total: '≈1.2 s • once per arrival', mood: 'welcome', staticMood: 'welcome', isDone: false,
+        alt: 'Tally, a smiling notecard, waving hello', staticAlt: 'Tally waving hello, static pose',
+        copyTitle: 'Make room for what matters.', copyBody: 'A little more clarity, one task at a time.',
+        intent: 'Tally settles onto the stage, swings its arm up into a small wave, blinks once and comes to rest in the approved welcome pose. It plays once when the welcome screen appears, with no repeat loop.',
+        playLabel: 'Replay welcome', play: () => this.play('welcome'), stop: () => this.stop('welcome'),
+        spec: [
+          spec('Whole figure', 'Rise 5 → −1.5 → 0', '0 ms', '600 ms', 'standard'),
+          spec('Ground shadow', 'scaleX 0.9 → 1', '0 ms', '600 ms', 'standard'),
+          spec('Right arm', 'Up from rest (104°), wave −16° / +10° / −8° → 0', '0 ms', '1150 ms', 'emph. decelerate → ease-in-out'),
+          spec('Mouth', 'scale 0.6 → 1', '150 ms', '300 ms', 'emph. decelerate'),
+          spec('Eyes', 'Blink scaleY 1 → 0.1 → 1', '820 ms', '180 ms', 'standard')
+        ],
+        rules: ['Starts after the screen is painted and never delays Get started; the button works from the first frame.', 'Plays once per welcome-screen visit. Returning users never see it.'],
+        rmNote: 'With reduced motion, the approved welcome pose shows immediately. Headline and button are unchanged.' },
+      { id: 'empty', n: '2', title: 'Empty state', total: '12 s of gentle life, then still', mood: 'empty', staticMood: 'empty', isDone: false,
+        alt: 'Tally pointing to a plus sign', staticAlt: 'Tally pointing to a plus sign, static pose',
+        copyTitle: 'Nothing here yet', copyBody: 'Add a task whenever you’re ready.',
+        intent: 'Calm and reassuring. Tally breathes very slightly (1.2% scale), nudges toward the add action once, and blinks naturally three times. After 12 seconds it holds still, so an empty list never feels like a nagging screen.',
+        playLabel: 'Replay empty state', play: () => this.play('empty'), stop: () => this.stop('empty'),
+        spec: [
+          spec('Whole figure', 'Breathe scale 1 → 1.012, rise 1', '0 ms', '4 × 3 s alternate', 'sine (0.45, 0, 0.55, 1)'),
+          spec('Right arm', 'Point nudge 0 → −7° → 0', '600 ms', '800 ms', 'standard'),
+          spec('Plus', 'Opacity 1 → 0.55 → 1, once', '600 ms', '800 ms', 'standard'),
+          spec('Eyes', 'Blink', '1.6 s, 6.2 s, 10.4 s', '180 ms each', 'standard')
+        ],
+        rules: ['Uneven blink spacing (4.6 s, 4.2 s) avoids a mechanical rhythm. No movement continues past 12 s.', 'Pauses when off-screen or when the app is in the background, and resumes where it left off.'],
+        rmNote: 'With reduced motion, the static pointing pose shows. The empty-state text carries the message.' },
+      { id: 'done', n: '3', title: 'All done', total: '≈1.2 s • only on the qualifying completion', mood: done ? 'done' : 'idle', staticMood: 'done', isDone: true,
+        alt: done ? 'Tally celebrating' : 'Tally standing calmly', staticAlt: 'Tally celebrating, static pose',
+        copyTitle: done ? 'All done for today' : '1 task left today', copyBody: done ? 'Nice work.' : 'Tick it off to finish the day.',
+        intent: 'Tick the last task to trigger it. The second checklist line ticks, the arms rise, Tally does one small hop with a soft landing, and four confetti pieces float into place. It ends on the approved All done pose. Reopening the task resets quietly with no reaction.',
+        playLabel: 'Replay celebration', play: this.replayDone, stop: () => this.stop('done'),
+        spec: [
+          spec('Checklist tick', 'Stroke draw 10 → 0', '0 ms', '220 ms', 'standard'),
+          spec('Arms', 'Up from rest (±104°) → 0', '120 ms', '420 ms', 'emph. decelerate'),
+          spec('Mouth', 'scale 0.7 → 1.08 → 1', '150 ms', '320 ms', 'standard'),
+          spec('Whole figure', 'Hop 0 → −8 → 0 → −1.5 → 0', '150 ms', '900 ms', 'emph. decel / accel'),
+          spec('Confetti ×4', 'Fade + drift into place, 45 ms stagger', '280 ms', '600 ms', 'emph. decelerate')
+        ],
+        rules: ['Triggered by the event, not by rendering: the app fires it once when the last task due today is completed. It does not play on load, reopen, Undo or revisit.', 'Never blocks input. The checkbox, Snackbar and Undo respond immediately; the live region still announces “Task completed”.'],
+        rmNote: 'With reduced motion, the All done pose (ticks, arms up, static confetti) appears with the same text and announcement.' }
+    ];
+    return {
+      anims,
+      modes: [
+        { key: 'light', label: 'Light', palette: 'role', light: true, dark: false },
+        { key: 'dark', label: 'Dark · 2d', palette: 'final', light: false, dark: true }
+      ],
+      rmForced: s.rmForced,
+      setRm: v => { const on = typeof v === 'boolean' ? v : !this.state.rmForced; this.setState({ rmForced: on }); if (on) this.stopAll(); },
+      rmStatus: s.osRm ? 'Your device asks for reduced motion: previews show static poses.' : s.rmForced ? 'Reduced motion simulated: previews show static poses, controls still work.' : 'Motion on. Each preview plays once when it scrolls into view.',
+      playAll: () => { if (this.rm()) return; this.play('welcome'); this.play('empty'); this.replayDone(); },
+      lastDone: done, toggleLast: this.toggleLast,
+      lastColor: done ? 'var(--md-sys-color-on-surface-variant)' : 'var(--md-sys-color-on-surface)', lastDeco: done ? 'line-through' : 'none',
+      tokens: [
+        { k: 'easing-standard', v: 'cubic-bezier(0.2, 0, 0, 1)', u: 'Settles, blinks, small nudges' },
+        { k: 'easing-emphasized-decelerate', v: 'cubic-bezier(0.05, 0.7, 0.1, 1)', u: 'Arms rising, confetti arriving, hop take-off' },
+        { k: 'easing-emphasized-accelerate', v: 'cubic-bezier(0.3, 0, 0.8, 0.15)', u: 'Hop fall only' },
+        { k: 'sine (local)', v: 'cubic-bezier(0.45, 0, 0.55, 1)', u: 'Breathing, so it has no visible start or stop' },
+        { k: 'duration-short', v: '150–220 ms', u: 'Blink, tick draw' },
+        { k: 'duration-medium', v: '300–600 ms', u: 'Mouth, arms, confetti, settle' },
+        { k: 'sequence', v: '≤ 1.2 s', u: 'Welcome and All done, end to end' },
+        { k: 'ambient cap', v: '12 s', u: 'Empty-state breathing and blinks, then still' }
+      ],
+      principles: [
+        { k: 'Purposeful.', v: 'Each motion maps to a moment (arrive, wait, finish). Nothing loops forever, and nothing moves while the user is reading or typing elsewhere.' },
+        { k: 'Small amplitude.', v: 'Max 8 dp travel, 1.2% breathing and no squash and stretch, so the notecard silhouette never deforms.' },
+        { k: 'No layout shift.', v: 'Only transform, opacity and stroke-dashoffset on SVG parts inside a fixed-size stage. Nothing around Tally moves.' },
+        { k: 'Cheap on mobile.', v: 'Compositor-friendly properties only, about 10 animations per sequence, paused off-screen and in the background.' },
+        { k: 'Never essential.', v: 'All meaning lives in text, controls and announcements. Removing every animation loses nothing.' },
+        { k: 'No flashing.', v: 'No strobing or colour flashes; the fastest change is a 180 ms blink.' }
+      ],
+      tech: [
+        { k: 'Vector quality', svg: 'Exact: it is the approved artwork.', rive: 'Excellent; bones and meshes possible.', lottie: 'Very good; After Effects shape layers.' },
+        { k: 'Multiple states', svg: 'Code per state (as here); fine for 3–5 states.', rive: 'Best: one file, one state machine (mood + blink inputs), blended transitions.', lottie: 'One file or segment per state; switching is manual.' },
+        { k: 'Theme colours', svg: 'Native: shapes use M3 role tokens, so light and dark are free.', rive: 'Runtime colour binding is possible but needs setup per theme.', lottie: 'Colour slots or dynamic properties; extra mapping for each token.' },
+        { k: 'Reduced motion', svg: 'Trivial: skip play(), the static pose is already there.', rive: 'Set the state-machine input to a static state; works well.', lottie: 'Render the last frame; works well.' },
+        { k: 'Size / perf', svg: 'No extra runtime; a few KB of motion code; DOM-based SVG.', rive: 'Small .riv files, but adds a WASM runtime; renders to canvas.', lottie: 'Adds a JS player; JSON can grow with keyframes; SVG or canvas renderer.' },
+        { k: 'Reusability', svg: 'Same code across welcome, empty and done; designers can’t edit it without code.', rive: 'High: designers own the motion; shareable across iOS, Android and web.', lottie: 'High: common designer workflow, broad runtime support.' },
+        { k: 'Fit with this app', svg: 'Drop-in: Mascot.dc.html already renders Tally.', rive: 'Needs a canvas mount, an accessible label on the container and a CSS fallback pose.', lottie: 'Same as Rive; also needs a static SVG for first paint.' }
+      ],
+      recommend: [
+        'Ship v1 with inline SVG + Web Animations, as prototyped here. Three short, token-coloured micro-interactions don’t justify a runtime. This approach keeps Tally pixel-identical to the approved artwork in both themes, has zero theme-mapping risk, and makes reduced motion a simple skip.',
+        'Plan Rive as the next step if Tally’s role grows (more states, interactive reactions, native apps). Its state machine fits Tally’s mood model better than Lottie’s timeline-per-file approach, and lets a motion designer iterate without code.',
+        'Choose Lottie only if the team already authors in After Effects and needs its tooling. It’s capable, but multi-state switching and M3 colour binding are more manual than in Rive.',
+        'Whichever runtime is chosen, keep the current SVG as the first-paint and reduced-motion fallback, and keep every motion optional.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

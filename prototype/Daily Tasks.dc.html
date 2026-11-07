@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Daily Tasks</title>
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/m3.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/base.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/actions/actions.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/communication/communication.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/containment/containment.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/navigation/navigation.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/selection/selection.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/inputs/inputs.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
+  <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
+  <script src="tally-motion.js"></script>
+  <script>
+    /* Theme boot: runs when the helmet mounts, before the app body renders. Saved preference (light | dark | system) or, if none/invalid/unreadable, "system". */
+    (function () { var p = 'system'; try { var v = localStorage.getItem('dailyTasks.themePref'); if (v === 'light' || v === 'dark' || v === 'system') p = v; } catch (e) {} document.documentElement.setAttribute('data-dt-pref', p); })();
+    /* Onboarding boot (independent of theme): data-dt-onboarded hides whichever of Welcome / Today shouldn't show, before the app logic runs. Blocked storage → show Welcome. */
+    (function () { var o = false; try { o = localStorage.getItem('dailyTasks.onboarded') === '1'; } catch (e) {} document.documentElement.setAttribute('data-dt-onboarded', o ? 'true' : 'false'); })();
+  </script>
+  <style>
+    body{margin:0}
+    a{color:var(--md-sys-color-primary)}
+    a:hover{color:var(--md-sys-color-on-primary-container)}
+    @keyframes dt-fade{from{opacity:0}to{opacity:1}}
+    @keyframes dt-up{from{transform:translateY(100%)}to{transform:none}}
+    @keyframes dt-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+    @keyframes dt-push{from{opacity:0;transform:translateX(32px)}to{opacity:1;transform:none}}
+    @keyframes dt-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+    /* Approved theme 1c Warm & Editorial — values copied verbatim from color-directions.json (C.light / C.dark).
+       Derived roles match the exploration: background=surface, surface-variant/dim=container-highest, surface-bright=container-lowest, tint=primary, scrim/shadow=#000, focus ring=secondary.
+       Overrides the DS semantic aliases locally (higher specificity than m3.css :root); the shared DS is untouched. */
+    html:root{--md-sys-color-primary:#994A2F;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#FFDBCE;--md-sys-color-on-primary-container:#7A3319;--md-sys-color-secondary:#76574B;--md-sys-color-on-secondary:#FFFFFF;--md-sys-color-secondary-container:#FADCCF;--md-sys-color-on-secondary-container:#5C4035;--md-sys-color-tertiary:#3D5B6B;--md-sys-color-on-tertiary:#FFFFFF;--md-sys-color-tertiary-container:#C9E4F5;--md-sys-color-on-tertiary-container:#244453;--md-sys-color-error:#BA1A1A;--md-sys-color-on-error:#FFFFFF;--md-sys-color-error-container:#FFDAD6;--md-sys-color-on-error-container:#93000A;--md-sys-color-surface:#FFF8F3;--md-sys-color-on-surface:#211A17;--md-sys-color-on-surface-variant:#52443E;--md-sys-color-surface-container-lowest:#FFFFFF;--md-sys-color-surface-container-low:#FBF1EB;--md-sys-color-surface-container:#F5EBE5;--md-sys-color-surface-container-high:#EFE5DF;--md-sys-color-surface-container-highest:#E9E0DA;--md-sys-color-outline:#85736C;--md-sys-color-outline-variant:#D7C2BA;--md-sys-color-inverse-surface:#372F2B;--md-sys-color-inverse-on-surface:#FDEEE8;--md-sys-color-inverse-primary:#FFB59B;--md-sys-color-background:#FFF8F3;--md-sys-color-on-background:#211A17;--md-sys-color-surface-variant:#E9E0DA;--md-sys-color-surface-tint:#994A2F;--md-sys-color-surface-dim:#E9E0DA;--md-sys-color-surface-bright:#FFFFFF;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-focus-ring-color:#76574B;color-scheme:light;--dt-stage:var(--md-sys-color-secondary-container);--dt-stage-glow:0}
+    /* Dark resolves in CSS before any app JS runs: saved "dark", or "system" (or no preference yet) + OS dark.
+       data-dt-pref is set by the boot script above; System follows OS changes live via the media query. */
+    html:root[data-dt-pref="dark"]{--md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-on-secondary:#442A20;--md-sys-color-secondary-container:#5C4035;--md-sys-color-on-secondary-container:#FADCCF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-tertiary:#07344A;--md-sys-color-tertiary-container:#244453;--md-sys-color-on-tertiary-container:#C9E4F5;--md-sys-color-error:#FFB4AB;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000A;--md-sys-color-on-error-container:#FFDAD6;--md-sys-color-surface:#19120F;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-on-surface-variant:#D7C2BA;--md-sys-color-surface-container-lowest:#130D0A;--md-sys-color-surface-container-low:#221A17;--md-sys-color-surface-container:#261E1B;--md-sys-color-surface-container-high:#312825;--md-sys-color-surface-container-highest:#3C332F;--md-sys-color-outline:#A08D85;--md-sys-color-outline-variant:#52443E;--md-sys-color-inverse-surface:#EEE0DA;--md-sys-color-inverse-on-surface:#372F2B;--md-sys-color-inverse-primary:#994A2F;--md-sys-color-background:#19120F;--md-sys-color-on-background:#EEE0DA;--md-sys-color-surface-variant:#3C332F;--md-sys-color-surface-tint:#FFB59B;--md-sys-color-surface-dim:#3C332F;--md-sys-color-surface-bright:#130D0A;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-focus-ring-color:#E6BEAF;color-scheme:dark;--dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5;--dt-stage:var(--md-sys-color-surface-container-high);--dt-stage-glow:1}
+    @media (prefers-color-scheme: dark){html:root[data-dt-pref="system"],html:root:not([data-dt-pref]){--md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-on-secondary:#442A20;--md-sys-color-secondary-container:#5C4035;--md-sys-color-on-secondary-container:#FADCCF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-tertiary:#07344A;--md-sys-color-tertiary-container:#244453;--md-sys-color-on-tertiary-container:#C9E4F5;--md-sys-color-error:#FFB4AB;--md-sys-color-on-error:#690005;--md-sys-color-error-container:#93000A;--md-sys-color-on-error-container:#FFDAD6;--md-sys-color-surface:#19120F;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-on-surface-variant:#D7C2BA;--md-sys-color-surface-container-lowest:#130D0A;--md-sys-color-surface-container-low:#221A17;--md-sys-color-surface-container:#261E1B;--md-sys-color-surface-container-high:#312825;--md-sys-color-surface-container-highest:#3C332F;--md-sys-color-outline:#A08D85;--md-sys-color-outline-variant:#52443E;--md-sys-color-inverse-surface:#EEE0DA;--md-sys-color-inverse-on-surface:#372F2B;--md-sys-color-inverse-primary:#994A2F;--md-sys-color-background:#19120F;--md-sys-color-on-background:#EEE0DA;--md-sys-color-surface-variant:#3C332F;--md-sys-color-surface-tint:#FFB59B;--md-sys-color-surface-dim:#3C332F;--md-sys-color-surface-bright:#130D0A;--md-sys-color-scrim:#000000;--md-sys-color-shadow:#000000;--md-focus-ring-color:#E6BEAF;color-scheme:dark;--dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5;--dt-stage:var(--md-sys-color-surface-container-high);--dt-stage-glow:1}}
+    /* Approved Tally welcome stage: light = original 1c Tally on a secondary-container cookie; dark = 2d "Paper card on a quiet stage". Only role swaps, resolved in CSS so first paint and live OS changes are correct. */
+    html[data-dt-onboarded="true"] [data-layer="welcome"]{display:none}
+    html[data-dt-onboarded="false"] [data-dt-screen] [data-layer="app"]{visibility:hidden}
+    /* One-frame transition freeze while the scheme swaps, so no component animates between themes. */
+    html[data-dt-switching] *,html[data-dt-switching] *::before,html[data-dt-switching] *::after{transition:none!important}
+    /* Touch-target shim: DS buttons/chips are 32–40px and clip overflow; widen the hit area to ≥48px without changing visuals. */
+    [data-dt-screen] :is(.m3-iconbtn[data-size=s],.m3-btn[data-size=s],.m3-btn[data-size=xs],.m3-chip){overflow:visible}
+    [data-dt-screen] :is(.m3-iconbtn[data-size=s],.m3-btn[data-size=s],.m3-btn[data-size=xs],.m3-chip)::before{border-radius:inherit}
+    [data-dt-screen] :is(.m3-iconbtn[data-size=s],.m3-btn[data-size=s],.m3-btn[data-size=xs],.m3-chip)::after{content:'';position:absolute;top:50%;left:50%;width:max(100%,48px);height:max(100%,48px);transform:translate(-50%,-50%)}
+    /* Contrast shim: unselected chip edge uses outline (4.3:1 light / 5.8:1 dark) instead of outline-variant (1.6:1 / 2.0:1). */
+    [data-dt-screen] .m3-chip[data-selected=false]:not(:disabled){box-shadow:inset 0 0 0 1px var(--md-sys-color-outline)}
+    /* Spacing shim: DS month nav buttons touch; 8px gap gives each a non-overlapping 48px target. */
+    [data-dt-screen] .m3-datepicker-nav .m3-iconbtn + .m3-iconbtn{margin-left:8px}
+    /* Narrow-viewport shim: the DS picker is a fixed 360px with 48px columns, so it overflowed a 320px screen. Fill the
+       (≤360px) wrapper and let columns shrink to ≥40px; at 200% zoom the 304px floor keeps it usable and it scrolls instead. */
+    [data-dt-screen] [data-layer="picker"] .m3-datepicker{width:100%}
+    [data-dt-screen] [data-layer="picker"] .m3-datepicker-grid{grid-template-columns:repeat(7,minmax(40px,48px));padding:0 max(4px,min(12px,calc((100% - 312px) / 2)))}
+    [data-dt-screen] [data-layer="picker"] .m3-datepicker-day{width:100%}
+    /* Focus shim: DS date cells have no focus style (browser-default blue ring); use the M3 focus ring token. */
+    [data-dt-screen] .m3-datepicker-day:focus-visible{outline:var(--md-focus-ring-width) solid var(--md-focus-ring-color);outline-offset:-2px;border-radius:var(--md-sys-shape-corner-full)}
+    /* The All done card stays mounted (so Tally is ready); its inline display:flex would otherwise beat [hidden]. */
+    [data-all-done][hidden]{display:none!important}
+    /* Today progress: hide the DS stop-indicator dot at the track end (app-only). */
+    [data-dt-screen] [data-progress] .m3-linear-stop{display:none}
+    /* Mobile UI: scroll areas keep scrolling (touch, wheel, keyboard) without a visible scrollbar. */
+    [data-dt-screen] *{scrollbar-width:none}
+    [data-dt-screen] *::-webkit-scrollbar{display:none;width:0;height:0}
+    /* Programmatic focus targets (Today / details headings, loading status): M3 focus ring token instead of the browser's default blue. */
+    [data-dt-screen] [tabindex="-1"]:is([role=heading],h1,h2):focus-visible{outline:var(--md-focus-ring-width) solid var(--md-focus-ring-color);outline-offset:var(--md-focus-ring-offset, 2px);border-radius:var(--md-sys-shape-corner-extra-small, 4px)}
+    /* Reflow shim: DS dialog actions don't wrap, which clips them at 200% zoom. */
+    [data-dt-screen] .m3-dialog-actions{flex-wrap:wrap}
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+    [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  </style>
+</helmet>
+<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--md-sys-color-surface-container-highest);font-family:var(--md-ref-typeface-plain)">
+  <div class="md-typescale-label-large" style="color:var(--md-sys-color-on-surface-variant)">{{ caption }}</div>
+
+  <div ref="{{ screenRef }}" data-dt-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ vw }}px;height:{{ vh }}px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 8px #1d1b20, 0 20px 60px rgba(0,0,0,.25)">
+    <div aria-hidden="true" class="md-typescale-label-large" style="position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;background:{{ statusBg }};color:var(--md-sys-color-on-surface);z-index:1">
+      <span>9:30</span>
+      <span style="display:flex;align-items:center;gap:4px">
+        <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+        <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
+      </span>
+    </div>
+
+    <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
+    <div style="position:absolute;top:40px;left:0;right:0;bottom:0">
+      <div style="width:100%;height:100%;position:relative;zoom:{{ zoomVal }}">
+
+        <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column">
+          <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.TopAppBar" size="large" title="Today" subtitle="{{ todaySubtitle }}" leading-icon="{{ noIcon }}" actions="{{ todayActions }}" scrolled="{{ scrolledToday }}" hint-size="100%,148px"></x-import>
+              <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+                <div data-progress="true" style="flex:none;display:flex;align-items:center;gap:12px;padding:0 16px 8px;background:{{ chipRowBg }}">
+                  <div style="flex:1;min-width:0">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.LinearProgress" value="{{ progress }}" hint-size="100%,4px"></x-import>
+                  </div>
+                  <span id="progress-label" class="md-typescale-label-large" style="flex:none;color:var(--md-sys-color-on-surface-variant)">{{ progressLabel }}</span>
+                </div>
+              </sc-if>
+
+              <div role="group" aria-label="Filter tasks" style="flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:16px 8px;min-height:48px;padding:4px 16px 8px;background:{{ chipRowBg }}">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="All" selected="{{ fAll }}" disabled="{{ notReady }}" on-click="{{ setAll }}" hint-size="auto,32px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Active" selected="{{ fActive }}" disabled="{{ notReady }}" on-click="{{ setActive }}" hint-size="auto,32px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Completed" selected="{{ fCompleted }}" disabled="{{ notReady }}" on-click="{{ setCompleted }}" hint-size="auto,32px"></x-import>
+              </div>
+
+              <main aria-label="Tasks" onScroll="{{ onScrollToday }}" style="flex:1;min-height:0;overflow-y:auto;padding-bottom:104px;box-sizing:border-box">
+                <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                  <div role="status" data-loading-status tabindex="-1" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px 72px;outline:none">
+                    <div data-tally-stage="loading" aria-hidden="true" style="width:120px;height:120px;display:flex;align-items:center;justify-content:center;opacity:{{ loadTally.op }};visibility:{{ loadTally.vis }};transition:opacity 200ms var(--md-sys-motion-easing-standard)">
+                      <dc-import name="Mascot" kind="note" mood="loading" size="{{ 104 }}" palette="auto" hint-size="104px,104px"></dc-import>
+                    </div>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.LoadingIndicator" label="Loading tasks" hint-size="48px,48px"></x-import>
+                    <span class="md-typescale-body-large" style="color:var(--md-sys-color-on-surface-variant)">Loading tasks…</span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:56px 32px;animation:dt-fade 300ms linear">
+                    <sc-if value="{{ empty.tally }}" hint-placeholder-val="{{ false }}">
+                      <div data-tally-stage="empty" aria-hidden="true" style="width:136px;height:136px;display:flex;align-items:center;justify-content:center">
+                        <dc-import name="Mascot" kind="note" mood="empty" size="{{ 120 }}" palette="auto" hint-size="120px,120px"></dc-import>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ empty.errTally }}" hint-placeholder-val="{{ false }}">
+                      <div data-tally-stage="error" aria-hidden="true" style="width:136px;height:136px;display:flex;align-items:center;justify-content:center">
+                        <dc-import name="Mascot" kind="note" mood="error" size="{{ 120 }}" palette="auto" hint-size="120px,120px"></dc-import>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ empty.iconMode }}" hint-placeholder-val="{{ false }}">
+                      <div aria-hidden="true" style="width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:{{ empty.bg }};color:{{ empty.fg }};margin-bottom:8px">
+                        <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="{{ empty.icon }}" size="{{ 40 }}" hint-size="40px,40px"></x-import>
+                      </div>
+                    </sc-if>
+                    <h2 class="md-typescale-headline-small" style="margin:0;color:var(--md-sys-color-on-surface)">{{ empty.title }}</h2>
+                    <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">{{ empty.body }}</p>
+                    <sc-if value="{{ empty.hasAction }}" hint-placeholder-val="{{ false }}">
+                      <div data-empty-action style="padding-top:12px">
+                        <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="{{ empty.variant }}" icon="{{ empty.actionIcon }}" on-click="{{ empty.onAction }}" hint-size="auto,40px">{{ empty.actionLabel }}</x-import>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ allDone.mount }}" hint-placeholder-val="{{ false }}">
+                  <div data-all-done hidden="{{ allDone.hidden }}" style="margin:8px 16px 0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 16px 12px 8px;border-radius:16px;background:var(--md-sys-color-surface-container-low);animation:dt-fade 300ms linear">
+                    <div data-tally-stage="done" aria-hidden="true" style="flex:none;width:88px;height:88px;display:flex;align-items:center;justify-content:center">
+                      <dc-import name="Mascot" kind="note" mood="done" size="{{ 80 }}" palette="auto" hint-size="80px,80px"></dc-import>
+                    </div>
+                    <div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:2px">
+                      <h2 class="md-typescale-title-medium" style="margin:0;color:var(--md-sys-color-on-surface);overflow-wrap:anywhere">All done for today</h2>
+                      <p class="md-typescale-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">{{ allDone.body }}</p>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="0">
+                  <section aria-labelledby="{{ sec.hid }}" style="padding-top:8px">
+                    <h2 id="{{ sec.hid }}" style="margin:0;padding:0 8px">
+                      <button type="button" class="md-state" aria-label="{{ sec.aria }}" aria-expanded="{{ sec.expStr }}" aria-controls="{{ sec.lid }}" onClick="{{ sec.toggle }}" style="width:100%;min-height:48px;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;margin:0;border:none;background:none;font:inherit;text-align:left;cursor:pointer;color:{{ sec.color }};border-radius:var(--md-sys-shape-corner-medium)">
+                        <span aria-hidden="true" style="flex:none;display:flex;transition:transform 200ms var(--md-sys-motion-easing-standard);transform:rotate({{ sec.rot }}deg)">
+                          <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="KeyboardArrowDown" hint-size="24px,24px"></x-import>
+                        </span>
+                        <span class="md-typescale-title-medium" style="flex:0 1 auto;min-width:0;overflow-wrap:anywhere">{{ sec.label }}</span>
+                        <span aria-hidden="true" class="md-typescale-label-medium" style="flex:none;box-sizing:border-box;min-width:24px;min-height:24px;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--md-sys-shape-corner-full);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface-variant);font-variant-numeric:tabular-nums">{{ sec.countLabel }}</span>
+                      </button>
+                    </h2>
+                    <sc-if value="{{ sec.expanded }}" hint-placeholder-val="{{ true }}">
+                    <ul id="{{ sec.lid }}" style="list-style:none;margin:0;padding:0 0 8px">
+                      <sc-for list="{{ sec.items }}" as="t" hint-placeholder-count="3">
+                        <li style="display:flex;align-items:stretch;min-height:56px;padding:0 8px 0 4px;animation:dt-fade 250ms linear">
+                          <label data-check="{{ t.id }}" style="position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:48px;min-height:48px">
+                            <x-import component-from-global-scope="Material3DesignSystem_000db0.Checkbox" checked="{{ t.done }}" on-change="{{ t.onToggle }}" hint-size="40px,40px"></x-import>
+                            <span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ t.checkLabel }}</span>
+                          </label>
+                          <button type="button" class="md-state" data-open="{{ t.id }}" onClick="{{ t.onOpen }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 4px;margin:0;border:none;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:var(--md-sys-shape-corner-medium)">
+                            <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                              <span class="md-typescale-body-large" style="color:{{ t.titleColor }};text-decoration:{{ t.deco }};overflow-wrap:anywhere">{{ t.title }}</span>
+                              <sc-if value="{{ t.hasMeta }}" hint-placeholder-val="{{ true }}">
+                                <span class="md-typescale-body-medium" style="display:flex;align-items:center;gap:6px;min-width:0;padding-top:2px;color:{{ t.metaColor }}">
+                                  <sc-if value="{{ t.metaIcon }}" hint-placeholder-val="{{ false }}">
+                                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="{{ t.metaIconName }}" size="{{ 16 }}" aria-hidden="true" hint-size="16px,16px"></x-import>
+                                  </sc-if>
+                                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:{{ t.ws }};overflow-wrap:anywhere">{{ t.meta }}</span>
+                                </span>
+                              </sc-if>
+                            </span>
+                            <span aria-hidden="true" style="flex:none;display:flex;color:var(--md-sys-color-on-surface-variant)">
+                              <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="ChevronForward" hint-size="24px,24px"></x-import>
+                            </span>
+                          </button>
+                        </li>
+                      </sc-for>
+                    </ul>
+                    </sc-if>
+                  </section>
+                </sc-for>
+              </main>
+
+              <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+                <div data-fab="true" style="position:absolute;right:16px;bottom:24px;z-index:5">
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.FAB" icon="Add" label="Add task" color="primary-container" on-click="{{ openSheet }}" hint-size="56px,56px"></x-import>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;min-height:0;display:flex;flex-direction:column;animation:dt-push 300ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.TopAppBar" size="small" title="" leading-icon="ArrowBack" on-leading="{{ back }}" actions="{{ detailActions }}" scrolled="{{ scrolledDetail }}" hint-size="100%,64px"></x-import>
+              <main aria-label="Task details" onScroll="{{ onScrollDetail }}" style="flex:1;min-height:0;overflow-y:auto">
+                <div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:12px">
+                  <sc-if value="{{ cur.overdue }}" hint-placeholder-val="{{ false }}">
+                    <div class="md-typescale-label-large" style="display:flex;align-items:center;gap:8px;color:var(--md-sys-color-error)">
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Error" size="{{ 18 }}" aria-hidden="true" hint-size="18px,18px"></x-import>
+                      <span>Overdue</span>
+                    </div>
+                  </sc-if>
+                  <h1 data-detail-heading="true" tabindex="-1" class="md-typescale-headline-small" style="outline:none;margin:0;color:var(--md-sys-color-on-surface);overflow-wrap:anywhere;text-decoration:{{ cur.deco }}">{{ cur.title }}</h1>
+                  <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);white-space:pre-wrap;overflow-wrap:anywhere">{{ cur.notesText }}</p>
+                </div>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Divider" hint-size="100%,1px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.List" hint-size="100%,232px">
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.ListItem" leading="Today" leading-type="icon" lines="{{ liLines }}" headline="Due date" supporting="{{ cur.dueText }}" hint-size="100%,72px"></x-import>
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.ListItem" leading="{{ cur.statusIcon }}" leading-type="icon" lines="{{ liLines }}" headline="Status" supporting="{{ cur.statusText }}" hint-size="100%,72px"></x-import>
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.ListItem" leading="Schedule" leading-type="icon" lines="{{ liLines }}" headline="Created" supporting="{{ cur.createdText }}" hint-size="100%,72px"></x-import>
+                </x-import>
+              </main>
+              <div data-detail-toggle="true" style="flex:none;padding:12px 16px 28px;background:var(--md-sys-color-surface)">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="{{ cur.btnVariant }}" size="m" icon="{{ cur.btnIcon }}" on-click="{{ toggleCurrent }}" dc-props="{{ toggleProps }}" hint-size="100%,56px">{{ cur.btnLabel }}</x-import>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="sheet" style="position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end">
+            <div style="animation:dt-fade 200ms linear">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Scrim" on-click="{{ requestCloseSheet }}" hint-size="100%,100%"></x-import>
+            </div>
+            <div style="position:relative;z-index:21;display:flex;flex-direction:column;max-height:calc(100% - 32px);animation:dt-up 400ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.BottomSheet" dc-props="{{ sheetProps }}" hint-size="100%,420px">
+                <form novalidate="" onSubmit="{{ onSubmitCreate }}" style="display:flex;flex-direction:column;gap:16px">
+                  <h2 id="sheet-title" class="md-typescale-title-large" style="margin:0 0 4px;color:var(--md-sys-color-on-surface)">New task</h2>
+                  <div data-field="title" data-required="true" data-invalid="{{ v.titleInvalidStr }}">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.TextField" variant="outlined" label="Title" value="{{ form.title }}" on-change="{{ setTitle }}" supporting="Required" error="{{ v.titleInvalid }}" error-text="Enter a title for this task" max-length="{{ 80 }}" dc-props="{{ fieldProps }}" hint-size="100%,76px"></x-import>
+                  </div>
+                  <div data-field="notes" data-invalid="false">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.TextField" variant="outlined" label="Notes" value="{{ form.notes }}" on-change="{{ setNotes }}" supporting="Optional" multiline="{{ true }}" max-length="{{ 500 }}" dc-props="{{ fieldProps }}" hint-size="100%,116px"></x-import>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:4px">
+                    <span id="due-label" class="md-typescale-label-large" style="color:var(--md-sys-color-on-surface-variant)">Due date</span>
+                    <div role="group" data-due-group="true" aria-labelledby="due-label" aria-describedby="{{ v.dueDesc }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 8px;min-height:48px">
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Today" selected="{{ due.today }}" on-click="{{ due.setToday }}" hint-size="auto,32px"></x-import>
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Tomorrow" selected="{{ due.tomorrow }}" on-click="{{ due.setTomorrow }}" hint-size="auto,32px"></x-import>
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" icon="Today" label="{{ due.pickLabel }}" selected="{{ due.custom }}" on-click="{{ openPicker }}" hint-size="auto,32px"></x-import>
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="No date" selected="{{ due.none }}" on-click="{{ due.setNone }}" hint-size="auto,32px"></x-import>
+                    </div>
+                    <sc-if value="{{ v.dateInvalid }}" hint-placeholder-val="{{ false }}">
+                      <div id="due-error" class="md-typescale-body-small" style="display:flex;align-items:center;gap:4px;color:var(--md-sys-color-error)">
+                        <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Error" size="{{ 16 }}" aria-hidden="true" hint-size="16px,16px"></x-import>
+                        <span>Choose today or a later date</span>
+                      </div>
+                    </sc-if>
+                  </div>
+                  <sc-if value="{{ form.saveError }}" hint-placeholder-val="{{ false }}">
+                    <div role="alert" class="md-typescale-body-medium" style="display:flex;align-items:flex-start;gap:8px;color:var(--md-sys-color-error)">
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Error" size="{{ 20 }}" aria-hidden="true" hint-size="20px,20px"></x-import>
+                      <span>Couldn’t create the task. Please try again.</span>
+                    </div>
+                  </sc-if>
+                  <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;padding-top:4px">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" on-click="{{ requestCloseSheet }}" hint-size="auto,40px">Cancel</x-import>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" on-click="{{ onSubmitCreate }}" aria-busy="{{ form.savingStr }}" hint-size="auto,40px">{{ createLabel }}</x-import>
+                  </div>
+                </form>
+              </x-import>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ editOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="edit" style="position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;animation:dt-rise 300ms var(--md-sys-motion-easing-emphasized-decelerate)">
+            <x-import component-from-global-scope="Material3DesignSystem_000db0.FullScreenDialog" title="Edit task" confirm-label="Save" on-close="{{ requestCloseEdit }}" on-confirm="{{ saveEdit }}" dc-props="{{ fsProps }}" hint-size="100%,100%">
+              <div style="display:flex;flex-direction:column;gap:16px;padding-top:12px">
+                <div data-field="title" data-required="true" data-invalid="{{ v.titleInvalidStr }}">
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.TextField" variant="outlined" label="Title" value="{{ form.title }}" on-change="{{ setTitle }}" supporting="Required" error="{{ v.titleInvalid }}" error-text="Enter a title for this task" max-length="{{ 80 }}" dc-props="{{ fieldProps }}" hint-size="100%,76px"></x-import>
+                </div>
+                <div data-field="notes" data-invalid="false">
+                  <x-import component-from-global-scope="Material3DesignSystem_000db0.TextField" variant="outlined" label="Notes" value="{{ form.notes }}" on-change="{{ setNotes }}" supporting="Optional" multiline="{{ true }}" max-length="{{ 500 }}" dc-props="{{ fieldProps }}" hint-size="100%,116px"></x-import>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <span id="due-label" class="md-typescale-label-large" style="color:var(--md-sys-color-on-surface-variant)">Due date</span>
+                  <div role="group" data-due-group="true" aria-labelledby="due-label" aria-describedby="{{ v.dueDesc }}" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 8px;min-height:48px">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Today" selected="{{ due.today }}" on-click="{{ due.setToday }}" hint-size="auto,32px"></x-import>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Tomorrow" selected="{{ due.tomorrow }}" on-click="{{ due.setTomorrow }}" hint-size="auto,32px"></x-import>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" icon="Today" label="{{ due.pickLabel }}" selected="{{ due.custom }}" on-click="{{ openPicker }}" hint-size="auto,32px"></x-import>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="No date" selected="{{ due.none }}" on-click="{{ due.setNone }}" hint-size="auto,32px"></x-import>
+                  </div>
+                  <sc-if value="{{ v.dateInvalid }}" hint-placeholder-val="{{ false }}">
+                    <div id="due-error" class="md-typescale-body-small" style="display:flex;align-items:center;gap:4px;color:var(--md-sys-color-error)">
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Error" size="{{ 16 }}" aria-hidden="true" hint-size="16px,16px"></x-import>
+                      <span>Choose today or a later date</span>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </x-import>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="picker" style="position:absolute;inset:0;z-index:40;display:flex;align-items:safe center;justify-content:safe center;overflow:auto">
+            <div style="animation:dt-fade 200ms linear">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Scrim" on-click="{{ closePicker }}" hint-size="100%,100%"></x-import>
+            </div>
+            <div style="position:relative;z-index:41;flex:none;width:min(360px, calc(100% - 16px));min-width:304px;animation:dt-pop 250ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.DatePicker" default-value="{{ pickerInitial }}" today="{{ todayDate }}" on-cancel="{{ closePicker }}" on-confirm="{{ confirmPicker }}" dc-props="{{ fullWidth }}" hint-size="100%,520px"></x-import>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="dialog" style="position:absolute;inset:0;z-index:50;display:flex;align-items:safe center;justify-content:center;overflow-y:auto;padding:24px 0;box-sizing:border-box">
+            <div style="animation:dt-fade 200ms linear">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Scrim" on-click="{{ closeDialog }}" hint-size="100%,100%"></x-import>
+            </div>
+            <div style="position:relative;z-index:51;width:min(312px, calc(100% - 32px));animation:dt-pop 250ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Dialog" icon="{{ dlg.icon }}" headline="{{ dlg.headline }}" actions="{{ dlg.actions }}" dc-props="{{ dialogProps }}" hint-size="100%,200px">
+                <sc-if value="{{ dlg.isTheme }}" hint-placeholder-val="{{ false }}">
+                  <div role="radiogroup" aria-labelledby="dlg-h" style="display:flex;flex-direction:column;margin:0 -24px">
+                    <sc-for list="{{ themeOptions }}" as="o" hint-placeholder-count="3">
+                      <label class="md-state" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:4px 24px 4px 16px;box-sizing:border-box;cursor:pointer;color:var(--md-sys-color-on-surface)">
+                        <x-import component-from-global-scope="Material3DesignSystem_000db0.Radio" name="dt-theme" value="{{ o.value }}" checked="{{ o.checked }}" on-change="{{ setThemePref }}" hint-size="40px,40px"></x-import>
+                        <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                          <span class="md-typescale-body-large">{{ o.label }}</span>
+                          <sc-if value="{{ o.hasDesc }}" hint-placeholder-val="{{ false }}">
+                            <span class="md-typescale-body-medium" style="color:var(--md-sys-color-on-surface-variant)">{{ o.desc }}</span>
+                          </sc-if>
+                        </span>
+                      </label>
+                    </sc-for>
+                  </div>
+                </sc-if>{{ dlg.body }}</x-import>
+            </div>
+          </div>
+        </sc-if>
+
+        <div onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;flex-direction:column">
+          <sc-if value="{{ snackOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="animation:dt-rise 250ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Snackbar" message="{{ snack.msg }}" action="{{ snack.action }}" on-action="{{ snackAction }}" closable="{{ true }}" on-close="{{ hideSnack }}" two-line="{{ snack.twoLine }}" hint-size="100%,48px"></x-import>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showWelcome }}" hint-placeholder-val="{{ true }}">
+          <div data-layer="welcome" style="position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+            <header style="flex:none;display:flex;align-items:center;gap:8px;min-height:64px;padding:0 24px;box-sizing:border-box">
+              <dc-import name="Mascot" kind="note" mood="idle" size="{{ 28 }}" palette="auto" hint-size="28px,28px"></dc-import>
+              <p class="md-typescale-title-medium" style="margin:0;min-width:0;overflow-wrap:anywhere">Daily Tasks</p>
+            </header>
+            <main aria-labelledby="welcome-h" style="flex:1 0 auto;display:flex;flex-direction:column">
+              <div style="flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 24px">
+                <div style="position:relative;width:min(264px,100%);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center">
+                  <div aria-hidden="true" style="position:absolute;inset:0;background:var(--dt-stage, var(--md-sys-color-secondary-container));-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+                  <div aria-hidden="true" style="position:absolute;inset:13.6%;border-radius:50%;opacity:var(--dt-stage-glow, 0);background:radial-gradient(closest-side, color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent) 0%, transparent 100%)"></div>
+                  <div data-mascot-slot="welcome" data-tally-stage="welcome" style="position:relative;width:69.7%;aspect-ratio:1/1">
+                    <dc-import name="Mascot" kind="note" mood="welcome" size="100%" palette="auto" label="Tally, a smiling notecard, waving hello" hint-size="100%,100%"></dc-import>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px">
+                <h1 id="welcome-h" class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance;overflow-wrap:anywhere">Make room for what matters.</h1>
+                <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
+              </div>
+              <div style="flex:none;padding:0 24px 32px">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" size="m" on-click="{{ getStarted }}" dc-props="{{ welcomeBtnProps }}" hint-size="100%,56px">Get started</x-import>
+              </div>
+            </main>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--md-sys-color-on-surface);z-index:70;pointer-events:none"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;System&quot;,&quot;Light&quot;,&quot;Dark&quot;],&quot;default&quot;:&quot;System&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;360&quot;,&quot;390&quot;,&quot;412&quot;],&quot;default&quot;:&quot;390&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Display&quot;},&quot;zoom&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;100%&quot;,&quot;150%&quot;,&quot;200%&quot;],&quot;default&quot;:&quot;100%&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Accessibility&quot;},&quot;reduceMotion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Accessibility&quot;},&quot;simulate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Loading&quot;,&quot;Load error&quot;,&quot;Load error (retry fails)&quot;,&quot;Save error&quot;,&quot;Empty list&quot;],&quot;default&quot;:&quot;None&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;States&quot;},&quot;onboarding&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Saved state&quot;,&quot;Replay first visit&quot;],&quot;default&quot;:&quot;Saved state&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;States&quot;}}">
+class Component extends DCLogic {
+  screenRef = React.createRef();
+  focusStack = [];
+  saveFailed = false;
+  state = {
+    tasks: [], loadState: 'loading', filter: 'all', view: 'today', currentId: null,
+    sheet: false, edit: false, picker: false, form: this.blankForm(), dialog: null, snack: null,
+    scrolledToday: false, scrolledDetail: false, themePref: this.readPref(), sysDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches), retried: false,
+    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded()
+  };
+
+  pad(n) { return String(n).padStart(2, '0'); }
+  keyOf(d) { return d.getFullYear() + '-' + this.pad(d.getMonth() + 1) + '-' + this.pad(d.getDate()); }
+  fromKey(k) { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); }
+  today() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  todayKey() { return this.keyOf(this.today()); }
+  diff(k) { return Math.round((this.fromKey(k) - this.today()) / 864e5); }
+  short(k) {
+    const d = this.fromKey(k), WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return WD[d.getDay()] + ', ' + MO[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() !== new Date().getFullYear() ? ', ' + d.getFullYear() : '');
+  }
+  rel(k) { const n = this.diff(k); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : this.short(k); }
+  dateText(d) { return this.short(this.keyOf(d)); }
+
+  sample() {
+    const t = this.today(), k = n => this.keyOf(this.addDays(t, n)), c = n => this.addDays(t, n);
+    return [
+      { id: 't1', title: 'Submit Q4 budget draft to Priya', notes: 'Include the revised travel line items and the two vendor quotes from Tuesday.', due: k(0), done: false, completedAt: null, createdAt: c(-3) },
+      { id: 't2', title: 'Renew car registration', notes: 'Online at the DMV portal. Have the insurance card and current mileage ready.', due: k(-2), done: false, completedAt: null, createdAt: c(-9) },
+      { id: 't3', title: 'Review pull request #482', notes: 'Auth token refresh — check the edge cases for expired sessions.', due: k(0), done: false, completedAt: null, createdAt: c(-1) },
+      { id: 't4', title: 'Book dentist appointment', notes: 'Dr. Alvarez’s office. Ask about Saturday morning slots.', due: k(1), done: false, completedAt: null, createdAt: c(-4) },
+      { id: 't5', title: 'Prepare slides for Monday stand-up', notes: '', due: k(3), done: false, completedAt: null, createdAt: c(-2) },
+      { id: 't6', title: 'Call Mom about Thanksgiving plans', notes: '', due: null, done: false, completedAt: null, createdAt: c(-6) },
+      { id: 't7', title: 'Pick up dry cleaning', notes: 'Ticket #2291 — two shirts and the navy blazer.', due: k(0), done: true, completedAt: c(0), createdAt: c(-2) },
+      { id: 't8', title: 'Order replacement water filter', notes: '', due: k(-1), done: true, completedAt: c(-1), createdAt: c(-5) }
+    ];
+  }
+  blankForm() { return { title: '', notes: '', due: 'today', customKey: null, origDue: null, submitted: false, saving: false, saveError: false }; }
+
+  // lifecycle
+  // Onboarding: single "dailyTasks.onboarded" = "1" flag, written only by Get started. Unreadable storage → not onboarded (Welcome shows, app still reachable).
+  readOnboarded() {
+    const a = document.documentElement.getAttribute('data-dt-onboarded');
+    if (a === 'true' || a === 'false') return a === 'true';
+    try { return localStorage.getItem('dailyTasks.onboarded') === '1'; } catch (e) { return false; }
+  }
+  syncOnboardAttr() {
+    const v = this.state.onboarded ? 'true' : 'false', h = document.documentElement;
+    if (h.getAttribute('data-dt-onboarded') !== v) h.setAttribute('data-dt-onboarded', v);
+  }
+  completeOnboarding = () => {
+    try { localStorage.setItem('dailyTasks.onboarded', '1'); } catch (e) {}
+    this.setState({ onboarded: true }, () => {
+      this.syncOnboardAttr();
+      // Land on the Today heading so screen readers hear where they are, then any deferred status.
+      this.focusLater(() => { const h = this.q('[data-layer="app"] [role="heading"]'); if (h) h.tabIndex = -1; return h; }, 6, true);
+      if (this.pendingAnnounce) { const m = this.pendingAnnounce; this.pendingAnnounce = null; setTimeout(() => this.announce(m), 400); }
+    });
+  };
+  componentDidMount() {
+    this.mountedAt = Date.now();
+    this.syncOnboardAttr();
+    this.setState({ tasks: this.sample() });
+    this.load();
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.onMq = () => { if (this.state.themePref === 'system' && this.mq.matches !== this.state.sysDark) this.freezeTransitions(); this.setState({ sysDark: this.mq.matches }); };
+    // Keep other open tabs in sync with a preference changed elsewhere.
+    this.onStorage = e => { if (e.key === 'dailyTasks.themePref') { const p = this.validPref(e.newValue) || 'system'; if (p !== this.state.themePref) { this.freezeTransitions(); this.setState({ themePref: p }); } } };
+    window.addEventListener('storage', this.onStorage);
+    this.onMq();
+    this.mq.addEventListener('change', this.onMq);
+    this.ensureObserver();
+    this.applyA11y();
+    this.applyTheme();
+    this.syncTally();
+  }
+  // Tally motion (tally-motion.js): one controller per visible stage. Created when a stage appears, destroyed when it
+  // leaves the DOM; controllers pause off-screen / in background tabs and never start under reduced motion.
+  syncTally() {
+    // Resolve through the rendered node's window: the logic class may run in a different realm than helmet scripts.
+    const root = this.screenRef.current, TM = root && root.ownerDocument.defaultView.TallyMotion; if (!TM || !root) return;
+    this.tm = this.tm || {};
+    ['welcome', 'empty', 'done', 'loading', 'error'].forEach(id => {
+      const el = root.querySelector('[data-tally-stage="' + id + '"]'), c = this.tm[id];
+      if (c && c.stage !== el) { c.destroy(); delete this.tm[id]; }
+      if (!el) return;
+      // All done: the card is pre-mounted (hidden). Celebrate in the commit that reveals it, only for a fresh qualifying tick.
+      const card = id === 'done' ? el.closest('[data-all-done]') : null;
+      const celebrate = !!(card && !card.hidden && this.celebrateAt && Date.now() - this.celebrateAt < 3000);
+      if (celebrate) this.celebrateAt = 0;
+      const auto = id === 'welcome' || id === 'empty' || (id === 'error' && !this.errorRepeat);
+      if (!this.tm[id]) this.tm[id] = TM.controller(el, id, { autoplay: auto, expire: id === 'done' ? 2500 : 0 });
+      if (celebrate) this.tm[id].play();
+      if (id === 'loading' && this.state.loadSlow && !this.loadPlayed) { this.loadPlayed = true; this.tm[id].play(); }
+    });
+  }
+  // "Today's tasks" for All done: due today, plus overdue tasks that are still open or were completed today.
+  todaySet(tasks) {
+    return tasks.filter(t => {
+      if (!t.due) return false;
+      const n = this.diff(t.due);
+      if (n === 0) return true;
+      return n < 0 && (!t.done || (t.completedAt && this.diff(this.keyOf(t.completedAt)) === 0));
+    });
+  }
+  // Theme preference: user's saved choice (light | dark | system) is the single source of truth; "system" when nothing valid is saved.
+  validPref(v) { return v === 'light' || v === 'dark' || v === 'system' ? v : null; }
+  readPref() {
+    const a = this.validPref(document.documentElement.getAttribute('data-dt-pref'));
+    if (a) return a;
+    try { return this.validPref(localStorage.getItem('dailyTasks.themePref')) || 'system'; } catch (e) { return 'system'; }
+  }
+  isDark() { const p = this.state.themePref; return p === 'dark' || (p === 'system' && this.state.sysDark); }
+  freezeTransitions() {
+    const h = document.documentElement; h.setAttribute('data-dt-switching', '');
+    clearTimeout(this.ft); this.ft = setTimeout(() => h.removeAttribute('data-dt-switching'), 80);
+  }
+  setThemePref = v => {
+    const p = this.validPref(v); if (!p) return;
+    try { localStorage.setItem('dailyTasks.themePref', p); } catch (e) {}
+    if (p === this.state.themePref) return;
+    this.freezeTransitions();
+    this.setState({ themePref: p });
+  };
+  openThemeDialog = () => { this.pushFocus(); this.setState({ dialog: { kind: 'theme' }, snack: null }); this.focusLater('[data-layer="dialog"] input[type="radio"]:checked'); };
+  // Theme 1c tokens live in the helmet style; this only switches light/dark. DS data-mode/data-theme are not used.
+  // CSS resolves light/dark from data-dt-pref (+ OS media query for System); JS only mirrors the preference.
+  applyTheme() {
+    const h = document.documentElement;
+    h.removeAttribute('data-mode'); h.removeAttribute('data-dt-theme'); h.style.colorScheme = '';
+    if (h.getAttribute('data-dt-pref') !== this.state.themePref) h.setAttribute('data-dt-pref', this.state.themePref);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.slowT);
+    Object.values(this.tm || {}).forEach(c => c.destroy()); this.tm = {};
+    clearTimeout(this.lt); clearTimeout(this.st); clearTimeout(this.svt); clearTimeout(this.at);
+    this.mo && this.mo.disconnect();
+    this.mq && this.mq.removeEventListener('change', this.onMq);
+    this.onStorage && window.removeEventListener('storage', this.onStorage);
+    clearTimeout(this.ft);
+  }
+  componentDidUpdate(pp) {
+    if (pp.simulate !== this.props.simulate) { this.saveFailed = false; this.failedBefore = false; this.errorRepeat = false; this.retryFocus = false; this.setState({ loadState: 'loading', retried: false, ...(pp.simulate === 'Empty list' ? { tasks: this.sample() } : {}) }, () => this.load()); }
+    // A Tweaks change counts as a manual selection. The host's initial delivery of a stored tweak value
+    // (undefined → value right after mount) is ignored so it can't overwrite the user's saved preference.
+    if (pp.theme !== this.props.theme && this.props.theme && !(pp.theme === undefined && Date.now() - this.mountedAt < 2000)) this.setThemePref(String(this.props.theme).toLowerCase());
+    // Tweaks "Replay first visit" clears the saved flag (ignored on the host's initial prop delivery).
+    if (pp.onboarding !== this.props.onboarding && this.props.onboarding === 'Replay first visit' && !(pp.onboarding === undefined && Date.now() - this.mountedAt < 2000)) {
+      try { localStorage.removeItem('dailyTasks.onboarded'); } catch (e) {}
+      this.setState({ onboarded: false });
+    }
+    this.syncOnboardAttr();
+    if (pp.reduceMotion !== this.props.reduceMotion && this.props.reduceMotion) Object.values(this.tm || {}).forEach(c => c.stop());
+    this.ensureObserver();
+    this.applyA11y();
+    this.applyTheme();
+    this.syncTally();
+  }
+  ensureObserver() {
+    const r = this.screenRef.current;
+    if (!r || this.observed === r) return;
+    this.mo && this.mo.disconnect();
+    // Run synchronously in the observer microtask (rAF is throttled in background frames). We only observe childList/characterData, and applyA11y only writes attributes, so it can't re-trigger itself.
+    this.mo = new MutationObserver(() => { if (this.inA11y) return; this.inA11y = true; try { this.applyA11y(); } finally { this.inA11y = false; } });
+    this.mo.observe(r, { childList: true, subtree: true, characterData: true });
+    this.observed = r;
+  }
+  sim() { return this.props.simulate ?? 'None'; }
+  // Loading Tally: revealed only if the load is still pending after 1 s; hidden the moment it settles (never delays content).
+  load() {
+    clearTimeout(this.lt); clearTimeout(this.slowT);
+    this.loadPlayed = false;
+    if (this.state.loadSlow) this.setState({ loadSlow: false });
+    this.slowT = setTimeout(() => { if (this.state.loadState === 'loading') this.setState({ loadSlow: true }); }, 1000);
+    if (this.sim() === 'Loading') return;
+    this.lt = setTimeout(() => {
+      clearTimeout(this.slowT);
+      const fail = (this.sim() === 'Load error' && !this.state.retried) || this.sim() === 'Load error (retry fails)';
+      const fromRetry = this.retryFocus; this.retryFocus = false;
+      if (fail) {
+        // Consecutive failure (a retry that failed again): static Error pose, no replay; say so explicitly.
+        this.errorRepeat = !!this.failedBefore; this.failedBefore = true;
+        this.setState({ loadState: 'error', loadSlow: false });
+        this.announce(this.errorRepeat ? 'Still couldn’t load your tasks. Try again.' : 'Couldn’t load your tasks');
+        if (fromRetry) this.focusLater('[data-empty-action] button', 6, true);
+        return;
+      }
+      this.failedBefore = false; this.errorRepeat = false;
+      if (fromRetry) this.focusLater(() => { const h = this.q('[data-layer="app"] [role="heading"]'); if (h) h.tabIndex = -1; return h; }, 6, true);
+      { const none = this.sim() === 'Empty list'; this.setState(none ? { loadState: 'ready', loadSlow: false, tasks: [] } : { loadState: 'ready', loadSlow: false }); this.announce((none ? 0 : this.state.tasks.length) + ' tasks loaded'); }
+    // Simulated local read. Kept under the 1 s Tally threshold: at 1.2 s the loading Tally flashed in for ~200 ms before content replaced it.
+    }, 800);
+  }
+  announce(msg) { if (!this.state.onboarded) { this.pendingAnnounce = msg; return; } clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: msg }), 60); }
+  setFilter(f) {
+    if (this.state.filter === f) return;
+    const ts = this.state.tasks, n = f === 'all' ? ts.length : ts.filter(t => f === 'active' ? !t.done : t.done).length;
+    this.setState({ filter: f });
+    this.announce(f === 'all' ? 'Showing all ' + n + ' tasks' : 'Showing ' + n + ' ' + f + (n === 1 ? ' task' : ' tasks'));
+  }
+  // Retries the actual (simulated) task load. Focus returns to Try again on failure, or the Today heading on success.
+  // While retrying, the Try again button unmounts; park focus on the loading status (tabindex -1, no visible ring) so keyboard and
+  // screen reader users keep their place, and focusing it reads "Loading tasks…" once (no extra live announcement).
+  retry = () => {
+    this.retryFocus = true;
+    this.setState({ loadState: 'loading', retried: true }, () => {
+      const st = this.q('[data-loading-status]'); if (st) st.focus({ preventScroll: true });
+      this.load();
+    });
+  };
+
+  // Accessibility shims: DS components don't expose aria props, so wire names/descriptions after render.
+  applyA11y() {
+    const root = this.screenRef.current; if (!root) return;
+    const layers = [...root.querySelectorAll('[data-layer]')];
+    const top = layers[layers.length - 1];
+    layers.forEach(l => { const v = l !== top; if (l.inert !== v) l.inert = v; });
+    root.querySelectorAll('.m3-topbar-big .t, .m3-topbar-title').forEach(el => {
+      if (el.textContent.trim()) { el.setAttribute('role', 'heading'); el.setAttribute('aria-level', '1'); }
+      else { el.removeAttribute('role'); el.removeAttribute('aria-level'); }
+    });
+    root.querySelectorAll('.m3-topbar .m3-iconbtn[aria-label^="Theme:"]').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
+    root.querySelectorAll('.m3-topbar-row').forEach(r => {
+      const first = r.firstElementChild;
+      if (first && first.classList.contains('m3-iconbtn') && first.getAttribute('aria-label') === 'ArrowBack') first.setAttribute('aria-label', 'Back');
+    });
+    root.querySelectorAll('[data-field]').forEach(w => {
+      const k = w.dataset.field, input = w.querySelector('input,textarea'); if (!input) return;
+      const lab = w.querySelector('.m3-field-label'), sup = w.querySelector('.m3-field-support');
+      input.id = 'in-' + k;
+      if (lab) { lab.id = 'lbl-' + k; input.setAttribute('aria-labelledby', lab.id); }
+      if (sup) { sup.id = 'sup-' + k; input.setAttribute('aria-describedby', sup.id); } else input.removeAttribute('aria-describedby');
+      input.setAttribute('aria-invalid', w.dataset.invalid === 'true' ? 'true' : 'false');
+      if (w.dataset.required === 'true') input.setAttribute('aria-required', 'true');
+      const trail = w.querySelector('.m3-field-trail'); trail && trail.setAttribute('aria-hidden', 'true');
+    });
+    root.querySelectorAll('.m3-bottomsheet').forEach(s => {
+      s.setAttribute('aria-modal', 'true'); s.setAttribute('aria-labelledby', 'sheet-title');
+      const h = s.querySelector('.m3-bottomsheet-handle'); h && h.setAttribute('aria-hidden', 'true');
+    });
+    root.querySelectorAll('.m3-dialog').forEach(d => {
+      const h = d.querySelector('.m3-dialog-headline'), b = d.querySelector('.m3-dialog-body');
+      if (h) { h.id = 'dlg-h'; d.setAttribute('aria-labelledby', 'dlg-h'); }
+      if (b) { b.id = 'dlg-b'; d.setAttribute('aria-describedby', 'dlg-b'); }
+      d.setAttribute('role', this.state.dialog && this.state.dialog.kind === 'delete' ? 'alertdialog' : 'dialog');
+      if (this.state.dialog && this.state.dialog.kind === 'theme') d.removeAttribute('aria-describedby');
+      const ic = d.querySelector('.m3-dialog-icon'); ic && ic.setAttribute('aria-hidden', 'true');
+    });
+    root.querySelectorAll('.m3-fsdialog').forEach(d => {
+      const t = d.querySelector('.m3-fsdialog-title'); if (t) { t.id = 'fs-title'; t.setAttribute('role', 'heading'); t.setAttribute('aria-level', '2'); d.setAttribute('aria-labelledby', 'fs-title'); }
+    });
+    root.querySelectorAll('.m3-datepicker').forEach(dp => {
+      dp.setAttribute('aria-modal', 'true'); dp.setAttribute('aria-label', 'Select due date');
+      const edit = dp.querySelector('.m3-datepicker-head .m3-iconbtn'); if (edit) edit.style.display = 'none';
+      const mon = dp.querySelector('.m3-datepicker-month');
+      // DS month/year button has no behaviour (no year view): strip its interactive affordance; month is exposed via the listbox label + announcement.
+      if (mon) {
+        mon.tabIndex = -1; mon.setAttribute('aria-hidden', 'true'); mon.removeAttribute('aria-live');
+        mon.style.pointerEvents = 'none'; mon.style.cursor = 'default';
+        const ar = mon.querySelector('svg'); if (ar) ar.style.display = 'none';
+        const mt = mon.textContent.trim();
+        if (this.lastMonth && mt !== this.lastMonth) this.announce(mt);
+        this.lastMonth = mt;
+      }
+      const [mName, yr] = (mon ? mon.textContent.trim() : '').split(' ');
+      const mi = ['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(mName);
+      // DS grid has role="grid" without rows/gridcells, and aria-selected on plain buttons is invalid.
+      // Expose as listbox > option (aria-selected valid there) with one roving tab stop; arrow keys move.
+      const grid = dp.querySelector('.m3-datepicker-grid');
+      if (grid) { grid.setAttribute('role', 'listbox'); grid.setAttribute('aria-label', mon ? mon.textContent.trim() : 'Calendar'); }
+      dp.querySelectorAll('.m3-datepicker-dow').forEach(w => w.setAttribute('aria-hidden', 'true'));
+      const days = [...dp.querySelectorAll('.m3-datepicker-day')], valid = days.filter(b => b.dataset.outside !== 'true');
+      const rove = valid.find(b => b === document.activeElement) || valid.find(b => b.dataset.rove === '1') || valid.find(b => b.getAttribute('aria-selected') === 'true') || valid.find(b => b.dataset.today === 'true') || valid[0];
+      days.forEach(b => {
+        const n = parseInt(b.textContent, 10);
+        if (b.dataset.outside === 'true' || !n) { b.tabIndex = -1; b.disabled = true; b.setAttribute('aria-hidden', 'true'); b.removeAttribute('role'); delete b.dataset.rove; return; }
+        b.disabled = false; b.removeAttribute('aria-hidden'); b.setAttribute('role', 'option');
+        if (b === rove) { b.tabIndex = 0; b.dataset.rove = '1'; } else { b.tabIndex = -1; delete b.dataset.rove; }
+        if (mi >= 0) b.setAttribute('aria-label', new Date(+yr, mi, n).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+        b.removeAttribute('aria-pressed');
+        if (b.dataset.today === 'true') b.setAttribute('aria-current', 'date'); else b.removeAttribute('aria-current');
+      });
+    });
+    // Mount wrappers sit between DS <ul role="list"> and its <li>s; mark them presentational so list > listitem holds.
+    root.querySelectorAll('.m3-list li.m3-listitem').forEach(li => {
+      for (let p = li.parentElement; p && !p.classList.contains('m3-list'); p = p.parentElement) p.setAttribute('role', 'none');
+    });
+    root.querySelectorAll('[data-progress] .m3-linear').forEach(p => p.setAttribute('aria-labelledby', 'progress-label'));
+    root.querySelectorAll('.m3-snackbar').forEach(s => s.removeAttribute('role'));
+  }
+
+  // focus management
+  q(sel) { return this.screenRef.current ? this.screenRef.current.querySelector(sel) : null; }
+  focusLater(target, tries = 4, fb = false) {
+    setTimeout(() => {
+      const el = typeof target === 'function' ? target() : typeof target === 'string' ? this.q(target) : target;
+      if (el && el.isConnected && !el.closest('[inert]')) el.focus();
+      else if (tries > 0) this.focusLater(target, tries - 1, fb);
+      else if (fb) { const f = this.fallbackEl(); f && f.focus(); }
+    }, 70);
+  }
+  pushFocus() { this.focusStack.push(document.activeElement); }
+  restoreFocus() {
+    const el = this.focusStack.pop();
+    this.focusLater(() => el && el.isConnected && el !== document.body && !el.closest('[inert]') ? el : null, 4, true);
+  }
+  topLayer() { const r = this.screenRef.current; const l = r ? [...r.querySelectorAll('[data-layer]')] : []; return l[l.length - 1] || null; }
+  // Where focus lands when its previous owner is gone: first control of the top modal, else the page's main landmark control.
+  fallbackEl() {
+    const top = this.topLayer(); if (!top) return null;
+    if (top.dataset.layer === 'app') return this.q('[data-detail-heading]') || this.q('[data-fab] button') || top.querySelector('button:not([disabled])');
+    return top.querySelector('input,textarea,button:not([disabled])');
+  }
+  trapTab(e) {
+    const top = this.topLayer(); if (!top || top.dataset.layer === 'app' || top.dataset.layer === 'welcome') return;
+    const f = [...top.querySelectorAll('button,input,textarea,select,a[href],[tabindex]')].filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+  }
+  // Calendar keys: arrows (cross into the adjacent month at the edges), Home/End (first/last day of the week, crossing months),
+  // PageUp/PageDown (previous/next month, same day), Shift+PageUp/PageDown (previous/next year).
+  moveDay(e) {
+    const grid = e.target.closest('.m3-datepicker-grid'); if (!grid) return;
+    const days = [...grid.querySelectorAll('.m3-datepicker-day')].filter(b => b.dataset.outside !== 'true' && parseInt(b.textContent, 10));
+    const i = days.indexOf(e.target); if (i < 0) return;
+    // Home/End (APG date picker dialog): first/last day of the current week. The column comes from the cell's position in
+    // the rendered grid (leading blank cells included), so it follows whatever first weekday the calendar uses.
+    const col = [...grid.querySelectorAll('.m3-datepicker-day')].indexOf(e.target) % 7;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -col, End: 6 - col }[e.key];
+    const len = days.length, d = i + 1;
+    let months = 0, targetDay = null, j = null;
+    if (step !== undefined) { const t = i + step; if (t < 0) { months = -1; targetDay = t; } else if (t >= len) { months = 1; targetDay = t - len + 1; } else j = t; }
+    else if (e.key === 'PageUp' || e.key === 'PageDown') { months = (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1); targetDay = d; }
+    else return;
+    e.preventDefault();
+    const focusDay = n => { days.forEach(b => { b.tabIndex = -1; delete b.dataset.rove; }); n.tabIndex = 0; n.dataset.rove = '1'; n.focus(); };
+    if (j !== null) { focusDay(days[j]); return; }
+    const nav = [...grid.closest('.m3-datepicker').querySelectorAll('.m3-datepicker-nav .m3-iconbtn')];
+    const btn = nav[months < 0 ? 0 : nav.length - 1]; if (!btn) return;
+    // Month changes are React state updates; click one at a time so a 12-month (year) jump doesn't batch into one.
+    const steps = Math.abs(months);
+    const after = () => {
+      const g = this.q('.m3-datepicker-grid'); if (!g) return;
+      const nd = [...g.querySelectorAll('.m3-datepicker-day')].filter(b => b.dataset.outside !== 'true' && parseInt(b.textContent, 10));
+      // Negative target = counted back from the new month's end (-1 = last day); positive = 1-based day, clamped.
+      const idx = targetDay < 0 ? nd.length + targetDay : Math.min(targetDay, nd.length) - 1;
+      const n = nd[Math.max(0, idx)]; if (!n) return;
+      nd.forEach(b => { b.tabIndex = -1; delete b.dataset.rove; }); n.tabIndex = 0; n.dataset.rove = '1'; n.focus();
+    };
+    const label = () => { const g = this.q('.m3-datepicker-grid'); return g ? g.getAttribute('aria-label') : ''; };
+    // Wait for the month to re-render: microtasks first (React flushes click updates there), timer as a fallback.
+    const settle = (prev, cb, n = 0) => {
+      if (label() !== prev || n > 6) { cb(); return; }
+      if (n < 4) Promise.resolve().then(() => settle(prev, cb, n + 1)); else setTimeout(() => settle(prev, cb, n + 1), 0);
+    };
+    const step1 = k => {
+      if (k >= steps) { settle(null, after); return; }
+      const nb = [...(this.q('.m3-datepicker') || document).querySelectorAll('.m3-datepicker-nav .m3-iconbtn')];
+      const b = nb[months < 0 ? 0 : nb.length - 1]; if (!b) return;
+      const prev = label(); b.click(); settle(prev, () => step1(k + 1));
+    };
+    step1(0);
+  }
+
+  // snackbar
+  // Action snackbars stay 10s (M3 max), plain ones 4s; both pause while hovered or focused. Announced via the app live region.
+  showSnack(msg, action, fn, focusTarget) {
+    this.snackFn = fn; this.snackTarget = focusTarget;
+    this.setState({ snack: { msg, action, twoLine: msg.length > 30 } });
+    this.announce(msg + (action ? '. ' + action + ' available.' : ''));
+    this.armSnack(action ? 10000 : 4000);
+  }
+  // Timer keeps the real remaining time. Hover and focus are tracked separately; it resumes only when neither holds it,
+  // and focus moving between the snackbar's own buttons doesn't count as leaving.
+  armSnack(ms) { clearTimeout(this.st); this.snackLeft = ms; this.snackHold = {}; this.startSnack(); }
+  startSnack() {
+    clearTimeout(this.st);
+    if (!this.state.snack || Object.keys(this.snackHold || {}).length) return;
+    this.snackEnd = Date.now() + this.snackLeft;
+    this.st = setTimeout(() => { this.st = 0; this.setState({ snack: null }); }, this.snackLeft);
+  }
+  holdSnack(why, on) {
+    if (!this.state.snack) return;
+    const h = this.snackHold || (this.snackHold = {}), was = Object.keys(h).length > 0;
+    if (on) h[why] = true; else delete h[why];
+    const now = Object.keys(h).length > 0;
+    if (!was && now) { clearTimeout(this.st); this.st = 0; this.snackLeft = Math.max(0, this.snackEnd - Date.now()); }
+    else if (was && !now) { this.snackLeft = Math.max(this.snackLeft, 1500); this.startSnack(); }
+  }
+  pauseSnack = e => this.holdSnack(e && e.type === 'mouseenter' ? 'hover' : 'focus', true);
+  resumeSnack = e => {
+    if (e && e.type === 'blur' && e.currentTarget && e.relatedTarget && e.currentTarget.contains(e.relatedTarget)) return;
+    this.holdSnack(e && e.type === 'mouseleave' ? 'hover' : 'focus', false);
+  };
+  hideSnack = () => {
+    const had = document.activeElement && document.activeElement.closest && document.activeElement.closest('.m3-snackbar');
+    clearTimeout(this.st); this.snackHold = {}; this.setState({ snack: null });
+    if (had) this.focusLater(() => this.fallbackEl());
+  };
+  snackAction = () => {
+    const f = this.snackFn, tgt = this.snackTarget;
+    clearTimeout(this.st); this.snackHold = {}; this.setState({ snack: null }); f && f();
+    if (tgt) this.focusLater(tgt, 4, true);
+  };
+
+  // tasks
+  updateTask(id, patch) { this.setState(s => ({ tasks: s.tasks.map(t => t.id === id ? { ...t, ...patch } : t) })); }
+  setDone(id, done) { this.updateTask(id, { done, completedAt: done ? new Date() : null }); }
+  toggle(id) {
+    const t = this.state.tasks.find(x => x.id === id); if (!t) return;
+    const done = !t.done;
+    const ae = document.activeElement, fromRow = !!(ae && ae.closest && ae.closest('[data-check="' + id + '"]'));
+    const target = this.state.view === 'today' ? '[data-check="' + id + '"] input' : '[data-detail-toggle] button';
+    // Qualifying event: this completion closes the last open task in today's set (user action only; Undo/reopen never qualify).
+    const open = done ? this.todaySet(this.state.tasks).filter(x => !x.done) : [];
+    const allDoneNow = open.length === 1 && open[0].id === id;
+    this.celebrateAt = allDoneNow ? Date.now() : 0;
+    this.setDone(id, done);
+    // Completed tasks stay in place briefly (struck through) before moving to "Completed".
+    // Rows re-order afterwards, so keep keyboard focus on the same task's checkbox.
+    if (done && this.state.view === 'today') {
+      this.setState(s => ({ settling: { ...s.settling, [id]: true } }));
+      setTimeout(() => {
+        // The All done card is inserted above the list. Near the top, suspend scroll anchoring for this one insertion so the
+        // card appears in view (the browser would otherwise scroll down by its height and hide it). Further down, anchoring
+        // stays on so the content being read doesn't shift.
+        const m = allDoneNow && this.q('[data-layer="app"] main');
+        if (m && m.scrollTop < 140) {
+          m.style.overflowAnchor = 'none';
+          // Nudge 1px and back before re-enabling so the browser picks a fresh anchor (else it "corrects" by the card height later).
+          setTimeout(() => { const y = m.scrollTop; m.scrollTop = y + 1; m.scrollTop = y; requestAnimationFrame(() => { m.style.overflowAnchor = ''; }); }, 600);
+        }
+        this.setState(s => { const n = { ...s.settling }; delete n[id]; return { settling: n }; });
+        const a = document.activeElement;
+        if (fromRow && (a === ae || a === document.body)) this.focusLater(target, 4, true);
+      }, 900);
+    } else if (fromRow) this.focusLater(target, 4, true);
+    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => { this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed'); }, target);
+  }
+  openDetails(id) { this.setState({ view: 'details', currentId: id, scrolledDetail: false, snack: null }); this.focusLater('[data-detail-heading]'); }
+  back = () => { const id = this.state.currentId; this.setState({ view: 'today' }); this.focusLater('[data-open="' + id + '"]'); };
+
+  // form
+  dueKey(f) {
+    if (f.due === 'none') return null;
+    if (f.due === 'today') return this.todayKey();
+    if (f.due === 'tomorrow') return this.keyOf(this.addDays(this.today(), 1));
+    return f.customKey;
+  }
+  modeFor(k) { if (!k) return 'none'; const n = this.diff(k); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'custom'; }
+  validate(f) {
+    const k = f.due === 'custom' ? f.customKey : null;
+    return { title: !f.title.trim(), date: !!k && k < this.todayKey() && k !== f.origDue };
+  }
+  setForm(p) { this.setState(s => ({ form: { ...s.form, ...p } })); }
+  setTitle = v => this.setForm({ title: v, saveError: false });
+  setNotes = v => this.setForm({ notes: v });
+  formDirty() {
+    const f = this.state.form;
+    if (this.state.sheet) return !!(f.title.trim() || f.notes.trim());
+    const t = this.cur(); if (!t) return false;
+    return f.title !== t.title || f.notes !== t.notes || this.dueKey(f) !== t.due;
+  }
+  focusInvalid(v, layer) {
+    this.focusLater(v.title ? '[data-layer="' + layer + '"] [data-field="title"] input' : '[data-layer="' + layer + '"] [data-due-group] button[aria-pressed="true"]');
+  }
+
+  openSheet = () => {
+    this.pushFocus();
+    this.setState({ sheet: true, snack: null, form: this.blankForm() });
+    this.focusLater('[data-layer="sheet"] [data-field="title"] input');
+  };
+  closeSheet() { this.setState({ sheet: false }); this.restoreFocus(); }
+  requestCloseSheet = () => { if (this.state.form.saving) return; if (this.formDirty()) this.openDialog('discardNew'); else this.closeSheet(); };
+  onSubmitCreate = e => { e && e.preventDefault && e.preventDefault(); this.submitCreate(); };
+  submitCreate() {
+    const f = this.state.form; if (f.saving) return;
+    const v = this.validate(f);
+    if (v.title || v.date) { this.setForm({ submitted: true }); this.focusInvalid(v, 'sheet'); return; }
+    this.setForm({ saving: true, saveError: false, submitted: true });
+    this.svt = setTimeout(() => {
+      if (this.sim() === 'Save error' && !this.saveFailed) { this.saveFailed = true; this.setForm({ saving: false, saveError: true }); return; }
+      const f2 = this.state.form;
+      const task = { id: 't' + Date.now(), title: f2.title.trim(), notes: f2.notes.trim(), due: this.dueKey(f2), done: false, completedAt: null, createdAt: new Date() };
+      this.setState(s => ({ tasks: [task, ...s.tasks], sheet: false, form: { ...s.form, saving: false }, filter: s.filter === 'completed' ? 'all' : s.filter }));
+      this.restoreFocus();
+      this.showSnack('Task created', 'View', () => this.openDetails(task.id));
+    }, 700);
+  }
+
+  cur() { return this.state.tasks.find(t => t.id === this.state.currentId); }
+  openEdit = () => {
+    const t = this.cur(); if (!t) return;
+    this.pushFocus();
+    this.setState({ edit: true, snack: null, form: { ...this.blankForm(), title: t.title, notes: t.notes, due: this.modeFor(t.due), customKey: t.due, origDue: t.due } });
+    this.focusLater('[data-layer="edit"] [data-field="title"] input');
+  };
+  closeEdit() { this.setState({ edit: false }); this.restoreFocus(); }
+  requestCloseEdit = () => { if (this.formDirty()) this.openDialog('discardEdit'); else this.closeEdit(); };
+  saveEdit = () => {
+    const f = this.state.form, v = this.validate(f);
+    if (v.title || v.date) { this.setForm({ submitted: true }); this.focusInvalid(v, 'edit'); return; }
+    const dirty = this.formDirty();
+    if (dirty) this.updateTask(this.state.currentId, { title: f.title.trim(), notes: f.notes.trim(), due: this.dueKey(f) });
+    this.closeEdit();
+    if (dirty) this.showSnack('Changes saved');
+  };
+
+  openPicker = () => { this.lastMonth = null; this.pushFocus(); this.setState({ picker: true }); this.focusLater('.m3-datepicker-day[aria-selected="true"]'); };
+  closePicker = () => { this.setState({ picker: false }); this.restoreFocus(); };
+  confirmPicker = d => { this.setForm({ due: 'custom', customKey: this.keyOf(d) }); this.setState({ picker: false }); this.restoreFocus(); };
+
+  // dialogs
+  openDialog(kind) { this.pushFocus(); this.setState({ dialog: { kind }, snack: null }); this.focusLater('[data-layer="dialog"] .m3-dialog-actions button'); }
+  closeDialog = () => { this.setState({ dialog: null }); this.restoreFocus(); };
+  confirmDialog = () => {
+    const kind = this.state.dialog && this.state.dialog.kind;
+    if (kind === 'delete') {
+      const idx = this.state.tasks.findIndex(t => t.id === this.state.currentId), task = this.state.tasks[idx];
+      this.focusStack.pop();
+      this.setState(s => ({ dialog: null, view: 'today', tasks: s.tasks.filter(t => t.id !== task.id) }));
+      this.focusLater('[data-fab] button');
+      this.showSnack('Task deleted', 'Undo', () => {
+        this.setState(s => { const a = [...s.tasks]; a.splice(Math.min(idx, a.length), 0, task); return { tasks: a }; });
+        this.announce('Task restored');
+        this.focusLater('[data-open="' + task.id + '"]');
+      });
+    } else if (kind === 'discardNew') {
+      this.focusStack.pop(); this.setState({ dialog: null, sheet: false }); this.restoreFocus();
+    } else if (kind === 'discardEdit') {
+      this.focusStack.pop(); this.setState({ dialog: null, edit: false }); this.restoreFocus();
+    }
+  };
+
+  onKeyDown = e => {
+    if (e.key === 'Tab') return this.trapTab(e);
+    if (/^(Arrow|Home$|End$|Page)/.test(e.key) && e.target.classList && e.target.classList.contains('m3-datepicker-day')) return this.moveDay(e);
+    if (e.key !== 'Escape') return;
+    const s = this.state;
+    if (s.dialog) this.closeDialog();
+    else if (s.picker) this.closePicker();
+    else if (s.edit) this.requestCloseEdit();
+    else if (s.sheet) this.requestCloseSheet();
+    else if (s.snack) this.hideSnack();
+    else if (s.view === 'details') this.back();
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+
+  sortActive(a, b) {
+    if (a.due && b.due) return a.due < b.due ? -1 : a.due > b.due ? 1 : a.createdAt - b.createdAt;
+    if (a.due) return -1; if (b.due) return 1;
+    return a.createdAt - b.createdAt;
+  }
+
+  renderVals() {
+    const s = this.state, p = this.props;
+    const NS = window.Material3DesignSystem_000db0;
+    const dark = this.isDark();
+    const prefName = { system: 'System default', light: 'Light', dark: 'Dark' }[s.themePref];
+    const vw = Number(p.viewport ?? '390');
+    const vh = { 360: 800, 390: 844, 412: 915 }[vw] || 844;
+    const zoomVal = parseInt(p.zoom ?? '100%', 10) / 100;
+    const rmForced = !!p.reduceMotion;
+    const isReady = s.loadState === 'ready';
+    const tk = this.todayKey();
+    const now = this.today();
+    const LONG = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+    const row = t => {
+      const n = t.due ? this.diff(t.due) : null, overdue = !t.done && n !== null && n < 0;
+      let meta = '', icon = null;
+      if (t.done) {
+        const c = this.diff(this.keyOf(t.completedAt || now));
+        meta = c === 0 ? 'Completed today' : c === -1 ? 'Completed yesterday' : 'Completed ' + this.short(this.keyOf(t.completedAt)); icon = 'Check';
+      }
+      else if (overdue) { meta = n === -1 ? 'Due yesterday' : 'Due ' + (-n) + ' days ago'; icon = 'Today'; }
+      else if (n !== null && n > 0) { meta = n === 1 ? 'Tomorrow' : this.short(t.due); icon = 'Today'; }
+      else if (t.notes) meta = t.notes;
+      return {
+        id: t.id, title: t.title, done: t.done, meta, hasMeta: !!meta,
+        metaIcon: !!icon, metaIconName: icon || 'Today', ws: icon ? 'normal' : 'nowrap',
+        metaColor: overdue ? 'var(--md-sys-color-error)' : 'var(--md-sys-color-on-surface-variant)',
+        titleColor: t.done ? 'var(--md-sys-color-on-surface-variant)' : 'var(--md-sys-color-on-surface)',
+        deco: t.done ? 'line-through' : 'none',
+        checkLabel: (t.done ? 'Reopen task: ' : 'Complete task: ') + t.title,
+        onToggle: () => this.toggle(t.id), onOpen: () => this.openDetails(t.id)
+      };
+    };
+    const open = t => !t.done || s.settling[t.id];
+    const active = s.tasks.filter(open).sort((a, b) => this.sortActive(a, b));
+    const completed = s.tasks.filter(t => t.done).sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+    const doneList = s.tasks.filter(t => t.done && !s.settling[t.id]).sort((a, b) => (b.completedAt || 0) - (a.completedAt || 0));
+    const sections = [];
+    const add = (key, label, items, color) => {
+      if (!items.length) return;
+      const expanded = !s.collapsed[key];
+      sections.push({
+        hid: 'sec-' + key, lid: 'list-' + key, label, items: items.map(row), expanded, expStr: expanded ? 'true' : 'false',
+        rot: expanded ? 0 : -90, color: color || 'var(--md-sys-color-on-surface)',
+        countLabel: String(items.length), aria: label + ', ' + items.length + (items.length === 1 ? ' task' : ' tasks'),
+        toggle: () => this.setState(st => ({ collapsed: { ...st.collapsed, [key]: !st.collapsed[key] } }))
+      });
+    };
+    if (isReady) {
+      if (s.filter !== 'completed') {
+        const b = t => t.due ? Math.sign(this.diff(t.due)) : 2;
+        add('overdue', 'Overdue', active.filter(t => b(t) === -1), 'var(--md-sys-color-error)');
+        add('today', 'Today', active.filter(t => b(t) === 0));
+        add('upcoming', 'Upcoming', active.filter(t => b(t) === 1));
+        add('nodate', 'No date', active.filter(t => b(t) === 2));
+      }
+      if (s.filter !== 'active') add('done', 'Completed', doneList);
+    }
+    const total = s.tasks.length;
+
+    let empty = null;
+    if (s.loadState === 'error') empty = { errTally: true, icon: 'Error', title: 'Couldn’t load your tasks', body: 'Something went wrong. Please try again.', hasAction: true, actionLabel: 'Try again', actionIcon: 'Refresh', variant: 'filled', onAction: this.retry, bg: 'var(--md-sys-color-error-container)', fg: 'var(--md-sys-color-on-error-container)' };
+    else if (isReady && !sections.length) {
+      const base = { bg: 'var(--md-sys-color-secondary-container)', fg: 'var(--md-sys-color-on-secondary-container)', variant: 'filled', actionIcon: 'Add', actionLabel: 'Add task', onAction: this.openSheet };
+      if (!total) empty = { ...base, tally: true, icon: 'CheckBoxOutlineBlank', title: 'No tasks yet', body: 'Add your first task to plan your day.', hasAction: true };
+      else if (s.filter === 'active') empty = { ...base, icon: 'Check', title: 'All caught up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: true };
+      else empty = { ...base, icon: 'CheckBox', title: 'Nothing completed yet', body: 'Tasks you check off will appear here.', hasAction: false };
+    }
+
+    if (empty) { empty.tally = !!empty.tally; empty.errTally = !!empty.errTally; empty.iconMode = !empty.tally && !empty.errTally; }
+    const tSet = this.todaySet(s.tasks), laterOpen = s.tasks.filter(x => !x.done && (!x.due || this.diff(x.due) > 0)).length;
+    const allDone = {
+      // Card + its Tally stay mounted (hidden) on Today so the mascot is ready the instant the card is revealed.
+      mount: isReady && s.view === 'today',
+      show: isReady && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
+      body: laterOpen ? 'Nice work. ' + laterOpen + (laterOpen === 1 ? ' task is' : ' tasks are') + ' still coming up.' : 'Nice work. Enjoy the rest of your day.'
+    };
+    allDone.hidden = !allDone.show;
+    const t = this.cur();
+    let cur = { title: '', notesText: '', dueText: '', statusText: '', statusIcon: 'CheckBoxOutlineBlank', createdText: '', btnLabel: '', btnIcon: 'Check', btnVariant: 'filled', overdue: false, deco: 'none' };
+    if (t) {
+      const n = t.due ? this.diff(t.due) : null, overdue = !t.done && n !== null && n < 0;
+      cur = {
+        title: t.title, notesText: t.notes || 'No notes',
+        dueText: !t.due ? 'No due date' : (overdue ? 'Overdue • ' : '') + (n === 0 ? 'Today • ' : n === 1 ? 'Tomorrow • ' : '') + this.short(t.due),
+        statusText: t.done ? 'Completed ' + this.rel(this.keyOf(t.completedAt || now)).replace(/^(Today|Tomorrow|Yesterday)$/, m => m.toLowerCase()) : 'To do',
+        statusIcon: t.done ? 'CheckBox' : 'CheckBoxOutlineBlank',
+        createdText: this.dateText(t.createdAt),
+        btnLabel: t.done ? 'Reopen task' : 'Mark as complete', btnIcon: t.done ? 'Undo' : 'Check', btnVariant: t.done ? 'tonal' : 'filled',
+        overdue, deco: 'none'
+      };
+    }
+
+    const f = s.form, vr = this.validate(f);
+    const titleInvalid = f.submitted && vr.title;
+    const dateInvalid = vr.date && (f.submitted || f.due === 'custom');
+    const pickLabel = f.due === 'custom' && f.customKey ? this.short(f.customKey) : 'Pick a date';
+    const pickerKey = f.customKey || this.dueKey(f) || tk;
+
+    let dlg = { icon: undefined, headline: '', body: '', actions: null, isTheme: false };
+    if (s.dialog) {
+      const B = (label, onClick, k) => React.createElement(NS.Button, { key: k, variant: 'text', size: 's', onClick }, label);
+      if (s.dialog.kind === 'delete') dlg = { icon: 'Delete', headline: 'Delete task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', actions: [B('Cancel', this.closeDialog, 'c'), B('Delete', this.confirmDialog, 'd')] };
+      else if (s.dialog.kind === 'theme') dlg = { headline: 'Choose theme', body: '', isTheme: true, actions: [B('Done', this.closeDialog, 'd')] };
+      else if (s.dialog.kind === 'discardNew') dlg = { headline: 'Discard new task?', body: 'The details you entered won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
+      else dlg = { headline: 'Discard changes?', body: 'Your edits to this task won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
+    }
+
+    const isToday = s.view === 'today' || !t;
+    return {
+      screenRef: this.screenRef, onKeyDown: this.onKeyDown,
+      rmAttr: rmForced ? 'true' : 'false',
+      showWelcome: !s.onboarded, getStarted: this.completeOnboarding, welcomeBtnProps: { style: { width: '100%', whiteSpace: 'normal', height: 'auto', minHeight: 56 } },
+      caption: 'Daily Tasks • ' + vw + ' × ' + vh + ' dp • ' + (s.themePref === 'system' ? 'System · ' : '') + (dark ? 'Dark' : 'Light') + (zoomVal !== 1 ? ' • ' + Math.round(zoomVal * 100) + '% zoom' : ''),
+      vw, vh, zoomVal,
+      statusBg: isToday && s.scrolledToday || !isToday && s.scrolledDetail ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
+      chipRowBg: s.scrolledToday ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
+      isToday, isDetails: !isToday,
+      todaySubtitle: LONG, noIcon: null,
+      todayActions: [{ icon: dark ? 'LightMode' : 'DarkMode', label: 'Theme: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : '') + '. Change theme', onClick: this.openThemeDialog }],
+      themeOptions: [
+        { value: 'system', label: 'System default', desc: 'Follows your device · currently ' + (s.sysDark ? 'dark' : 'light'), hasDesc: true, checked: s.themePref === 'system' },
+        { value: 'light', label: 'Light', desc: '', hasDesc: false, checked: s.themePref === 'light' },
+        { value: 'dark', label: 'Dark', desc: '', hasDesc: false, checked: s.themePref === 'dark' }
+      ],
+      setThemePref: this.setThemePref,
+      scrolledToday: s.scrolledToday, scrolledDetail: s.scrolledDetail,
+      onScrollToday: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onScrollDetail: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledDetail) this.setState({ scrolledDetail: v }); },
+      isReady, notReady: !isReady, isLoading: s.loadState === 'loading',
+      progress: total ? completed.length / total : 0,
+      progressLabel: completed.length + ' of ' + total + ' done',
+      fAll: s.filter === 'all', fActive: s.filter === 'active', fCompleted: s.filter === 'completed',
+      setAll: () => this.setFilter('all'), setActive: () => this.setFilter('active'), setCompleted: () => this.setFilter('completed'),
+      sections, allDone, showEmpty: !!empty, empty: empty || { icon: 'Check', title: '', body: '', hasAction: false, actionLabel: '', variant: 'filled', bg: '', fg: '', tally: false, errTally: false, iconMode: false },
+      loadTally: { op: s.loadSlow ? 1 : 0, vis: s.loadSlow ? 'visible' : 'hidden' },
+      openSheet: this.openSheet,
+      back: this.back,
+      detailActions: [{ icon: 'Edit', label: 'Edit task', onClick: this.openEdit }, { icon: 'Delete', label: 'Delete task', onClick: () => this.openDialog('delete') }],
+      cur, toggleCurrent: () => t && this.toggle(t.id),
+      fullWidth: { style: { width: '100%' } },
+      // Size-m DS button is nowrap + fixed 56px; let its label wrap when zoomed so it isn't clipped (unchanged at 100%).
+      toggleProps: { style: { width: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', height: 'auto', minHeight: 56 } },
+      fieldProps: { style: { width: '100%', minWidth: 0 } },
+      liLines: zoomVal > 1 ? 3 : 2,
+      liveMsg: s.live,
+      sheetProps: { style: { maxHeight: '100%', overflowY: 'auto', margin: '0 auto', '--md-field-bg': 'var(--md-sys-color-surface-container-low)' } },
+      fsProps: { style: { height: '100%' } },
+      dialogProps: { style: { minWidth: 0, width: '100%' } },
+      sheetOpen: s.sheet, editOpen: s.edit, pickerOpen: s.picker, dialogOpen: !!s.dialog,
+      requestCloseSheet: this.requestCloseSheet, onSubmitCreate: this.onSubmitCreate,
+      requestCloseEdit: this.requestCloseEdit, saveEdit: this.saveEdit,
+      form: { ...f, savingStr: f.saving ? 'true' : 'false' },
+      createLabel: f.saving ? 'Creating…' : 'Create',
+      v: { titleInvalid, titleInvalidStr: titleInvalid ? 'true' : 'false', dateInvalid, dueDesc: dateInvalid ? 'due-error' : undefined },
+      setTitle: this.setTitle, setNotes: this.setNotes,
+      due: {
+        none: f.due === 'none', today: f.due === 'today', tomorrow: f.due === 'tomorrow', custom: f.due === 'custom', pickLabel,
+        setNone: () => this.setForm({ due: 'none' }), setToday: () => this.setForm({ due: 'today' }), setTomorrow: () => this.setForm({ due: 'tomorrow' })
+      },
+      openPicker: this.openPicker, closePicker: this.closePicker, confirmPicker: this.confirmPicker,
+      pickerInitial: this.fromKey(pickerKey), todayDate: now,
+      dlg, closeDialog: this.closeDialog,
+      snackOpen: !!s.snack, snack: s.snack || { msg: '', action: undefined, twoLine: false },
+      snackAction: this.snackAction, hideSnack: this.hideSnack, pauseSnack: this.pauseSnack, resumeSnack: this.resumeSnack,
+      snackBottom: isToday ? 96 : 104
+    };
+  }
+}
+</script>
+</body>
+</html>

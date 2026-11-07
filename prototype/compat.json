@@ -1,0 +1,71 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "Daily Tasks app design",
+  "entry": "Daily Tasks.dc.html",
+  "pages": [
+    {
+      "path": "Daily Tasks.dc.html",
+      "title": "Daily Tasks",
+      "kind": "page"
+    },
+    {
+      "path": "Tally Extended States.dc.html",
+      "title": "Tally Extended States",
+      "kind": "page"
+    },
+    {
+      "path": "Mascot.dc.html",
+      "title": "Mascot",
+      "kind": "component"
+    },
+    {
+      "path": "Tally Motion Exploration.dc.html",
+      "title": "Tally Motion Exploration",
+      "kind": "page"
+    },
+    {
+      "path": "Tally Dark Mode Refinement.dc.html",
+      "title": "Tally Dark Mode Refinement",
+      "kind": "page"
+    },
+    {
+      "path": "Daily Tasks - Welcome & Mascot.dc.html",
+      "title": "Daily Tasks - Welcome & Mascot",
+      "kind": "page"
+    },
+    {
+      "path": "Daily Tasks - Color Directions.dc.html",
+      "title": "Daily Tasks - Color Directions",
+      "kind": "page"
+    },
+    {
+      "path": "Daily Tasks iOS.dc.html",
+      "title": "Daily Tasks iOS",
+      "kind": "page",
+      "name": "Daily Tasks iOS"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend ed667f7ac9c1)",
+  "createdAt": "2026-11-07T15:44:09.594Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/04e98777-9557-4416-bd6e-a2c79eb3aaa7",
+    "projectId": "04e98777-9557-4416-bd6e-a2c79eb3aaa7",
+    "exportedAt": "2026-11-07T15:44:09.594Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 6,
+      "ok": 6,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

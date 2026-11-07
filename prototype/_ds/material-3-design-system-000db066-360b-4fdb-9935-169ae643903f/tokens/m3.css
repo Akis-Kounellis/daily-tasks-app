@@ -1,0 +1,107 @@
+/* M3 semantic aliases over the raw Figma Variables in fig-tokens.css.
+   Raw FLOAT variables are unitless; these aliases add px so components can use them directly.
+   Theme switching: set data-theme="dark" (or class .dark) on :root / any ancestor; colour modes via data-mode (fig-tokens.css). */
+:root, .light, .dark, [data-theme], [data-mode] {
+  /* Color roles */
+  --md-sys-color-primary: var(--schemes-primary);
+  --md-sys-color-on-primary: var(--schemes-on-primary);
+  --md-sys-color-primary-container: var(--schemes-primary-container);
+  --md-sys-color-on-primary-container: var(--schemes-on-primary-container);
+  --md-sys-color-primary-fixed: var(--schemes-primary-fixed);
+  --md-sys-color-primary-fixed-dim: var(--schemes-primary-fixed-dim);
+  --md-sys-color-on-primary-fixed: var(--schemes-on-primary-fixed);
+  --md-sys-color-on-primary-fixed-variant: var(--schemes-on-primary-fixed-variant);
+  --md-sys-color-secondary: var(--schemes-secondary);
+  --md-sys-color-on-secondary: var(--schemes-on-secondary);
+  --md-sys-color-secondary-container: var(--schemes-secondary-container);
+  --md-sys-color-on-secondary-container: var(--schemes-on-secondary-container);
+  --md-sys-color-secondary-fixed: var(--schemes-secondary-fixed);
+  --md-sys-color-secondary-fixed-dim: var(--schemes-secondary-fixed-dim);
+  --md-sys-color-on-secondary-fixed: var(--schemes-on-secondary-fixed);
+  --md-sys-color-on-secondary-fixed-variant: var(--schemes-on-secondary-fixed-variant);
+  --md-sys-color-tertiary: var(--schemes-tertiary);
+  --md-sys-color-on-tertiary: var(--schemes-on-tertiary);
+  --md-sys-color-tertiary-container: var(--schemes-tertiary-container);
+  --md-sys-color-on-tertiary-container: var(--schemes-on-tertiary-container);
+  --md-sys-color-tertiary-fixed: var(--schemes-tertiary-fixed);
+  --md-sys-color-tertiary-fixed-dim: var(--schemes-tertiary-fixed-dim);
+  --md-sys-color-on-tertiary-fixed: var(--schemes-on-tertiary-fixed);
+  --md-sys-color-on-tertiary-fixed-variant: var(--schemes-on-tertiary-fixed-variant);
+  --md-sys-color-error: var(--schemes-error);
+  --md-sys-color-on-error: var(--schemes-on-error);
+  --md-sys-color-error-container: var(--schemes-error-container);
+  --md-sys-color-on-error-container: var(--schemes-on-error-container);
+  --md-sys-color-background: var(--schemes-background);
+  --md-sys-color-on-background: var(--schemes-on-background);
+  --md-sys-color-surface: var(--schemes-surface);
+  --md-sys-color-on-surface: var(--schemes-on-surface);
+  --md-sys-color-surface-variant: var(--schemes-surface-variant);
+  --md-sys-color-on-surface-variant: var(--schemes-on-surface-variant);
+  --md-sys-color-surface-dim: var(--schemes-surface-dim);
+  --md-sys-color-surface-bright: var(--schemes-surface-bright);
+  --md-sys-color-surface-container-lowest: var(--schemes-surface-container-lowest);
+  --md-sys-color-surface-container-low: var(--schemes-surface-container-low);
+  --md-sys-color-surface-container: var(--schemes-surface-container);
+  --md-sys-color-surface-container-high: var(--schemes-surface-container-high);
+  --md-sys-color-surface-container-highest: var(--schemes-surface-container-highest);
+  --md-sys-color-surface-tint: var(--schemes-surface-tint);
+  --md-sys-color-inverse-surface: var(--schemes-inverse-surface);
+  --md-sys-color-inverse-on-surface: var(--schemes-inverse-on-surface);
+  --md-sys-color-inverse-primary: var(--schemes-inverse-primary);
+  --md-sys-color-outline: var(--schemes-outline);
+  --md-sys-color-outline-variant: var(--schemes-outline-variant);
+  --md-sys-color-shadow: var(--schemes-shadow);
+  --md-sys-color-scrim: var(--schemes-scrim);
+
+  /* Shape (px) */
+  --md-sys-shape-corner-none: calc(var(--corner-none) * 1px);
+  --md-sys-shape-corner-extra-small: calc(var(--corner-extra-small) * 1px);
+  --md-sys-shape-corner-small: calc(var(--corner-small) * 1px);
+  --md-sys-shape-corner-medium: calc(var(--corner-medium) * 1px);
+  --md-sys-shape-corner-large: calc(var(--corner-large) * 1px);
+  --md-sys-shape-corner-large-increased: calc(var(--corner-large-increased) * 1px);
+  --md-sys-shape-corner-extra-large: calc(var(--corner-extra-large) * 1px);
+  --md-sys-shape-corner-extra-large-increased: calc(var(--corner-extra-large-increased) * 1px);
+  --md-sys-shape-corner-extra-extra-large: calc(var(--corner-extra-extra-large) * 1px);
+  --md-sys-shape-corner-full: calc(var(--corner-full) * 1px);
+
+  /* Elevation — exact shadows from the kit (Styles › Elevation; FAB, Menu, Cards) */
+  --md-sys-elevation-0: none;
+  --md-sys-elevation-1: 0px 1px 2px 0px rgba(0,0,0,0.3), 0px 1px 3px 1px rgba(0,0,0,0.15);
+  --md-sys-elevation-2: 0px 1px 2px 0px rgba(0,0,0,0.3), 0px 2px 6px 2px rgba(0,0,0,0.15);
+  --md-sys-elevation-3: 0px 1px 3px 0px rgba(0,0,0,0.3), 0px 4px 8px 3px rgba(0,0,0,0.15);
+  --md-sys-elevation-4: 0px 2px 3px 0px rgba(0,0,0,0.3), 0px 6px 10px 4px rgba(0,0,0,0.15);
+  --md-sys-elevation-5: 0px 4px 4px 0px rgba(0,0,0,0.3), 0px 8px 12px 6px rgba(0,0,0,0.15);
+
+  /* State layer opacities */
+  --md-sys-state-hover: 0.08; /* @kind other */
+  --md-sys-state-focus: 0.1; /* @kind other */
+  --md-sys-state-pressed: 0.1; /* @kind other */
+  --md-sys-state-dragged: 0.16; /* @kind other */
+  --md-sys-state-disabled-container: 0.1; /* @kind other */
+  --md-sys-state-disabled-content: 0.38; /* @kind other */
+
+  /* Focus indicator (kit "Focus indicator" component) */
+  --md-focus-ring-color: var(--schemes-secondary);
+  --md-focus-ring-width: 3px; /* @kind spacing */
+  --md-focus-ring-offset: 2px; /* @kind spacing */
+
+  /* Typography families */
+  --md-ref-typeface-brand: var(--static-font-brand), 'Roboto', system-ui, sans-serif;
+  --md-ref-typeface-plain: var(--static-font-plain), 'Roboto', system-ui, sans-serif;
+  --md-ref-typeface-mono: 'Roboto Mono', ui-monospace, monospace;
+
+  /* Motion (M3 expressive springs approximated as cubic-bezier) */
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1); /* @kind other */
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15); /* @kind other */
+  --md-sys-motion-spring-fast-spatial: cubic-bezier(0.42, 1.67, 0.21, 0.9); /* @kind other */
+  --md-sys-motion-duration-short: 150ms; /* @kind other */
+  --md-sys-motion-duration-medium: 300ms; /* @kind other */
+  --md-sys-motion-duration-long: 500ms; /* @kind other */
+
+  /* Spacing scale used across the kit's auto-layouts */
+  --md-space-0: 0px; --md-space-2: 2px; --md-space-4: 4px; --md-space-6: 6px; --md-space-8: 8px;
+  --md-space-10: 10px; --md-space-12: 12px; --md-space-16: 16px; --md-space-20: 20px; --md-space-24: 24px;
+  --md-space-28: 28px; --md-space-32: 32px; --md-space-48: 48px; --md-space-64: 64px;
+}

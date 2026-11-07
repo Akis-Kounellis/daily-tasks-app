@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Daily Tasks — Welcome &amp; mascot exploration</title>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/m3.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/tokens/base.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/actions/actions.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/communication/communication.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/containment/containment.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/navigation/navigation.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/selection/selection.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/inputs/inputs.css">
+  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
+  <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
+  <style>
+    body{margin:0;background:#EDE6E1}
+    a{color:#7A3319}
+    a:hover{color:#5C1A05}
+  </style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;padding:56px 64px 96px;display:flex;flex-direction:column;gap:48px;font-family:var(--md-ref-typeface-plain);color:#211A17;background:#EDE6E1">
+
+  <header style="display:flex;flex-direction:column;gap:12px;max-width:980px">
+    <div class="md-typescale-label-large" style="color:#52443E">Daily Tasks • Welcome &amp; mascot exploration • Not applied to the app</div>
+    <h1 class="md-typescale-display-small" style="margin:0">Three original mascot directions</h1>
+    <p class="md-typescale-body-large" style="margin:0;color:#52443E;text-wrap:pretty">Each direction has one welcome screen (light and dark), four emotional states, and small-size previews, all in the approved 1c Warm &amp; Editorial theme. Tokens are loaded from color-directions.json. The welcome screen uses unmodified Material 3 components. The characters are flat vector shapes coloured only through M3 colour roles, so the same artwork switches between light and dark with no separate files.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap" class="md-typescale-label-large">
+      <a href="#1a">1a Pip — Geometric Buddy</a>
+      <a href="#1b">1b Sprig — Organic Companion</a>
+      <a href="#1c">1c Tally — Task Companion</a>
+      <a href="#guidance">Motion &amp; accessibility</a>
+      <a href="#rec">Comparison &amp; recommendation</a>
+    </div>
+  </header>
+
+  <section data-screen-label="Mascot directions" style="display:flex;gap:56px;align-items:flex-start">
+    <sc-for list="{{ directions }}" as="d" hint-placeholder-count="3">
+      <article id="{{ d.oid }}" style="flex:none;width:828px;display:flex;flex-direction:column;gap:32px;padding:28px 12px 32px;box-sizing:border-box;border-radius:28px;background:#F7F1EC">
+        <div style="display:flex;flex-direction:column;gap:8px;padding:0 12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span class="md-typescale-label-large" style="display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:28px;padding:0 10px;box-sizing:border-box;border-radius:14px;background:#211A17;color:#FFFFFF">{{ d.oid }}</span>
+            <h2 class="md-typescale-headline-medium" style="margin:0">{{ d.name }}</h2>
+            <span class="md-typescale-title-medium" style="color:#52443E">{{ d.title }}</span>
+          </div>
+          <p class="md-typescale-body-large" style="margin:0;color:#211A17;text-wrap:pretty">{{ d.concept }}</p>
+          <p class="md-typescale-body-medium" style="margin:0;color:#52443E;text-wrap:pretty">{{ d.build }}</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 12px">
+          <h3 class="md-typescale-title-medium" style="margin:0">Welcome screen</h3>
+          <div style="display:flex;gap:24px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+                <span class="md-typescale-label-large" style="color:#52443E">{{ m.label }}</span>
+                <div data-theme-key="{{ m.key }}" style="position:relative;flex:none;width:378px;height:820px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 6px #211A17, 0 16px 40px rgba(0,0,0,.18);display:flex;flex-direction:column">
+                  <div aria-hidden="true" class="md-typescale-label-large" style="flex:none;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box">
+                    <span>9:30</span>
+                    <span style="display:flex;align-items:center;gap:4px">
+                      <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+                      <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
+                    </span>
+                  </div>
+                  <div style="flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:0 4px 0 24px">
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <dc-import name="Mascot" kind="{{ d.kind }}" mood="idle" size="{{ 28 }}" hint-size="28px,28px"></dc-import>
+                      <span class="md-typescale-title-medium">Daily Tasks</span>
+                    </div>
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="text" dc-props="{{ skipProps }}" hint-size="auto,48px">Skip</x-import>
+                  </div>
+                  <div aria-hidden="true" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center">
+                    <div style="position:relative;width:264px;height:264px;display:flex;align-items:center;justify-content:center">
+                      <div style="position:absolute;inset:0;background:var(--md-sys-color-secondary-container);-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
+                      <div style="position:relative">
+                        <dc-import name="Mascot" kind="{{ d.kind }}" mood="welcome" size="{{ 184 }}" hint-size="184px,184px"></dc-import>
+                      </div>
+                    </div>
+                  </div>
+                  <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px">
+                    <h1 class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance">Make room for what matters.</h1>
+                    <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
+                  </div>
+                  <div style="flex:none;padding:0 24px 32px">
+                    <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="filled" size="m" dc-props="{{ ctaProps }}" hint-size="100%,56px">Get started</x-import>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 12px">
+          <h3 class="md-typescale-title-medium" style="margin:0">Emotional states</h3>
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+            <div data-theme-key="{{ m.key }}" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
+              <sc-for list="{{ d.states }}" as="s" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px 14px;border-radius:12px;background:var(--md-sys-color-surface-container-low)">
+                  <dc-import name="Mascot" kind="{{ d.kind }}" mood="{{ s.mood }}" size="{{ 112 }}" label="{{ s.alt }}" hint-size="112px,112px"></dc-import>
+                  <span class="md-typescale-title-small" style="padding-top:6px">{{ s.label }}</span>
+                  <span class="md-typescale-body-small" style="text-align:center;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">{{ s.copy }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+          <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">{{ d.statesNote }}</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 12px">
+          <h3 class="md-typescale-title-medium" style="margin:0">Small-size legibility</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <sc-for list="{{ modes }}" as="m" hint-placeholder-count="2">
+              <div data-theme-key="{{ m.key }}" style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:16px 20px;border-radius:20px;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface-variant)">
+                <sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5">
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+                    <dc-import name="Mascot" kind="{{ d.kind }}" mood="idle" size="{{ z.px }}" hint-size="48px,48px"></dc-import>
+                    <span class="md-typescale-label-small">{{ z.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <p class="md-typescale-body-small" style="margin:0;color:#52443E;text-wrap:pretty">{{ d.smallNote }}</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;padding:0 12px">
+          <h3 class="md-typescale-title-medium" style="margin:0">Future motion (not implemented)</h3>
+          <div style="display:grid;grid-template-columns:132px minmax(0,1fr);border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+            <sc-for list="{{ d.motion }}" as="mo" hint-placeholder-count="5">
+              <span class="md-typescale-label-large" style="padding:10px 16px;border-top:1px solid #F1E9E4">{{ mo.k }}</span>
+              <span class="md-typescale-body-medium" style="padding:10px 16px 10px 0;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ mo.v }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 12px">
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 class="md-typescale-title-medium" style="margin:0">Strengths</h3>
+            <sc-for list="{{ d.pros }}" as="p" hint-placeholder-count="3">
+              <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty">+ {{ p }}</p>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3 class="md-typescale-title-medium" style="margin:0">Trade-offs</h3>
+            <sc-for list="{{ d.cons }}" as="p" hint-placeholder-count="3">
+              <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty">− {{ p }}</p>
+            </sc-for>
+          </div>
+        </div>
+      </article>
+    </sc-for>
+  </section>
+
+  <section id="guidance" data-screen-label="Motion and accessibility" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:2596px;box-sizing:border-box">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border-radius:28px;background:#F7F1EC">
+      <h2 class="md-typescale-headline-small" style="margin:0">Motion principles</h2>
+      <sc-for list="{{ motionRules }}" as="r" hint-placeholder-count="6">
+        <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>{{ r.k }}</strong> {{ r.v }}</p>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border-radius:28px;background:#F7F1EC">
+      <h2 class="md-typescale-headline-small" style="margin:0">Welcome screen accessibility</h2>
+      <sc-for list="{{ a11yRules }}" as="r" hint-placeholder-count="6">
+        <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>{{ r.k }}</strong> {{ r.v }}</p>
+      </sc-for>
+      <div style="display:grid;grid-template-columns:minmax(0,1fr) 64px 76px 76px;border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);margin-top:4px">
+        <span class="md-typescale-label-medium" style="padding:8px 12px;color:#52443E;background:#F1E9E4">Pair (calculated from tokens)</span>
+        <span class="md-typescale-label-medium" style="padding:8px 6px;color:#52443E;background:#F1E9E4">Needs</span>
+        <span class="md-typescale-label-medium" style="padding:8px 6px;color:#52443E;background:#F1E9E4">Light</span>
+        <span class="md-typescale-label-medium" style="padding:8px 6px;color:#52443E;background:#F1E9E4">Dark</span>
+        <sc-for list="{{ contrast }}" as="c" hint-placeholder-count="8">
+          <span class="md-typescale-body-small" style="padding:6px 12px;border-top:1px solid #F1E9E4">{{ c.label }}</span>
+          <span class="md-typescale-body-small" style="padding:6px;border-top:1px solid #F1E9E4;color:#52443E">{{ c.min }}</span>
+          <span class="md-typescale-body-small" style="padding:6px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ c.l }}</span>
+          <span class="md-typescale-body-small" style="padding:6px;border-top:1px solid #F1E9E4;font-variant-numeric:tabular-nums">{{ c.d }}</span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:28px 32px;border-radius:28px;background:#F7F1EC">
+      <h2 class="md-typescale-headline-small" style="margin:0">Copy</h2>
+      <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>Kept as suggested.</strong> “Make room for what matters.” / “A little more clarity, one task at a time.” It’s calm and short, and it makes no productivity promises.</p>
+      <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>One optional alternative for the supporting line:</strong> “Plan your day and check things off, one task at a time.” It says what the app does, which helps people who arrive cold, but it loses some warmth. Use it only if testing shows people aren’t sure what the app is for.</p>
+      <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>Actions.</strong> “Get started” opens Today with the Add task sheet ready for a first task. “Skip” goes straight to Today. Neither asks for permissions, accounts or setup.</p>
+      <p class="md-typescale-body-medium" style="margin:0;text-wrap:pretty"><strong>Mascot voice.</strong> The mascot never speaks in the UI and never comments on overdue or unfinished work. State copy stays in the app’s plain, second-person voice.</p>
+    </div>
+  </section>
+
+  <section id="rec" data-screen-label="Recommendation" style="width:1680px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:28px 32px;border-radius:28px;background:#F7F1EC">
+    <div class="md-typescale-label-large" style="color:#52443E">Comparison &amp; recommendation</div>
+    <div style="display:grid;grid-template-columns:180px repeat(3,minmax(0,1fr));border-radius:16px;overflow:hidden;background:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)">
+      <span class="md-typescale-label-large" style="padding:10px 16px;background:#F1E9E4"></span>
+      <span class="md-typescale-label-large" style="padding:10px 16px;background:#F1E9E4"><a href="#1a">1a</a> Pip</span>
+      <span class="md-typescale-label-large" style="padding:10px 16px;background:#F1E9E4"><a href="#1b">1b</a> Sprig</span>
+      <span class="md-typescale-label-large" style="padding:10px 16px;background:#F1E9E4"><a href="#1c">1c</a> Tally</span>
+      <sc-for list="{{ compare }}" as="r" hint-placeholder-count="6">
+        <span class="md-typescale-label-large" style="padding:10px 16px;border-top:1px solid #F1E9E4">{{ r.k }}</span>
+        <span class="md-typescale-body-medium" style="padding:10px 16px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.a }}</span>
+        <span class="md-typescale-body-medium" style="padding:10px 16px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.b }}</span>
+        <span class="md-typescale-body-medium" style="padding:10px 16px;border-top:1px solid #F1E9E4;text-wrap:pretty">{{ r.c }}</span>
+      </sc-for>
+    </div>
+    <h2 class="md-typescale-headline-small" style="margin:0">Recommend <a href="#1b">1b</a> Sprig, the Organic Companion</h2>
+    <p class="md-typescale-body-large" style="margin:0;max-width:980px;text-wrap:pretty">Sprig fits the warmth of Warm &amp; Editorial best. The pebble body and sprout feel calm and grown-up, and the expressions come from small changes to eyes, mouth, hands and leaves, so they read gently rather than loudly. The sprout is a quiet growth metaphor (“make room for what matters”) that never turns into a progress score. It has a strong silhouette at 24 dp and only needs a small number of animated parts.</p>
+    <p class="md-typescale-body-medium" style="margin:0;max-width:980px;color:#52443E;text-wrap:pretty"><a href="#1a">1a</a> Pip is the strongest fallback: the most legible at small sizes and the easiest to animate, but it feels more like a tech mascot than an editorial one. <a href="#1c">1c</a> Tally tells you instantly what the app is for. But its checklist marks can be mistaken for real task status, its outlined card loses detail below 32 dp, and a rigid card limits expression.</p>
+    <p class="md-typescale-body-medium" style="margin:0;color:#52443E">Nothing has been added to Daily Tasks.dc.html. Waiting for your choice of mascot and welcome screen.</p>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { T: null };
+  componentDidMount() {
+    fetch('color-directions.json').then(r => r.json()).then(T => this.setState({ T })).catch(() => {});
+    // Child DCs mount after this; re-apply as new themed wrappers appear.
+    this.mo = new MutationObserver(() => this.applyThemes());
+    this.mo.observe(document.body, { childList: true, subtree: true });
+  }
+  componentWillUnmount() { this.mo && this.mo.disconnect(); }
+  componentDidUpdate() { this.applyThemes(); }
+  // Scope approved theme 1c (C.light / C.dark from color-directions.json, verbatim) to each preview wrapper.
+  applyThemes() {
+    const T = this.state.T; if (!T || !T.C) return;
+    document.querySelectorAll('[data-theme-key]').forEach(el => {
+      const mode = el.dataset.themeKey, t = T.C[mode]; if (!t || el.dataset.themed === mode) return;
+      const all = { ...t, background: t.surface, 'on-background': t['on-surface'], 'surface-variant': t['surface-container-highest'], 'surface-tint': t.primary, 'surface-dim': t['surface-container-highest'], 'surface-bright': t['surface-container-lowest'], scrim: '#000000', shadow: '#000000' };
+      for (const k in all) el.style.setProperty('--md-sys-color-' + k, all[k]);
+      el.style.setProperty('--md-focus-ring-color', t.secondary);
+      el.style.colorScheme = mode;
+      el.dataset.themed = mode;
+    });
+  }
+  lum(h) { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  cr(a, b) { const x = this.lum(a), y = this.lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+
+  renderVals() {
+    const T = this.state.T && this.state.T.C;
+    const PAIRS = [
+      ['on-surface', 'surface', 3, 'Headline (display small)'],
+      ['on-surface-variant', 'surface', 4.5, 'Supporting text'],
+      ['on-primary', 'primary', 4.5, 'Get started label'],
+      ['primary', 'surface', 4.5, 'Skip (text button)'],
+      ['primary', 'surface', 3, 'Pip / Sprig silhouette on surface'],
+      ['primary', 'secondary-container', 3, 'Mascot on cookie backdrop'],
+      ['on-primary', 'primary', 3, 'Pip / Sprig face on body'],
+      ['on-primary-container', 'primary-container', 3, 'Tally face on card'],
+      ['secondary', 'surface', 3, 'Focus ring']
+    ];
+    const contrast = PAIRS.map(([f, b, min, label]) => {
+      const l = T ? this.cr(T.light[f], T.light[b]) : 0, d = T ? this.cr(T.dark[f], T.dark[b]) : 0;
+      return { label, min: min + ':1', l: T ? l.toFixed(2) + (l >= min ? ' ✓' : ' ✗') : '…', d: T ? d.toFixed(2) + (d >= min ? ' ✓' : ' ✗') : '…' };
+    });
+    const st = (mood, label, copy, alt) => ({ mood, label, copy, alt });
+    const directions = [
+      { oid: '1a', kind: 'geo', name: 'Pip', title: 'Geometric Buddy',
+        concept: 'A friendly rounded square with stick arms and a single antenna bobble. Bold, clear and easy to recognise from across the room.',
+        build: 'Built from a 26-radius squircle, two capsule feet, round-cap arm strokes and one circle. Body uses primary, face uses on-primary, cheeks use primary-container, the bobble uses tertiary.',
+        states: [
+          st('welcome', 'Welcome', 'Waves once with a wide smile.', 'Pip waving hello'),
+          st('idle', 'Idle', 'Relaxed, arms down, soft smile.', 'Pip resting calmly'),
+          st('empty', 'Empty state', 'Looks toward the add action. “Nothing here yet.”', 'Pip pointing to a plus sign'),
+          st('done', 'All done', 'Arms up, eyes closed, a little confetti.', 'Pip celebrating')
+        ],
+        statesNote: 'Empty state points toward the FAB side of the screen without moving the user, and the copy carries the message. Celebration uses four confetti pieces at most.',
+        smallNote: 'Simplified at 32 dp and below: arms, cheeks and shadow drop out, and the eyes get bolder. The squircle and antenna silhouette stays readable at 24 dp.',
+        motion: [
+          { k: 'Rig', v: 'Separate layers: body, antenna, bobble, eyes, mouth, left and right arm. One Rive state machine with inputs mood and blink.' },
+          { k: 'Welcome', v: 'Single wave (2 swings, ~900 ms), bobble springs once. Plays once on arrival, then settles to idle.' },
+          { k: 'Idle', v: 'Blink every 4–7 s (120 ms), antenna sways ±3° over 3 s. Stops after 10 s and pauses off-screen.' },
+          { k: 'Empty', v: 'Glances toward the add button once (400 ms), then holds.' },
+          { k: 'All done', v: 'Small hop (8 dp) with arms up and confetti fading in 600 ms. Max 1.2 s, once per day.' }
+        ],
+        pros: ['Strongest silhouette, the easiest to read at 24 dp.', 'The fewest parts, so the cheapest to animate in Lottie or Rive.', 'Stick arms give clear, readable gestures.'],
+        cons: ['The most “tech” of the three; the softest fit with the editorial tone.', 'Antenna-and-squircle robots are a common archetype, so distinctiveness relies on colour and proportions.', 'The open smile at large sizes can look loud next to calm editorial type.'] },
+      { oid: '1b', kind: 'org', name: 'Sprig', title: 'Organic Companion',
+        concept: 'A soft pebble-shaped companion with a two-leaf sprout. Warm and patient; small changes to its leaves and hands carry most of its feeling.',
+        build: 'One closed bezier body, two leaf paths, nub hands as ellipses. Body uses primary, sprout uses tertiary ink blue, face uses on-primary, cheeks use primary-container.',
+        states: [
+          st('welcome', 'Welcome', 'Leaves open, one hand waves.', 'Sprig waving hello'),
+          st('idle', 'Idle', 'Hands at rest, leaves relaxed.', 'Sprig resting calmly'),
+          st('empty', 'Empty state', 'Looks up at a small sparkle. “Room for something new.”', 'Sprig waiting patiently'),
+          st('done', 'All done', 'Leaves spread, hands up, eyes closed.', 'Sprig celebrating')
+        ],
+        statesNote: 'The sprout is not a progress meter. It never wilts or shrinks because of overdue or unfinished tasks.',
+        smallNote: 'Simplified at 32 dp and below: hands, cheeks and shadow drop out. The pebble and sprout form a distinctive mark that still reads at 24 dp.',
+        motion: [
+          { k: 'Rig', v: 'Layers: body, stem, left and right leaf, eyes, mouth, hands. Body squash and stretch is a single path deformation, which suits Rive bones or Lottie shape morphs.' },
+          { k: 'Welcome', v: 'Leaves unfurl (500 ms), one hand waves twice, gentle body squash. Once, then idle.' },
+          { k: 'Idle', v: 'Slow breathing scale 1.00–1.02 over 4 s, blink every 4–7 s, leaves sway ±2°. Stops after 10 s.' },
+          { k: 'Empty', v: 'Eyes drift up to the sparkle, which twinkles once (300 ms). No looping.' },
+          { k: 'All done', v: 'Leaves spring open, small hop and confetti fade, ≤1.2 s. Once per day.' }
+        ],
+        pros: ['The closest match to the Warm & Editorial tone: soft, calm and grown-up.', 'Leaves give a second channel of expression without adding detail to the face.', 'Pebble plus sprout is a distinctive, ownable silhouette.'],
+        cons: ['Organic paths need more care to animate cleanly (path morphs instead of rotations).', 'The ink-blue sprout is the only non-terracotta element, so it must stay tertiary and never carry status.', 'Plant mascots risk “wellness app” associations if the copy gets too soft.'] },
+      { oid: '1c', kind: 'note', name: 'Tally', title: 'Task Companion',
+        concept: 'A little notecard on legs with a binder clip and a two-line checklist. It says “task app” at a glance.',
+        build: 'Outlined card (primary stroke, primary-container fill) with a folded corner, a tertiary clip, and checkbox marks using the same primary/on-primary pair as the real checkbox.',
+        states: [
+          st('welcome', 'Welcome', 'Waves with one item ticked.', 'Tally waving hello'),
+          st('idle', 'Idle', 'Stands calmly, arms down.', 'Tally standing calmly'),
+          st('empty', 'Empty state', 'Points to a plus beside two empty lines.', 'Tally pointing to a plus sign'),
+          st('done', 'All done', 'Both lines ticked, arms up.', 'Tally celebrating')
+        ],
+        statesNote: 'Risk: the checkbox marks on the card look like real UI. In the app they must never show live task counts, or users may read them as status.',
+        smallNote: 'Simplified at 32 dp and below: checklist lines, arms and shadow drop out. The outlined card gets busy below 32 dp and needs a filled glyph version for icons.',
+        motion: [
+          { k: 'Rig', v: 'Layers: card, corner fold, clip, eyes, mouth, arms, legs, two checklist rows. Card stays rigid; expression comes from limbs and a slight 3–5° tilt.' },
+          { k: 'Welcome', v: 'Corner fold flips once, wave, first box ticks (300 ms).' },
+          { k: 'Idle', v: 'Blink every 4–7 s, weight shift side to side over 3 s. Stops after 10 s.' },
+          { k: 'Empty', v: 'Points to the plus once (400 ms), then holds.' },
+          { k: 'All done', v: 'Second box ticks, small jump, card tilts back, ≤1.2 s. Once per day.' }
+        ],
+        pros: ['Immediately says what the app does; the strongest product link.', 'Reuses the app’s own checkbox colour logic, so it feels native.', 'A rigid card is simple to rig and animate.'],
+        cons: ['Checklist marks can be mistaken for real status, which works against “not by colour or animation alone”.', 'The weakest small-size legibility because of the outline and inner detail.', 'Less expressive range, and harder to own (notecard characters are common).'] }
+    ];
+    return {
+      directions,
+      modes: [{ key: 'light', label: 'Light' }, { key: 'dark', label: 'Dark' }],
+      sizes: [{ px: 96, label: '96' }, { px: 64, label: '64' }, { px: 48, label: '48' }, { px: 32, label: '32 · simple' }, { px: 24, label: '24 · simple' }],
+      skipProps: { style: { height: 48 } },
+      ctaProps: { style: { width: '100%' } },
+      contrast,
+      motionRules: [
+        { k: 'Never blocking.', v: 'Mascot motion runs on its own layer, with no input capture. Taps, navigation, task completion and Undo always work, and the app never waits for a mascot animation to finish.' },
+        { k: 'Short and once.', v: 'Reactions last 1.2 s at most and play once. Idle blinking and swaying stop after 10 s and pause when off-screen or in the background.' },
+        { k: 'Reduced motion.', v: 'With prefers-reduced-motion or the app setting, show the static key pose for each state, exactly as drawn on this board. No blink, sway, hop or confetti motion. Confetti appears as static pieces.' },
+        { k: 'Not the message.', v: 'Every state pairs the mascot with text or a Snackbar. Completion is announced by the existing live region, never by animation alone.' },
+        { k: 'No guilt.', v: 'No sad, disappointed or wilting reactions to overdue or skipped tasks. Overdue keeps its error colour, icon and text, and the mascot stays neutral.' },
+        { k: 'Calm frequency.', v: 'The celebration plays once per day, when the last task for today is completed, not on every checkbox tap.' },
+        { k: 'Format.', v: 'Rive state machine (mood + blink inputs) or a Lottie per state. Colours bound to M3 role tokens so light and dark share one file.' }
+      ],
+      a11yRules: [
+        { k: 'Reading and focus order', v: 'follows the visual order: “Daily Tasks”, then Skip, then the headline (h1) and supporting text, then Get started. Two controls, no traps, no timers.' },
+        { k: 'Illustration', v: 'is decorative here (aria-hidden), because the headline carries the meaning. Where the mascot stands alone, for example in an empty state, it gets a short label such as “Sprig waiting patiently”.' },
+        { k: 'Targets', v: 'Get started is 56 dp tall and full width. Skip is a 48 dp-tall text button; the app’s existing 48 dp tap-area fix applies.' },
+        { k: 'Focus', v: 'uses the M3 3 dp focus ring in the secondary colour, ≥3:1 in both themes.' },
+        { k: 'Text scaling', v: 'At 200%, the illustration area shrinks first (it is the flexible space) so the headline and buttons never clip. Implementation should check this at 360, 390 and 412 dp.' },
+        { k: 'Not tested yet', v: 'with screen readers, keyboards or real devices. This board is a static concept.' }
+      ],
+      compare: [
+        { k: 'Personality', a: 'Cheerful, bold, upbeat', b: 'Warm, patient, gently playful', c: 'Helpful, practical, organised' },
+        { k: 'Fit with 1c theme', a: 'Good; a little techy', b: 'Strongest', c: 'Good; most literal' },
+        { k: 'Small-size legibility', a: 'Strongest', b: 'Strong', c: 'Weakest (needs a filled glyph)' },
+        { k: 'Expressive range', a: 'Good (arms)', b: 'Strongest (hands + leaves)', c: 'Limited (rigid card)' },
+        { k: 'Animation effort', a: 'Lowest', b: 'Medium (path morphs)', c: 'Low' },
+        { k: 'Status-confusion risk', a: 'Low', b: 'Low (sprout ≠ progress)', c: 'Higher (checkbox marks)' },
+        { k: 'Originality', a: 'Moderate', b: 'High', c: 'Moderate' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

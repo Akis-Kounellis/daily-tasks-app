@@ -1,0 +1,4 @@
+/* Webfonts. The kit's Font theme tokens default to Roboto (brand + plain).
+   Roboto, Roboto Flex and Roboto Mono are loaded from Google Fonts.
+   Google Sans / Google Sans Text / Google Symbols (used in a few kit frames) are NOT shipped — see readme. */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Mono:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
