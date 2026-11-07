@@ -61,10 +61,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
@@ -95,7 +96,7 @@ fun TodayScreen(
     val loaded by vm.loaded.collectAsStateWithLifecycle()
     val settling by vm.settling.collectAsStateWithLifecycle()
     val celebrate by vm.celebrate.collectAsStateWithLifecycle()
-    val view = LocalView.current
+    var filterStatus by remember { mutableStateOf("") }
 
     var filter by rememberSaveable { mutableStateOf(TaskFilter.ALL) }
     var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
@@ -172,7 +173,13 @@ fun TodayScreen(
                         }
                     }
                     FlowRow(
-                        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).semantics { contentDescription = "Filter tasks" },
+                        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).semantics {
+                            contentDescription = "Filter tasks"
+                            if (filterStatus.isNotEmpty()) {
+                                stateDescription = filterStatus
+                                liveRegion = LiveRegionMode.Polite
+                            }
+                        },
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         TaskFilter.entries.forEach { f ->
@@ -187,9 +194,7 @@ fun TodayScreen(
                                             TaskFilter.COMPLETED -> tasks.count { it.done }
                                         }
                                         val noun = if (n == 1) "task" else "tasks"
-                                        view.announceForAccessibility(
-                                            if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
-                                        )
+                                        filterStatus = if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
                                     }
                                 },
                                 label = { Text(f.label) },
