@@ -56,23 +56,23 @@ fun CoroutineScope.showUndo(host: SnackbarHostState, result: UndoableResult?) {
 }
 
 @Composable
-fun DailyTasksApp(vm: TasksViewModel, dark: Boolean) {
+fun DailyTasksApp(vm: TasksViewModel, dark: Boolean, demo: DemoLaunch? = null) {
     val onboarded by vm.onboarded.collectAsStateWithLifecycle()
     Surface(color = MaterialTheme.colorScheme.surface) {
         if (!onboarded) {
             WelcomeScreen(onStart = vm::completeOnboarding)
         } else {
-            MainFlow(vm, dark)
+            MainFlow(vm, dark, demo)
         }
     }
 }
 
 @Composable
-private fun MainFlow(vm: TasksViewModel, dark: Boolean) {
+private fun MainFlow(vm: TasksViewModel, dark: Boolean, demo: DemoLaunch?) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
-    var openId by rememberSaveable { mutableStateOf<String?>(null) }
-    var showNew by rememberSaveable { mutableStateOf(false) }
+    var openId by rememberSaveable { mutableStateOf(if (demo?.screen == "detail") "t1" else null) }
+    var showNew by rememberSaveable { mutableStateOf(demo?.screen == "new") }
     var editId by rememberSaveable { mutableStateOf<String?>(null) }
     var showTheme by rememberSaveable { mutableStateOf(false) }
     val themePref by vm.themePref.collectAsStateWithLifecycle()

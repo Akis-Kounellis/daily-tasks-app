@@ -67,6 +67,9 @@ struct TodayView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { today = Day.today() }
         }
+        #if DEBUG
+        .onAppear { if DemoLaunch.openNew { showingNewTask = true } }
+        #endif
     }
 
     // MARK: Header: date, progress, filter

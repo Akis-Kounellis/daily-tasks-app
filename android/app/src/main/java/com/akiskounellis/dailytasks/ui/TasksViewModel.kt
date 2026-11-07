@@ -49,15 +49,31 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch {
-            _tasks.value = withContext(Dispatchers.IO) { repository.load() }
-            _loaded.value = true
+            val stored = withContext(Dispatchers.IO) { repository.load() }
+            if (!demo) {
+                _tasks.value = stored
+                _loaded.value = true
+            }
         }
     }
 
     fun task(id: String?): TaskItem? = _tasks.value.firstOrNull { it.id == id }
 
+    /** Debug demo mode keeps sample tasks in memory only. */
+    private var demo = false
+
+    fun startDemo(launch: DemoLaunch) {
+        if (demo) return
+        demo = true
+        _tasks.value = DemoLaunch.sampleTasks()
+        _loaded.value = true
+        _onboarded.value = launch.screen != "welcome"
+        launch.theme?.let { _themePref.value = it }
+    }
+
     private fun commit(tasks: List<TaskItem>) {
         _tasks.value = tasks
+        if (demo) return
         viewModelScope.launch(Dispatchers.IO) { repository.save(tasks) }
     }
 
