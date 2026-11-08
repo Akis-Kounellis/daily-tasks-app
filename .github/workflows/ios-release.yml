@@ -1,0 +1,60 @@
+name: iOS release (TestFlight / App Store)
+
+# Builds, signs and uploads the iPhone app to App Store Connect. Run it from the Actions tab.
+# Needs repository secrets: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (see store/release-checklist.md).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version shown in the App Store (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check secrets
+        run: |
+          for v in TEAM_ID ASC_KEY_ID ASC_ISSUER_ID; do
+            if [ -z "${!v}" ]; then echo "::error::Missing secret for $v. See store/release-checklist.md"; exit 1; fi
+          done
+      - name: Use the newest stable Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)/Contents/Developer" && xcodebuild -version
+      - name: Install the App Store Connect API key
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p ~/private_keys
+          printf '%s\n' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          echo "KEY_PATH=$HOME/private_keys/AuthKey_${ASC_KEY_ID}.p8" >> $GITHUB_ENV
+      - name: Archive (signed with cloud-managed certificates)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project DailyTasks.xcodeproj -scheme DailyTasks -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath build/DailyTasks.xcarchive \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="${{ inputs.version }}" CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            archive | tail -20
+      - name: Export and upload to App Store Connect
+        working-directory: ios
+        run: |
+          set -o pipefail
+          sed "s/TEAM_ID_PLACEHOLDER/$TEAM_ID/" ci/ExportOptions.plist > build/ExportOptions.plist
+          xcodebuild -exportArchive -archivePath build/DailyTasks.xcarchive \
+            -exportOptionsPlist build/ExportOptions.plist -exportPath build/export \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -20
+          echo "Uploaded version ${{ inputs.version }} (build ${{ github.run_number }}). It appears in App Store Connect > TestFlight after Apple finishes processing (usually 5 to 30 minutes)." >> $GITHUB_STEP_SUMMARY
+      - name: Remove the API key
+        if: always()
+        run: rm -rf ~/private_keys

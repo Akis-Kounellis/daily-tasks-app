@@ -21,8 +21,9 @@ android {
         applicationId = "com.akiskounellis.dailytasks"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        // CI passes -PversionCode=<run number> so every upload gets a new, higher code.
+        versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
+        versionName = (project.findProperty("versionName") as String?) ?: "1.0.0"
     }
 
     signingConfigs {

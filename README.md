@@ -109,4 +109,4 @@ WCAG conformance applies to the shipped product, so the native iOS and Android b
 
 Debug builds have a demo mode with the prototype's sample tasks, used for screenshots (`ios/DailyTasks/DemoData.swift`, `android/.../ui/DemoLaunch.kt`). Release builds don't include it.
 
-Android release signing reads `android/keystore.properties` (see the `.example` file); keys are never committed.
+Releases are built, signed and uploaded by the "iOS release" and "Android release" workflows (Actions tab). Setup steps: [`store/release-checklist.md`](store/release-checklist.md). Signing keys live only in GitHub secrets; nothing secret is committed.

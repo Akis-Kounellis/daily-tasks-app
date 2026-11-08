@@ -1,0 +1,76 @@
+name: Android release (Google Play)
+
+# Builds the signed release bundle (.aab) and, once Play access is set up, uploads it to a Play track.
+# Needs repository secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS,
+# ANDROID_KEY_PASSWORD, and for uploading PLAY_SERVICE_ACCOUNT_JSON (see store/release-checklist.md).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version name (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      track:
+        description: "Play track"
+        required: true
+        default: internal
+        type: choice
+        options: [internal, alpha, beta, production]
+      status:
+        description: "Release status (use draft until the app's first release is live)"
+        required: true
+        default: draft
+        type: choice
+        options: [draft, completed]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up signing
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PW: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$STORE_PW" ]; then echo "::error::Missing signing secrets. See store/release-checklist.md"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > daily-tasks-upload.jks
+          printf 'storeFile=daily-tasks-upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$STORE_PW" "$KEY_ALIAS" "$KEY_PW" > keystore.properties
+      - name: Build signed release bundle
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease -PversionCode=${{ github.run_number }} -PversionName=${{ inputs.version }}
+      - name: Keep the bundle (download it from this run for the first manual upload)
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-tasks-${{ inputs.version }}-${{ github.run_number }}-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+      - name: Upload to Google Play
+        if: env.PLAY_JSON != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.akiskounellis.dailytasks
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ inputs.track }}
+          status: ${{ inputs.status }}
+      - name: Summary
+        run: |
+          if [ -z "$PLAY_JSON" ]; then
+            echo "Built and signed version ${{ inputs.version }} (code ${{ github.run_number }}). Play upload skipped: no PLAY_SERVICE_ACCOUNT_JSON secret yet. Download the .aab from this run's Artifacts and upload it in Play Console." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "Uploaded version ${{ inputs.version }} (code ${{ github.run_number }}) to the ${{ inputs.track }} track as ${{ inputs.status }}." >> $GITHUB_STEP_SUMMARY
+          fi
+      - name: Remove signing files
+        if: always()
+        run: rm -f android/daily-tasks-upload.jks android/keystore.properties
