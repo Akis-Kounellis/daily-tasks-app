@@ -1,6 +1,19 @@
 # Daily Tasks
 
-Interactive design prototypes for **Daily Tasks**, a small to-do app with a mascot called Tally. The same app is designed twice, once per platform:
+**Daily Tasks** is a small to-do app with a mascot called Tally, built natively for iPhone and Android, with the interactive design prototypes it was built from.
+
+| Folder | What it is |
+| --- | --- |
+| `ios/` | Native iPhone app: SwiftUI, iOS 17+, Liquid Glass on iOS 26. Open `ios/DailyTasks.xcodeproj` in Xcode 26. |
+| `android/` | Native Android app: Kotlin, Jetpack Compose, Material 3, Android 8.0+, targets API 36. Open `android/` in Android Studio. |
+| `store/` | Privacy policy, App Store and Google Play listing text, store graphics and the release checklist. |
+| `prototype/` | The design prototypes (Material 3 and iOS) the apps are built from. |
+
+Every push to `main` builds and checks both apps on GitHub Actions (iOS build, Android tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. To publish, follow [`store/release-checklist.md`](store/release-checklist.md).
+
+## The prototypes
+
+The same app is designed twice, once per platform:
 
 | Page | Platform | Design language |
 | --- | --- | --- |
@@ -9,7 +22,7 @@ Interactive design prototypes for **Daily Tasks**, a small to-do app with a masc
 
 Both prototypes share the same behaviour, sample data, states and mascot. They are the design spec for the native builds, not production code.
 
-## Run it locally
+## Run the prototypes locally
 
 The pages need to be served over HTTP (opening the file directly will not load the helper scripts).
 
@@ -83,8 +96,17 @@ Target: WCAG 2.2 AA.
 
 WCAG conformance applies to the shipped product, so the native iOS and Android builds need their own audit.
 
-## Next step: native builds
+## Native apps
 
-- **iOS:** SwiftUI, built from the iOS page. System components give Liquid Glass, Dynamic Type and VoiceOver support.
-- **Android:** Jetpack Compose with Material 3, built from the Material page.
-- Add on-device storage so tasks persist (the prototypes reset on reload).
+| | iOS | Android |
+| --- | --- | --- |
+| App ID | `com.akiskounellis.dailytasks` | `com.akiskounellis.dailytasks` |
+| Version | 1.0.0 (build 1) | 1.0.0 (versionCode 1) |
+| Minimum OS | iOS 17 | Android 8.0 (API 26) |
+| Storage | JSON file in Application Support | JSON file in the app's private files |
+| Network, accounts, tracking | None | None |
+| Design source | `prototype/Daily Tasks iOS.dc.html` | `prototype/Daily Tasks.dc.html` |
+
+Debug builds have a demo mode with the prototype's sample tasks, used for screenshots (`ios/DailyTasks/DemoData.swift`, `android/.../ui/DemoLaunch.kt`). Release builds don't include it.
+
+Android release signing reads `android/keystore.properties` (see the `.example` file); keys are never committed.

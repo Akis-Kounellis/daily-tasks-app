@@ -2,6 +2,7 @@ package com.akiskounellis.dailytasks.ui
 
 import android.app.Application
 import android.content.Context
+import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.akiskounellis.dailytasks.data.TaskItem
@@ -79,12 +80,12 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setThemePref(pref: ThemePref) {
         _themePref.value = pref
-        prefs.edit().putString(KEY_THEME, pref.name).apply()
+        prefs.edit { putString(KEY_THEME, pref.name) }
     }
 
     fun completeOnboarding() {
         _onboarded.value = true
-        prefs.edit().putBoolean(KEY_ONBOARDED, true).apply()
+        prefs.edit { putBoolean(KEY_ONBOARDED, true) }
     }
 
     fun add(title: String, notes: String, due: LocalDate?): TaskItem {
