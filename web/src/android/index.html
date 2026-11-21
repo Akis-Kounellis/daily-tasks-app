@@ -86,10 +86,19 @@
     [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
   </style>
 </helmet>
-<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:12px;background:var(--md-sys-color-surface-container-highest);font-family:var(--md-ref-typeface-plain)">
-  <div class="md-typescale-label-large" style="color:var(--md-sys-color-on-surface-variant)">{{ caption }}</div>
+<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:16px;background:{{ sh.bg }};font-family:var(--md-ref-typeface-plain)">
+  <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
+    <header style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--md-sys-color-on-surface)">
+      <p class="md-typescale-title-medium" style="margin:0">Daily Tasks <span style="color:var(--md-sys-color-on-surface-variant)">· Android prototype, Material Design 3</span></p>
+      <nav aria-label="Prototype versions" class="md-typescale-label-large" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+        <a href="../ios/" style="display:inline-flex;align-items:center;min-height:48px">View iOS version</a>
+        <a href="../" style="display:inline-flex;align-items:center;min-height:48px">About the project</a>
+      </nav>
+    </header>
+  </sc-if>
 
-  <div ref="{{ screenRef }}" data-dt-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ vw }}px;height:{{ vh }}px;border-radius:28px;overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:0 0 0 8px #1d1b20, 0 20px 60px rgba(0,0,0,.25)">
+  <div ref="{{ screenRef }}" data-dt-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ sh.w }};height:{{ sh.h }};zoom:{{ sh.scale }};border-radius:{{ sh.radius }};overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:{{ sh.shadow }}">
+    <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
     <div aria-hidden="true" class="md-typescale-label-large" style="position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;background:{{ statusBg }};color:var(--md-sys-color-on-surface);z-index:1">
       <span>9:30</span>
       <span style="display:flex;align-items:center;gap:4px">
@@ -97,10 +106,11 @@
         <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
       </span>
     </div>
+    </sc-if>
 
     <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
-    <div style="position:absolute;top:40px;left:0;right:0;bottom:0">
-      <div style="width:100%;height:100%;position:relative;zoom:{{ zoomVal }}">
+    <div style="position:absolute;top:{{ sh.top }};left:0;right:0;bottom:{{ sh.bottom }}">
+      <div style="width:100%;height:100%;position:relative">
 
         <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column">
           <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
@@ -337,6 +347,19 @@
           </div>
         </sc-if>
 
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="menu" style="position:absolute;inset:0;z-index:45">
+            <button type="button" tabindex="-1" aria-label="Close menu" onClick="{{ closeMenu }}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;background:transparent;cursor:default"></button>
+            <div data-menu-panel="true" style="position:absolute;top:52px;right:8px;transform-origin:top right;animation:dt-pop 150ms var(--md-sys-motion-easing-emphasized-decelerate)">
+              <x-import component-from-global-scope="Material3DesignSystem_000db0.Menu" density="{{ menuDensity }}" hint-size="220px,160px">
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="Reset demo" on-click="{{ menuReset }}" hint-size="220px,48px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="Switch to iOS version" on-click="{{ menuSwitch }}" hint-size="220px,48px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="About this prototype" on-click="{{ menuAbout }}" hint-size="220px,48px"></x-import>
+              </x-import>
+            </div>
+          </div>
+        </sc-if>
+
         <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
           <div data-layer="dialog" style="position:absolute;inset:0;z-index:50;display:flex;align-items:safe center;justify-content:center;overflow-y:auto;padding:24px 0;box-sizing:border-box">
             <div style="animation:dt-fade 200ms linear">
@@ -401,7 +424,9 @@
       </div>
     </div>
 
-    <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--md-sys-color-on-surface);z-index:70;pointer-events:none"></div>
+    <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
+      <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:var(--md-sys-color-on-surface);z-index:70;pointer-events:none"></div>
+    </sc-if>
   </div>
 </div>
 </x-dc>
@@ -417,7 +442,8 @@ class Component extends DCLogic {
     ...this.initialLoad(), filter: 'all', view: 'today', currentId: null,
     sheet: false, edit: false, picker: false, form: this.blankForm(), dialog: null, snack: null,
     scrolledToday: false, scrolledDetail: false, themePref: this.readPref(), sysDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches), retried: false,
-    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded()
+    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded(), menu: false,
+    win: { w: window.innerWidth, h: window.innerHeight }
   };
 
   // Date helpers come from the shared core.
@@ -464,6 +490,8 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     this.syncOnboardAttr();
     if (this.sim() !== 'None') this.load(); else this.afterLoad();
+    this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } })); };
+    window.addEventListener('resize', this.onResize);
     // Keep other open tabs of this prototype in step.
     this.offExternal = this.store.onExternalChange(tasks => { this.lastSaved = tasks; this.setState({ tasks }); });
     this.mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -535,6 +563,7 @@ class Component extends DCLogic {
     this.onStorage && window.removeEventListener('storage', this.onStorage);
     clearTimeout(this.ft);
     this.offExternal && this.offExternal();
+    window.removeEventListener('resize', this.onResize);
   }
   componentDidUpdate(pp, ps) {
     // Save every change to the task list (not in review states, which use throwaway data).
@@ -620,6 +649,8 @@ class Component extends DCLogic {
       else { el.removeAttribute('role'); el.removeAttribute('aria-level'); }
     });
     root.querySelectorAll('.m3-topbar .m3-iconbtn[aria-label^="Theme:"]').forEach(b => b.setAttribute('aria-haspopup', 'dialog'));
+    root.querySelectorAll('.m3-topbar .m3-iconbtn[aria-label="More options"]').forEach(b => { b.setAttribute('aria-haspopup', 'menu'); b.setAttribute('aria-expanded', this.state.menu ? 'true' : 'false'); });
+    root.querySelectorAll('[data-layer="menu"] .m3-menu').forEach(m => m.setAttribute('aria-label', 'More options'));
     root.querySelectorAll('.m3-topbar-row').forEach(r => {
       const first = r.firstElementChild;
       if (first && first.classList.contains('m3-iconbtn') && first.getAttribute('aria-label') === 'ArrowBack') first.setAttribute('aria-label', 'Back');
@@ -642,7 +673,7 @@ class Component extends DCLogic {
       const h = d.querySelector('.m3-dialog-headline'), b = d.querySelector('.m3-dialog-body');
       if (h) { h.id = 'dlg-h'; d.setAttribute('aria-labelledby', 'dlg-h'); }
       if (b) { b.id = 'dlg-b'; d.setAttribute('aria-describedby', 'dlg-b'); }
-      d.setAttribute('role', this.state.dialog && this.state.dialog.kind === 'delete' ? 'alertdialog' : 'dialog');
+      d.setAttribute('role', this.state.dialog && (this.state.dialog.kind === 'delete' || this.state.dialog.kind === 'reset') ? 'alertdialog' : 'dialog');
       if (this.state.dialog && this.state.dialog.kind === 'theme') d.removeAttribute('aria-describedby');
       const ic = d.querySelector('.m3-dialog-icon'); ic && ic.setAttribute('aria-hidden', 'true');
     });
@@ -900,10 +931,38 @@ class Component extends DCLogic {
   confirmPicker = d => { this.setForm({ due: 'custom', customKey: this.keyOf(d) }); this.setState({ picker: false }); this.restoreFocus(); };
 
   // dialogs
-  openDialog(kind) { this.pushFocus(); this.setState({ dialog: { kind }, snack: null }); this.focusLater('[data-layer="dialog"] .m3-dialog-actions button'); }
+  // keepFocus: the opener's focus target is already on the stack (opened from the overflow menu).
+  openDialog(kind, keepFocus) { if (!keepFocus) this.pushFocus(); this.setState({ dialog: { kind }, menu: false, snack: null }); this.focusLater('[data-layer="dialog"] .m3-dialog-actions button'); }
+
+  // Overflow menu (MD3 menu pattern): focus moves into the menu; arrows, Home/End move; Escape or Tab closes.
+  openMenu = () => { this.pushFocus(); this.setState({ menu: true, snack: null }); this.focusLater('[data-layer="menu"] [role="menuitem"]'); };
+  closeMenu = () => { this.setState({ menu: false }); this.restoreFocus(); };
+  moveMenu(e) {
+    const items = [...(this.q('[data-layer="menu"]') || document).querySelectorAll('[role="menuitem"]')];
+    if (!items.length) return;
+    const i = items.indexOf(document.activeElement);
+    const n = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    e.preventDefault(); items[n].focus();
+  }
+  menuReset = () => this.openDialog('reset', true);
+  menuAbout = () => this.openDialog('about', true);
+  menuSwitch = () => { window.location.href = '../ios/'; };
+
+  // Reset demo: sample tasks, default settings and the welcome screen, as on a first visit.
+  performReset() {
+    const tasks = this.store.reset();
+    this.lastSaved = tasks; this.focusStack = []; this.pendingAnnounce = null;
+    const h = document.documentElement;
+    this.freezeTransitions(); h.setAttribute('data-dt-pref', 'system'); h.setAttribute('data-dt-onboarded', 'false');
+    this.setState({ tasks, dialog: null, menu: false, view: 'today', currentId: null, filter: 'all', collapsed: {}, settling: {},
+      themePref: 'system', onboarded: false, snack: null, sheet: false, edit: false, picker: false, form: this.blankForm(), scrolledToday: false });
+    clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: 'Demo reset. Sample tasks restored.' }), 60);
+    this.focusLater('[data-layer="welcome"] button', 6, true);
+  }
   closeDialog = () => { this.setState({ dialog: null }); this.restoreFocus(); };
   confirmDialog = () => {
     const kind = this.state.dialog && this.state.dialog.kind;
+    if (kind === 'reset') { this.performReset(); return; }
     if (kind === 'delete') {
       const idx = this.state.tasks.findIndex(t => t.id === this.state.currentId), task = this.state.tasks[idx];
       this.focusStack.pop();
@@ -922,11 +981,14 @@ class Component extends DCLogic {
   };
 
   onKeyDown = e => {
+    if (this.state.menu && /^(ArrowDown|ArrowUp|Home|End)$/.test(e.key)) return this.moveMenu(e);
+    if (this.state.menu && e.key === 'Tab') { e.preventDefault(); return this.closeMenu(); }
     if (e.key === 'Tab') return this.trapTab(e);
     if (/^(Arrow|Home$|End$|Page)/.test(e.key) && e.target.classList && e.target.classList.contains('m3-datepicker-day')) return this.moveDay(e);
     if (e.key !== 'Escape') return;
     const s = this.state;
     if (s.dialog) this.closeDialog();
+    else if (s.menu) this.closeMenu();
     else if (s.picker) this.closePicker();
     else if (s.edit) this.requestCloseEdit();
     else if (s.sheet) this.requestCloseSheet();
@@ -937,14 +999,15 @@ class Component extends DCLogic {
   };
 
   renderVals() {
-    const s = this.state, p = this.props;
+    const s = this.state;
     const NS = window.Material3DesignSystem_000db0;
     const dark = this.isDark();
     const prefName = { system: 'System default', light: 'Light', dark: 'Dark' }[s.themePref];
-    const vw = Number(p.viewport ?? '390');
-    const vh = { 360: 800, 390: 844, 412: 915 }[vw] || 844;
-    const zoomVal = parseInt(p.zoom ?? '100%', 10) / 100;
-    const rmForced = !!p.reduceMotion;
+    // Device frame on desktop, full screen on phones (see core.shellLayout).
+    const dev = { w: 412, h: 915 }, lay = this.C.shellLayout(s.win.w, s.win.h, dev);
+    const sh = lay.frame
+      ? { frame: true, w: dev.w + 'px', h: dev.h + 'px', scale: lay.scale, radius: '28px', shadow: '0 0 0 8px #1d1b20, 0 20px 60px rgba(0,0,0,.25)', top: '40px', bottom: '0px', pad: '20px 16px 32px', bg: 'var(--md-sys-color-surface-container-highest)' }
+      : { frame: false, w: 'min(100%, 600px)', h: '100dvh', scale: 1, radius: '0px', shadow: 'none', top: 'env(safe-area-inset-top, 0px)', bottom: 'env(safe-area-inset-bottom, 0px)', pad: '0px', bg: lay.wide ? 'var(--md-sys-color-surface-container-highest)' : 'var(--md-sys-color-surface)' };
     const isReady = s.loadState === 'ready';
     const tk = this.todayKey();
     const now = this.today();
@@ -1020,21 +1083,22 @@ class Component extends DCLogic {
       if (s.dialog.kind === 'delete') dlg = { icon: 'Delete', headline: 'Delete task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', actions: [B('Cancel', this.closeDialog, 'c'), B('Delete', this.confirmDialog, 'd')] };
       else if (s.dialog.kind === 'theme') dlg = { headline: 'Choose theme', body: '', isTheme: true, actions: [B('Done', this.closeDialog, 'd')] };
       else if (s.dialog.kind === 'discardNew') dlg = { headline: 'Discard new task?', body: 'The details you entered won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
+      else if (s.dialog.kind === 'reset') dlg = { headline: 'Reset demo?', body: 'This restores the sample tasks and default settings, and shows the welcome screen again. Your changes in this demo will be lost.', actions: [B('Cancel', this.closeDialog, 'c'), B('Reset', this.confirmDialog, 'r')] };
+      else if (s.dialog.kind === 'about') dlg = { headline: 'About this prototype', body: 'Daily Tasks is an interactive web prototype designed by Akis Kounellis (akiskounellis.com), following Material Design 3. It runs in your browser and is not a native Android app. Your tasks are saved only in this browser.', actions: [B('Close', this.closeDialog, 'c')] };
       else dlg = { headline: 'Discard changes?', body: 'Your edits to this task won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
     }
 
     const isToday = s.view === 'today' || !t;
     return {
       screenRef: this.screenRef, onKeyDown: this.onKeyDown,
-      rmAttr: rmForced ? 'true' : 'false',
+      rmAttr: 'false', sh,
       showWelcome: !s.onboarded, getStarted: this.completeOnboarding, welcomeBtnProps: { style: { width: '100%', whiteSpace: 'normal', height: 'auto', minHeight: 56 } },
-      caption: 'Daily Tasks • ' + vw + ' × ' + vh + ' dp • ' + (s.themePref === 'system' ? 'System · ' : '') + (dark ? 'Dark' : 'Light') + (zoomVal !== 1 ? ' • ' + Math.round(zoomVal * 100) + '% zoom' : ''),
-      vw, vh, zoomVal,
       statusBg: isToday && s.scrolledToday || !isToday && s.scrolledDetail ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
       chipRowBg: s.scrolledToday ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
       isToday, isDetails: !isToday,
       todaySubtitle: LONG, noIcon: null,
-      todayActions: [{ icon: dark ? 'LightMode' : 'DarkMode', label: 'Theme: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : '') + '. Change theme', onClick: this.openThemeDialog }],
+      todayActions: [{ icon: dark ? 'LightMode' : 'DarkMode', label: 'Theme: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : '') + '. Change theme', onClick: this.openThemeDialog }, { icon: 'MoreVert', label: 'More options', onClick: this.openMenu }],
+      menuOpen: s.menu, closeMenu: this.closeMenu, menuReset: this.menuReset, menuSwitch: this.menuSwitch, menuAbout: this.menuAbout, menuDensity: -2,
       themeOptions: [
         { value: 'system', label: 'System default', desc: 'Follows your device · currently ' + (s.sysDark ? 'dark' : 'light'), hasDesc: true, checked: s.themePref === 'system' },
         { value: 'light', label: 'Light', desc: '', hasDesc: false, checked: s.themePref === 'light' },
@@ -1059,7 +1123,7 @@ class Component extends DCLogic {
       // Size-m DS button is nowrap + fixed 56px; let its label wrap when zoomed so it isn't clipped (unchanged at 100%).
       toggleProps: { style: { width: '100%', whiteSpace: 'normal', overflowWrap: 'anywhere', height: 'auto', minHeight: 56 } },
       fieldProps: { style: { width: '100%', minWidth: 0 } },
-      liLines: zoomVal > 1 ? 3 : 2,
+      liLines: 2,
       liveMsg: s.live,
       sheetProps: { style: { maxHeight: '100%', overflowY: 'auto', margin: '0 auto', '--md-field-bg': 'var(--md-sys-color-surface-container-low)' } },
       fsProps: { style: { height: '100%' } },

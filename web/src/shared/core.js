@@ -249,6 +249,17 @@
     };
   }
 
+  /**
+   * Presentation shell: on wide, tall enough windows the app is shown in a device frame (scaled down to fit
+   * short windows); on phones, narrow windows and embeds it fills the viewport.
+   */
+  function shellLayout(winW, winH, device) {
+    var wide = winW >= 640;
+    var scale = Math.min(1, (winH - 112) / device.h);
+    var frame = wide && scale >= 0.7;
+    return { frame: frame, wide: wide, scale: frame ? Math.round(scale * 1000) / 1000 : 1 };
+  }
+
   /** ?state=loading|error|error-retry-fails|save-error|empty shows a state for review and screenshots. */
   function reviewState() {
     var s = new URLSearchParams(window.location.search).get('state');
@@ -264,6 +275,7 @@
       allDoneMessage: allDoneMessage, filterAnnouncement: filterAnnouncement },
     form: { blank: blankForm, forTask: formFor, dueKey: dueKey, modeFor: modeFor, validate: validate, dirty: formDirty },
     createStore: createStore,
+    shellLayout: shellLayout,
     reviewState: reviewState
   };
 })();

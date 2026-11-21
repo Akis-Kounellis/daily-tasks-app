@@ -34,8 +34,12 @@
 
     /* Apple system palette (iOS 26), Increase Contrast values where the default secondary label / red fall under 4.5:1.
        Tint = the approved 1c terracotta. --md-sys-color-* below exist only so Tally keeps its approved colours. */
+    /* Inter stands in for SF Pro on non-Apple devices (SF Pro can't be embedded on the web). Self-hosted, OFL 1.1. */
+    @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+    @font-face{font-family:"Inter";font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     html:root{
-      --ios-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+      --ios-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter",system-ui,sans-serif;
+      --ios-page:#D8D8DE;--ios-page-fg:#1C1C1E;--ios-page-link:#7A3319;--ios-red-solid:#D70015;
       --ios-bg:#F2F2F7;--ios-cell:#FFFFFF;--ios-sheet-bg:#F2F2F7;--ios-sheet-cell:#FFFFFF;--ios-elevated:#FFFFFF;
       --ios-label:#000000;--ios-label2:#6C6C70;--ios-label3:#8A8A8E;
       --ios-sep:rgba(60,60,67,.29);--ios-fill:rgba(118,118,128,.12);--ios-fill2:rgba(120,120,128,.16);
@@ -48,6 +52,7 @@
       color-scheme:light;
       --md-sys-color-primary:#994A2F;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#FFDBCE;--md-sys-color-on-primary-container:#7A3319;--md-sys-color-secondary:#76574B;--md-sys-color-tertiary:#3D5B6B;--md-sys-color-on-surface:#211A17;--md-sys-color-surface-container-lowest:#FFFFFF}
     html:root[data-ios-pref="dark"]{
+      --ios-page:#1C1C1E;--ios-page-fg:#F2F2F7;--ios-page-link:#FFB59B;
       --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-sheet-bg:#1C1C1E;--ios-sheet-cell:#2C2C2E;--ios-elevated:#2C2C2E;
       --ios-label:#FFFFFF;--ios-label2:#AEAEB2;--ios-label3:#8E8E93;
       --ios-sep:rgba(84,84,88,.65);--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(120,120,128,.32);
@@ -60,6 +65,7 @@
       --md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-surface-container-lowest:#130D0A;
       --dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5}
     @media (prefers-color-scheme: dark){html:root[data-ios-pref="system"],html:root:not([data-ios-pref]){
+      --ios-page:#1C1C1E;--ios-page-fg:#F2F2F7;--ios-page-link:#FFB59B;
       --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-sheet-bg:#1C1C1E;--ios-sheet-cell:#2C2C2E;--ios-elevated:#2C2C2E;
       --ios-label:#FFFFFF;--ios-label2:#AEAEB2;--ios-label3:#8E8E93;
       --ios-sep:rgba(84,84,88,.65);--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(120,120,128,.32);
@@ -152,10 +158,19 @@
     [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
   </style>
 </helmet>
-<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#D8D8DE;font-family:var(--ios-font)">
-  <div class="t-foot" style="color:#3A3A3C;font-weight:500">{{ caption }}</div>
+<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:18px;background:{{ sh.bg }};font-family:var(--ios-font)">
+  <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
+    <header style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--ios-page-fg)">
+      <p class="t-head" style="margin:0">Daily Tasks <span style="font-weight:400">· iOS prototype, Human Interface Guidelines</span></p>
+      <nav aria-label="Prototype versions" class="t-sub" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+        <a href="../android/" style="display:inline-flex;align-items:center;min-height:44px;color:var(--ios-page-link)">View Android version</a>
+        <a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:var(--ios-page-link)">About the project</a>
+      </nav>
+    </header>
+  </sc-if>
 
-  <div ref="{{ screenRef }}" data-ios-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ vw }}px;height:{{ vh }}px;border-radius:55px;overflow:hidden;background:#000;color:var(--ios-label);font-family:var(--ios-font);-webkit-font-smoothing:antialiased;box-shadow:0 0 0 10px #1C1C1E, 0 0 0 11px #3A3A3C, 0 24px 70px rgba(0,0,0,.3)">
+  <div ref="{{ screenRef }}" data-ios-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ sh.w }};height:{{ sh.h }};zoom:{{ sh.scale }};border-radius:{{ sh.radius }};overflow:hidden;background:{{ sh.screenBg }};color:var(--ios-label);font-family:var(--ios-font);-webkit-font-smoothing:antialiased;box-shadow:{{ sh.shadow }}">
+    <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
 
     <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 38px;box-sizing:border-box;background:{{ statusBg }};color:{{ statusFg }};z-index:1;transition:background 350ms var(--ios-ease),color 350ms">
       <span style="font-size:17px;font-weight:600;letter-spacing:-.4px;padding-top:4px">9:41</span>
@@ -167,10 +182,12 @@
       </span>
     </div>
 
+    </sc-if>
+
     <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
 
-    <div style="position:absolute;top:54px;left:0;right:0;bottom:0">
-      <div style="width:100%;height:100%;position:relative;zoom:{{ zoomVal }}">
+    <div style="position:absolute;top:{{ sh.top }};left:0;right:0;bottom:{{ sh.bottom }}">
+      <div style="width:100%;height:100%;position:relative">
 
         <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ios-bg);transform-origin:50% 0;transform:{{ appT }};border-radius:{{ appR }}px;transition:transform 450ms var(--ios-ease),border-radius 450ms var(--ios-ease)">
 
@@ -179,13 +196,8 @@
               <header style="flex:none;padding:0 16px;background:var(--ios-bg);box-shadow:{{ todayEdge }};position:relative;z-index:2;transition:box-shadow 200ms">
                 <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:flex-end">
                   <span aria-hidden="true" class="t-head" style="position:absolute;left:64px;right:64px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:{{ todayCompactOp }};transition:opacity 200ms">Today</span>
-                  <button type="button" class="g-btn" aria-label="{{ themeLabel }}" aria-haspopup="dialog" aria-expanded="{{ menuOpenStr }}" data-theme-btn="true" onClick="{{ openThemeMenu }}">
-                    <sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}">
-                      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></svg>
-                    </sc-if>
-                    <sc-if value="{{ light }}" hint-placeholder-val="{{ true }}">
-                      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
-                    </sc-if>
+                  <button type="button" class="g-btn" aria-label="More options" aria-haspopup="dialog" aria-expanded="{{ menuOpenStr }}" data-theme-btn="true" onClick="{{ openThemeMenu }}" style="padding:0">
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"></circle><circle cx="7.6" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor"></circle><circle cx="16.4" cy="12" r="1.5" fill="currentColor"></circle></svg>
                   </button>
                 </div>
               </header>
@@ -281,7 +293,9 @@
                     <sc-if value="{{ sec.expanded }}" hint-placeholder-val="{{ true }}">
                       <ul id="{{ sec.lid }}" class="grp" style="--sep-inset:52px;margin-top:4px">
                         <sc-for list="{{ sec.items }}" as="t" hint-placeholder-count="3">
-                          <li style="display:flex;align-items:stretch;min-height:56px;padding-left:6px;animation:ios-fade 250ms linear">
+                          <li data-row="{{ t.id }}" style="position:relative;overflow:hidden;animation:ios-fade 250ms linear">
+                            <button type="button" tabindex="{{ t.delTab }}" aria-hidden="{{ t.delHidden }}" onClick="{{ t.onSwipeDelete }}" class="t-head" style="position:absolute;top:0;right:0;bottom:0;width:88px;margin:0;border:none;background:var(--ios-red-solid);color:#FFFFFF;cursor:pointer">Delete</button>
+                            <div data-swipe="{{ t.id }}" onPointerDown="{{ t.onSwipeStart }}" style="position:relative;display:flex;align-items:stretch;min-height:56px;padding-left:6px;background:var(--ios-cell);touch-action:pan-y;transform:translateX({{ t.tx }}px);transition:transform 300ms var(--ios-ease)">
                             <label data-check="{{ t.id }}" class="chk">
                               <input type="checkbox" checked="{{ t.done }}" onChange="{{ t.onToggle }}" aria-label="{{ t.checkLabel }}">
                               <span class="ring" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
@@ -303,6 +317,7 @@
                               </span>
                               <svg aria-hidden="true" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--ios-label3)"><path d="M1.5 1.5l6 6-6 6"></path></svg>
                             </button>
+                            </div>
                           </li>
                         </sc-for>
                       </ul>
@@ -547,7 +562,9 @@
               <p id="dlg-b" class="t-sub" style="margin:0 4px 18px;color:var(--ios-label);overflow-wrap:anywhere">{{ dlg.body }}</p>
               <div data-dialog-actions="true" style="display:flex;flex-wrap:wrap;gap:8px">
                 <button type="button" class="gray-btn t-head" onClick="{{ closeDialog }}">{{ dlg.cancel }}</button>
-                <button type="button" class="gray-btn t-head" onClick="{{ confirmDialog }}" style="background:var(--ios-red-soft);color:var(--ios-red-deep)">{{ dlg.confirm }}</button>
+                <sc-if value="{{ dlg.hasConfirm }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="gray-btn t-head" onClick="{{ confirmDialog }}" style="background:var(--ios-red-soft);color:var(--ios-red-deep)">{{ dlg.confirm }}</button>
+                </sc-if>
               </div>
             </div>
           </div>
@@ -556,7 +573,7 @@
         <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
           <div data-layer="menu" style="position:absolute;inset:0;z-index:55">
             <button type="button" tabindex="-1" aria-label="Close menu" onClick="{{ closeMenu }}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;background:transparent;cursor:default"></button>
-            <div role="dialog" aria-modal="true" aria-labelledby="menu-h" style="position:absolute;top:56px;right:12px;width:min(260px, calc(100% - 24px));box-sizing:border-box;padding:6px;border-radius:26px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:0 12px 40px rgba(0,0,0,.22);transform-origin:calc(100% - 22px) -8px;animation:ios-menu 280ms var(--ios-ease)">
+            <div role="dialog" aria-modal="true" aria-label="More options" style="position:absolute;top:56px;right:12px;width:min(270px, calc(100% - 24px));max-height:calc(100% - 72px);overflow-y:auto;box-sizing:border-box;padding:6px;border-radius:26px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:0 12px 40px rgba(0,0,0,.22);transform-origin:calc(100% - 22px) -8px;animation:ios-menu 280ms var(--ios-ease)">
               <h2 id="menu-h" class="t-foot" style="margin:0;padding:8px 14px 4px;color:var(--ios-label2);font-weight:400">Appearance</h2>
               <div role="radiogroup" aria-labelledby="menu-h" style="display:flex;flex-direction:column">
                 <sc-for list="{{ themeOptions }}" as="o" hint-placeholder-count="3">
@@ -573,6 +590,10 @@
                   </button>
                 </sc-for>
               </div>
+              <div aria-hidden="true" style="height:.5px;margin:6px 8px;background:var(--ios-sep)"></div>
+              <button type="button" class="row-btn t-body" onClick="{{ menuReset }}" style="min-height:44px;padding:10px 14px 10px 38px;border-radius:18px;color:var(--ios-red)">Reset Demo</button>
+              <button type="button" class="row-btn t-body" onClick="{{ menuSwitch }}" style="min-height:44px;padding:10px 14px 10px 38px;border-radius:18px;color:var(--ios-label)">View Android Version</button>
+              <button type="button" class="row-btn t-body" onClick="{{ menuAbout }}" style="min-height:44px;padding:10px 14px 10px 38px;border-radius:18px;color:var(--ios-label)">About This Prototype</button>
             </div>
           </div>
         </sc-if>
@@ -618,7 +639,9 @@
       </div>
     </div>
 
-    <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:{{ homeBar }};z-index:70;pointer-events:none"></div>
+    <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
+      <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:{{ homeBar }};z-index:70;pointer-events:none"></div>
+    </sc-if>
   </div>
 </div>
 </x-dc>
@@ -634,7 +657,8 @@ class Component extends DCLogic {
     ...this.initialLoad(), filter: 'all', view: 'today', currentId: null,
     sheet: false, edit: false, picker: null, menu: false, form: this.blankForm(), dialog: null, snack: null,
     scrolledToday: false, scrolledDetail: false, themePref: this.readPref(), sysDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches), retried: false,
-    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded()
+    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded(), swipeOpen: null,
+    win: { w: window.innerWidth, h: window.innerHeight }
   };
 
   // Date helpers come from the shared core.
@@ -683,6 +707,8 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     this.syncOnboardAttr();
     if (this.sim() !== 'None') this.load(); else this.afterLoad();
+    this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } })); };
+    window.addEventListener('resize', this.onResize);
     // Keep other open tabs of this prototype in step.
     this.offExternal = this.store.onExternalChange(tasks => { this.lastSaved = tasks; this.setState({ tasks }); });
     this.mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -705,6 +731,7 @@ class Component extends DCLogic {
     this.onStorage && window.removeEventListener('storage', this.onStorage);
     this.onDocKey && document.removeEventListener('keydown', this.onDocKey);
     this.offExternal && this.offExternal();
+    window.removeEventListener('resize', this.onResize);
   }
   componentDidUpdate(pp, ps) {
     // Save every change to the task list (not in review states, which use throwaway data).
@@ -1016,20 +1043,73 @@ class Component extends DCLogic {
   }
 
   // alerts
-  openDialog(kind) { this.pushFocus(); this.setState({ dialog: { kind }, snack: null }); this.focusLater('[data-layer="dialog"] [data-dialog-actions] button'); }
+  // keepFocus: the opener's focus target is already on the stack (opened from the More menu).
+  openDialog(kind, keepFocus) { if (!keepFocus) this.pushFocus(); this.setState({ dialog: { kind }, menu: false, snack: null }); this.focusLater('[data-layer="dialog"] [data-dialog-actions] button'); }
+  menuReset = () => this.openDialog('reset', true);
+  menuAbout = () => this.openDialog('about', true);
+  menuSwitch = () => { window.location.href = '../android/'; };
+
+  // Reset demo: sample tasks, default settings and the welcome screen, as on a first visit.
+  performReset() {
+    const tasks = this.store.reset();
+    this.lastSaved = tasks; this.focusStack = []; this.pendingAnnounce = null;
+    const h = document.documentElement;
+    this.freezeTransitions(); h.setAttribute('data-ios-pref', 'system'); h.setAttribute('data-ios-onboarded', 'false');
+    this.setState({ tasks, dialog: null, menu: false, view: 'today', currentId: null, filter: 'all', collapsed: {}, settling: {}, swipeOpen: null,
+      themePref: 'system', onboarded: false, snack: null, sheet: false, edit: false, picker: null, form: this.blankForm(), scrolledToday: false });
+    clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: 'Demo reset. Sample tasks restored.' }), 60);
+    this.focusLater('[data-layer="welcome"] button', 6, true);
+  }
+
+  // Swipe a row left to reveal Delete (iOS list pattern); a long swipe deletes. Delete in the task
+  // details is the non-gesture alternative. Vertical drags scroll as usual (touch-action: pan-y).
+  swipeStart(id, e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (this.state.swipeOpen && this.state.swipeOpen !== id) this.setState({ swipeOpen: null });
+    const el = e.currentTarget, sx = e.clientX, sy = e.clientY, base = this.state.swipeOpen === id ? -88 : 0;
+    let dx = base, active = false;
+    const done = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
+    const move = ev => {
+      const mx = ev.clientX - sx, my = ev.clientY - sy;
+      if (!active) {
+        if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) { active = true; try { el.setPointerCapture(ev.pointerId); } catch (err) {} }
+        else if (Math.abs(my) > 8) { done(); return; }
+        else return;
+      }
+      dx = Math.min(0, Math.max(base + mx, -el.offsetWidth));
+      el.style.transition = 'none'; el.style.transform = 'translateX(' + dx + 'px)';
+    };
+    const up = () => {
+      done(); if (!active) return;
+      this.swipedAt = Date.now();
+      el.style.transition = ''; el.style.transform = '';
+      if (dx < -el.offsetWidth * 0.6) { this.setState({ swipeOpen: null }); this.deleteTask(id, '[data-fab] button'); }
+      else this.setState({ swipeOpen: dx < -44 ? id : null });
+    };
+    el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  }
+  // A drag ends with a click on whatever was under the finger; ignore it.
+  justSwiped() { return this.swipedAt && Date.now() - this.swipedAt < 350; }
+
+  // Delete with Undo (shared by the alert and the swipe action).
+  deleteTask(id, focusTarget) {
+    const idx = this.state.tasks.findIndex(t => t.id === id), task = this.state.tasks[idx];
+    if (!task) return;
+    this.setState(s => ({ dialog: null, view: 'today', swipeOpen: null, tasks: s.tasks.filter(t => t.id !== task.id) }));
+    this.focusLater(focusTarget, 4, true);
+    this.showSnack('Task deleted', 'Undo', () => {
+      this.setState(s => { const a = [...s.tasks]; a.splice(Math.min(idx, a.length), 0, task); return { tasks: a }; });
+      this.announce('Task restored');
+      this.focusLater('[data-open="' + task.id + '"]');
+    });
+  }
   closeDialog = () => { this.setState({ dialog: null }); this.restoreFocus(); };
   confirmDialog = () => {
     const kind = this.state.dialog && this.state.dialog.kind;
+    if (kind === 'reset') { this.performReset(); return; }
     if (kind === 'delete') {
-      const idx = this.state.tasks.findIndex(t => t.id === this.state.currentId), task = this.state.tasks[idx];
       this.focusStack.pop();
-      this.setState(s => ({ dialog: null, view: 'today', tasks: s.tasks.filter(t => t.id !== task.id) }));
-      this.focusLater('[data-fab] button');
-      this.showSnack('Task deleted', 'Undo', () => {
-        this.setState(s => { const a = [...s.tasks]; a.splice(Math.min(idx, a.length), 0, task); return { tasks: a }; });
-        this.announce('Task restored');
-        this.focusLater('[data-open="' + task.id + '"]');
-      });
+      this.deleteTask(this.state.currentId, '[data-fab] button');
     } else if (kind === 'discardNew') {
       this.focusStack.pop(); this.setState({ dialog: null, sheet: false }); this.restoreFocus();
     } else if (kind === 'discardEdit') {
@@ -1091,12 +1171,11 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const s = this.state, p = this.props;
+    const s = this.state;
     const dark = this.isDark();
     const prefName = { system: 'System', light: 'Light', dark: 'Dark' }[s.themePref];
-    const vw = Number(p.viewport ?? '393');
-    const vh = { 375: 812, 393: 852, 430: 932 }[vw] || 852;
-    const zoomVal = parseInt(p.zoom ?? '100%', 10) / 100;
+    // Device frame on desktop, full screen on phones (see core.shellLayout).
+    const dev = { w: 393, h: 852 }, lay = this.C.shellLayout(s.win.w, s.win.h, dev);
     const isReady = s.loadState === 'ready';
     const tk = this.todayKey();
     const now = this.today();
@@ -1111,7 +1190,10 @@ class Component extends DCLogic {
         titleColor: t.done ? 'var(--ios-label2)' : 'var(--ios-label)',
         deco: t.done ? 'line-through' : 'none',
         checkLabel: (t.done ? 'Reopen task: ' : 'Complete task: ') + t.title,
-        onToggle: () => this.toggle(t.id), onOpen: () => this.openDetails(t.id)
+        onToggle: () => { if (!this.justSwiped()) this.toggle(t.id); },
+        onOpen: () => { if (this.justSwiped()) return; if (s.swipeOpen) { this.setState({ swipeOpen: null }); return; } this.openDetails(t.id); },
+        tx: s.swipeOpen === t.id ? -88 : 0, delTab: s.swipeOpen === t.id ? 0 : -1, delHidden: s.swipeOpen === t.id ? 'false' : 'true',
+        onSwipeStart: e => this.swipeStart(t.id, e), onSwipeDelete: () => this.deleteTask(t.id, '[data-fab] button')
       };
     };
     const groups = isReady ? this.C.tasks.sections(s.tasks, s.filter, s.settling,
@@ -1170,11 +1252,13 @@ class Component extends DCLogic {
       opt('none', 'No Date', '', () => this.setForm({ due: 'none' }))
     ];
 
-    let dlg = { role: 'dialog', headline: '', body: '', cancel: 'Cancel', confirm: '' };
+    let dlg = { role: 'dialog', headline: '', body: '', cancel: 'Cancel', confirm: '', hasConfirm: true };
     if (s.dialog) {
-      if (s.dialog.kind === 'delete') dlg = { role: 'alertdialog', headline: 'Delete Task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', cancel: 'Cancel', confirm: 'Delete' };
-      else if (s.dialog.kind === 'discardNew') dlg = { role: 'alertdialog', headline: 'Discard New Task?', body: 'The details you entered won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard' };
-      else dlg = { role: 'alertdialog', headline: 'Discard Changes?', body: 'Your edits to this task won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard' };
+      if (s.dialog.kind === 'delete') dlg = { role: 'alertdialog', headline: 'Delete Task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', cancel: 'Cancel', confirm: 'Delete', hasConfirm: true };
+      else if (s.dialog.kind === 'discardNew') dlg = { role: 'alertdialog', headline: 'Discard New Task?', body: 'The details you entered won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard', hasConfirm: true };
+      else if (s.dialog.kind === 'reset') dlg = { role: 'alertdialog', headline: 'Reset Demo?', body: 'This restores the sample tasks and default settings, and shows the welcome screen again. Your changes in this demo will be lost.', cancel: 'Cancel', confirm: 'Reset', hasConfirm: true };
+      else if (s.dialog.kind === 'about') dlg = { role: 'dialog', headline: 'About This Prototype', body: 'Daily Tasks is an interactive web prototype designed by Akis Kounellis (akiskounellis.com), following Apple’s Human Interface Guidelines. It runs in your browser and is not a native iOS app. Your tasks are saved only in this browser.', cancel: 'OK', confirm: '', hasConfirm: false };
+      else dlg = { role: 'alertdialog', headline: 'Discard Changes?', body: 'Your edits to this task won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard', hasConfirm: true };
     }
 
     const isToday = s.view === 'today' || !t;
@@ -1183,10 +1267,12 @@ class Component extends DCLogic {
     const pick = v => () => this.pickTheme(v);
     return {
       screenRef: this.screenRef, onKeyDown: this.onKeyDown,
-      rmAttr: p.reduceMotion ? 'true' : 'false',
+      rmAttr: 'false',
       showWelcome: !s.onboarded, getStarted: this.completeOnboarding,
-      caption: 'Daily Tasks · iOS • ' + vw + ' × ' + vh + ' pt • ' + (s.themePref === 'system' ? 'System · ' : '') + (dark ? 'Dark' : 'Light') + (zoomVal !== 1 ? ' • ' + Math.round(zoomVal * 100) + '% zoom' : ''),
-      vw, vh, zoomVal, dark, light: !dark,
+      dark, light: !dark,
+      sh: lay.frame
+        ? { frame: true, w: dev.w + 'px', h: dev.h + 'px', scale: lay.scale, radius: '55px', shadow: '0 0 0 10px #1C1C1E, 0 0 0 11px #3A3A3C, 0 24px 70px rgba(0,0,0,.3)', top: '54px', bottom: '0px', pad: '20px 16px 32px', bg: 'var(--ios-page)', screenBg: '#000' }
+        : { frame: false, w: 'min(100%, 600px)', h: '100dvh', scale: 1, radius: '0px', shadow: 'none', top: 'env(safe-area-inset-top, 0px)', bottom: 'env(safe-area-inset-bottom, 0px)', pad: '0px', bg: lay.wide ? 'var(--ios-page)' : (stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)'), screenBg: stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)' },
       statusBg: stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)',
       statusFg: stacked || dark ? '#FFFFFF' : '#000000',
       homeBar: dark || stacked ? '#FFFFFF' : '#000000',
@@ -1198,6 +1284,7 @@ class Component extends DCLogic {
       todaySubtitle: LONG,
       themeLabel: 'Appearance: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : ''),
       menuOpen: s.menu, menuOpenStr: s.menu ? 'true' : 'false', openThemeMenu: this.openThemeMenu, closeMenu: this.closeMenu,
+      menuReset: this.menuReset, menuSwitch: this.menuSwitch, menuAbout: this.menuAbout,
       themeOptions: [
         { label: 'System', desc: 'Follows your device · currently ' + (s.sysDark ? 'dark' : 'light'), hasDesc: true, on: s.themePref === 'system', checked: s.themePref === 'system' ? 'true' : 'false', tab: s.themePref === 'system' ? 0 : -1, pick: pick('system') },
         { label: 'Light', desc: '', hasDesc: false, on: s.themePref === 'light', checked: s.themePref === 'light' ? 'true' : 'false', tab: s.themePref === 'light' ? 0 : -1, pick: pick('light') },
