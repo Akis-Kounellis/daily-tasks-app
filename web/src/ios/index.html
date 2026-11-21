@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Daily Tasks for iOS: an interactive prototype following Apple's Human Interface Guidelines, by Akis Kounellis.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="core.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Daily Tasks for iOS · Interactive prototype</title>
+  <script src="tally-motion.js"></script>
+  <script>
+    /* Theme boot (light | dark | system), separate keys from the Material page so each prototype keeps its own state. */
+    (function () { var p = 'system'; try { var v = localStorage.getItem('dailyTasksIOS.themePref'); if (v === 'light' || v === 'dark' || v === 'system') p = v; } catch (e) {} document.documentElement.setAttribute('data-ios-pref', p); })();
+    (function () { var o = false; try { o = localStorage.getItem('dailyTasksIOS.onboarded') === '1'; } catch (e) {} document.documentElement.setAttribute('data-ios-onboarded', o ? 'true' : 'false'); })();
+  </script>
+  <style>
+    body{margin:0}
+    a{color:var(--ios-tint)}
+    a:hover{color:var(--ios-label)}
+    @keyframes ios-fade{from{opacity:0}to{opacity:1}}
+    @keyframes ios-up{from{transform:translateY(100%)}to{transform:none}}
+    @keyframes ios-pop{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+    @keyframes ios-menu{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+    @keyframes ios-push{from{transform:translateX(100%)}to{transform:none}}
+    @keyframes ios-rise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+    @keyframes ios-spin{to{transform:rotate(360deg)}}
+
+    /* Apple system palette (iOS 26), Increase Contrast values where the default secondary label / red fall under 4.5:1.
+       Tint = the approved 1c terracotta. --md-sys-color-* below exist only so Tally keeps its approved colours. */
+    html:root{
+      --ios-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+      --ios-bg:#F2F2F7;--ios-cell:#FFFFFF;--ios-sheet-bg:#F2F2F7;--ios-sheet-cell:#FFFFFF;--ios-elevated:#FFFFFF;
+      --ios-label:#000000;--ios-label2:#6C6C70;--ios-label3:#8A8A8E;
+      --ios-sep:rgba(60,60,67,.29);--ios-fill:rgba(118,118,128,.12);--ios-fill2:rgba(120,120,128,.16);
+      --ios-tint:#994A2F;--ios-on-tint:#FFFFFF;--ios-tint-soft:rgba(153,74,47,.12);
+      --ios-red:#D70015;--ios-red-soft:rgba(215,0,21,.1);--ios-red-deep:#B0000E;
+      --ios-glass:rgba(255,255,255,.72);--ios-glass-strong:rgba(250,250,252,.94);--ios-glass-edge:rgba(255,255,255,.8);
+      --ios-glass-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);
+      --ios-dim:rgba(0,0,0,.22);--ios-seg-on:#FFFFFF;--ios-progress-track:rgba(120,120,128,.2);
+      --ios-ease:cubic-bezier(.32,.72,0,1);
+      color-scheme:light;
+      --md-sys-color-primary:#994A2F;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#FFDBCE;--md-sys-color-on-primary-container:#7A3319;--md-sys-color-secondary:#76574B;--md-sys-color-tertiary:#3D5B6B;--md-sys-color-on-surface:#211A17;--md-sys-color-surface-container-lowest:#FFFFFF}
+    html:root[data-ios-pref="dark"]{
+      --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-sheet-bg:#1C1C1E;--ios-sheet-cell:#2C2C2E;--ios-elevated:#2C2C2E;
+      --ios-label:#FFFFFF;--ios-label2:#AEAEB2;--ios-label3:#8E8E93;
+      --ios-sep:rgba(84,84,88,.65);--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(120,120,128,.32);
+      --ios-tint:#FFB59B;--ios-on-tint:#5C1A05;--ios-tint-soft:rgba(255,181,155,.16);
+      --ios-red:#FF6961;--ios-red-soft:rgba(255,105,97,.16);--ios-red-deep:#FF8A84;
+      --ios-glass:rgba(44,44,46,.72);--ios-glass-strong:rgba(44,44,46,.94);--ios-glass-edge:rgba(255,255,255,.14);
+      --ios-glass-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.4);
+      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-progress-track:rgba(120,120,128,.36);
+      color-scheme:dark;
+      --md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-surface-container-lowest:#130D0A;
+      --dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5}
+    @media (prefers-color-scheme: dark){html:root[data-ios-pref="system"],html:root:not([data-ios-pref]){
+      --ios-bg:#000000;--ios-cell:#1C1C1E;--ios-sheet-bg:#1C1C1E;--ios-sheet-cell:#2C2C2E;--ios-elevated:#2C2C2E;
+      --ios-label:#FFFFFF;--ios-label2:#AEAEB2;--ios-label3:#8E8E93;
+      --ios-sep:rgba(84,84,88,.65);--ios-fill:rgba(118,118,128,.24);--ios-fill2:rgba(120,120,128,.32);
+      --ios-tint:#FFB59B;--ios-on-tint:#5C1A05;--ios-tint-soft:rgba(255,181,155,.16);
+      --ios-red:#FF6961;--ios-red-soft:rgba(255,105,97,.16);--ios-red-deep:#FF8A84;
+      --ios-glass:rgba(44,44,46,.72);--ios-glass-strong:rgba(44,44,46,.94);--ios-glass-edge:rgba(255,255,255,.14);
+      --ios-glass-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.4);
+      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-progress-track:rgba(120,120,128,.36);
+      color-scheme:dark;
+      --md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-surface-container-lowest:#130D0A;
+      --dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5}}
+
+    html[data-ios-onboarded="true"] [data-layer="welcome"]{display:none}
+    html[data-ios-onboarded="false"] [data-ios-screen] [data-layer="app"]{visibility:hidden}
+    html[data-ios-switching] *,html[data-ios-switching] *::before,html[data-ios-switching] *::after{transition:none!important}
+
+    /* Dynamic Type scale (default size), SF tracking */
+    .t-large{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.37px}
+    .t-title1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:.36px}
+    .t-title2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:.35px}
+    .t-title3{font-size:20px;line-height:25px;font-weight:600;letter-spacing:.38px}
+    .t-head{font-size:17px;line-height:22px;font-weight:600;letter-spacing:-.43px}
+    .t-body{font-size:17px;line-height:22px;font-weight:400;letter-spacing:-.43px}
+    .t-callout{font-size:16px;line-height:21px;letter-spacing:-.31px}
+    .t-sub{font-size:15px;line-height:20px;letter-spacing:-.23px}
+    .t-foot{font-size:13px;line-height:18px;letter-spacing:-.08px}
+    .t-cap{font-size:12px;line-height:16px}
+
+    [data-ios-screen] button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+    [data-ios-screen] :focus-visible{outline:2px solid var(--ios-tint);outline-offset:2px}
+    [data-ios-screen] [tabindex="-1"]:is(h1,h2):focus-visible{outline:2px solid var(--ios-tint);outline-offset:4px;border-radius:6px}
+    [data-ios-screen] *{scrollbar-width:none}
+    [data-ios-screen] *::-webkit-scrollbar{display:none;width:0;height:0}
+
+    /* Liquid Glass controls */
+    .g-btn{flex:none;box-sizing:border-box;min-width:44px;height:44px;padding:0 12px;border-radius:22px;border:.5px solid var(--ios-glass-edge);background:var(--ios-glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:var(--ios-glass-shadow);color:var(--ios-label);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:0;font:inherit}
+    .g-btn:active{transform:scale(.94)}
+    .g-group{display:inline-flex;align-items:center;height:44px;border-radius:22px;border:.5px solid var(--ios-glass-edge);background:var(--ios-glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:var(--ios-glass-shadow)}
+    .g-group button{width:44px;height:44px;border:none;background:none;border-radius:22px;color:var(--ios-label);display:grid;place-items:center;cursor:pointer;margin:0;padding:0}
+    .p-btn{box-sizing:border-box;width:100%;min-height:52px;padding:14px 20px;border:none;border-radius:26px;background:var(--ios-tint);color:var(--ios-on-tint);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;margin:0;text-align:center;overflow-wrap:anywhere}
+    .p-btn.soft{background:var(--ios-tint-soft);color:var(--ios-tint)}
+    .p-btn:active{opacity:.8}
+    .cap-btn{box-sizing:border-box;min-height:44px;padding:10px 20px;border:none;border-radius:22px;background:var(--ios-tint);color:var(--ios-on-tint);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;margin:0}
+    .gray-btn{box-sizing:border-box;min-height:48px;padding:12px 16px;border:none;border-radius:24px;background:var(--ios-fill2);color:var(--ios-label);cursor:pointer;margin:0;flex:1 1 110px;text-align:center;overflow-wrap:anywhere}
+
+    /* Inset grouped list */
+    .grp{list-style:none;margin:0;padding:0;background:var(--ios-cell);border-radius:24px;overflow:hidden}
+    .grp > *{position:relative}
+    .grp > * + *::before{content:'';position:absolute;top:0;left:var(--sep-inset,20px);right:0;height:.5px;background:var(--ios-sep);pointer-events:none}
+    .row-btn{width:100%;min-width:0;min-height:44px;display:flex;align-items:center;gap:12px;margin:0;border:none;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+    .row-btn:active{background:var(--ios-fill)}
+
+    /* Reminders-style round checkbox (native input, custom ring) */
+    .chk{position:relative;flex:none;width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+    .chk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+    .chk .ring{width:24px;height:24px;border-radius:50%;box-sizing:border-box;border:1.5px solid var(--ios-label2);display:grid;place-items:center;color:var(--ios-on-tint);transition:background 150ms,border-color 150ms}
+    .chk input:checked + .ring{background:var(--ios-tint);border-color:var(--ios-tint)}
+    .chk input:not(:checked) + .ring svg{visibility:hidden}
+    .chk input:focus-visible + .ring{outline:2px solid var(--ios-tint);outline-offset:3px}
+
+    /* Segmented control */
+    .seg{display:flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:20px;background:var(--ios-fill)}
+    .seg button{flex:1 1 0;min-width:max-content;min-height:36px;padding:6px 8px;border:none;border-radius:18px;background:none;color:var(--ios-label);font-size:14px;line-height:18px;font-weight:500;letter-spacing:-.15px;cursor:pointer;margin:0;transition:background 200ms var(--ios-ease)}
+    .seg button[aria-pressed="true"]{background:var(--ios-seg-on);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 .5px 1px rgba(0,0,0,.08)}
+    .seg button:disabled{opacity:.45;cursor:default}
+
+    /* UIProgressView on a native progress element */
+    progress.ios-prog{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4px;border:none;border-radius:2px;background:var(--ios-progress-track);overflow:hidden}
+    progress.ios-prog::-webkit-progress-bar{background:var(--ios-progress-track);border-radius:2px}
+    progress.ios-prog::-webkit-progress-value{background:var(--ios-tint);border-radius:2px;transition:width 300ms var(--ios-ease)}
+    progress.ios-prog::-moz-progress-bar{background:var(--ios-tint);border-radius:2px}
+
+    .ios-spinner{animation:ios-spin 1s steps(8) infinite}
+
+    /* Form fields */
+    .f-sec{display:flex;flex-direction:column;gap:6px}
+    .f-head{padding:0 20px;color:var(--ios-label2)}
+    .f-foot{margin:0;padding:0 20px;color:var(--ios-label2)}
+    .f-input{box-sizing:border-box;display:block;width:100%;min-height:48px;padding:13px 20px;border:none;background:transparent;color:var(--ios-label);font:inherit;font-size:17px;line-height:22px;letter-spacing:-.43px;outline:none;resize:none}
+    .f-input::placeholder{color:var(--ios-label3)}
+    .f-wrap{background:var(--ios-sheet-cell);border-radius:24px;box-shadow:inset 0 0 0 2px var(--f-ring,transparent)}
+    [data-ios-screen] .f-input:focus-visible{outline:none}
+    .f-wrap:focus-within{--f-ring:var(--ios-tint)}
+    .f-wrap[data-invalid="true"]{--f-ring:var(--ios-red)}
+    [data-layer="sheet"] .grp,[data-layer="edit"] .grp{background:var(--ios-sheet-cell)}
+
+    .cal-day{width:40px;height:40px;border-radius:50%;border:none;margin:0;padding:0;font-size:20px;line-height:24px;letter-spacing:.38px;cursor:pointer;font-variant-numeric:tabular-nums}
+
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+    [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  </style>
+</helmet>
+<div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;gap:14px;background:#D8D8DE;font-family:var(--ios-font)">
+  <div class="t-foot" style="color:#3A3A3C;font-weight:500">{{ caption }}</div>
+
+  <div ref="{{ screenRef }}" data-ios-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ vw }}px;height:{{ vh }}px;border-radius:55px;overflow:hidden;background:#000;color:var(--ios-label);font-family:var(--ios-font);-webkit-font-smoothing:antialiased;box-shadow:0 0 0 10px #1C1C1E, 0 0 0 11px #3A3A3C, 0 24px 70px rgba(0,0,0,.3)">
+
+    <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 38px;box-sizing:border-box;background:{{ statusBg }};color:{{ statusFg }};z-index:1;transition:background 350ms var(--ios-ease),color 350ms">
+      <span style="font-size:17px;font-weight:600;letter-spacing:-.4px;padding-top:4px">9:41</span>
+      <span style="position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000"></span>
+      <span style="display:flex;align-items:center;gap:6px;padding-top:4px">
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.1-1.2C13.2 1.7 10.7.7 8 .7S2.8 1.7.9 3.5L2 4.7C3.6 3.2 5.7 2.3 8 2.3zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2C11.4 4.6 9.8 4 8 4s-3.4.6-4.7 1.8L4.4 7C5.4 6.1 6.6 5.6 8 5.6zm0 3.3c-.6 0-1.2.2-1.6.6L8 11.3l1.6-1.8c-.4-.4-1-.6-1.6-.6z"></path></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"></rect><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"></rect><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"></path></svg>
+      </span>
+    </div>
+
+    <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
+
+    <div style="position:absolute;top:54px;left:0;right:0;bottom:0">
+      <div style="width:100%;height:100%;position:relative;zoom:{{ zoomVal }}">
+
+        <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ios-bg);transform-origin:50% 0;transform:{{ appT }};border-radius:{{ appR }}px;transition:transform 450ms var(--ios-ease),border-radius 450ms var(--ios-ease)">
+
+          <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+              <header style="flex:none;padding:0 16px;background:var(--ios-bg);box-shadow:{{ todayEdge }};position:relative;z-index:2;transition:box-shadow 200ms">
+                <div style="position:relative;height:52px;display:flex;align-items:center;justify-content:flex-end">
+                  <span aria-hidden="true" class="t-head" style="position:absolute;left:64px;right:64px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:{{ todayCompactOp }};transition:opacity 200ms">Today</span>
+                  <button type="button" class="g-btn" aria-label="{{ themeLabel }}" aria-haspopup="dialog" aria-expanded="{{ menuOpenStr }}" data-theme-btn="true" onClick="{{ openThemeMenu }}">
+                    <sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}">
+                      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path></svg>
+                    </sc-if>
+                    <sc-if value="{{ light }}" hint-placeholder-val="{{ true }}">
+                      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>
+                    </sc-if>
+                  </button>
+                </div>
+              </header>
+              <main aria-label="Tasks" onScroll="{{ onScrollToday }}" style="flex:1;min-height:0;overflow-y:auto;scroll-padding-bottom:150px;padding-bottom:120px;box-sizing:border-box">
+                <div style="padding:0 16px">
+                  <h1 data-today-heading="true" tabindex="-1" class="t-large" style="margin:0;padding:0 4px;outline:none">Today</h1>
+                  <p class="t-sub" style="margin:0;padding:0 4px;color:var(--ios-label2)">{{ todaySubtitle }}</p>
+                </div>
+
+              <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+                <div style="flex:none;display:flex;align-items:center;gap:12px;padding:10px 20px 2px">
+                  <div style="flex:1;min-width:0"><progress class="ios-prog" max="1" value="{{ progress }}" aria-labelledby="progress-label"></progress></div>
+                  <span id="progress-label" class="t-foot" style="flex:none;color:var(--ios-label2);font-variant-numeric:tabular-nums">{{ progressLabel }}</span>
+                </div>
+              </sc-if>
+
+              <div style="flex:none;padding:10px 16px 6px">
+                <div role="group" aria-label="Filter tasks" class="seg">
+                  <button type="button" aria-pressed="{{ fAll }}" disabled="{{ notReady }}" onClick="{{ setAll }}">All</button>
+                  <button type="button" aria-pressed="{{ fActive }}" disabled="{{ notReady }}" onClick="{{ setActive }}">Active</button>
+                  <button type="button" aria-pressed="{{ fCompleted }}" disabled="{{ notReady }}" onClick="{{ setCompleted }}">Completed</button>
+                </div>
+              </div>
+
+                <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
+                  <div role="status" data-loading-status="true" tabindex="-1" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 24px 72px;outline:none">
+                    <div data-tally-stage="loading" aria-hidden="true" style="width:120px;height:120px;display:flex;align-items:center;justify-content:center;opacity:{{ loadTally.op }};visibility:{{ loadTally.vis }};transition:opacity 200ms ease">
+                      <dc-import name="Mascot" kind="note" mood="loading" size="{{ 104 }}" palette="auto" hint-size="104px,104px"></dc-import>
+                    </div>
+                    <svg class="ios-spinner" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" style="color:var(--ios-label2)"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v4.2" opacity="1"></path><path d="M12 2.5v4.2" opacity=".88" transform="rotate(-45 12 12)"></path><path d="M12 2.5v4.2" opacity=".76" transform="rotate(-90 12 12)"></path><path d="M12 2.5v4.2" opacity=".64" transform="rotate(-135 12 12)"></path><path d="M12 2.5v4.2" opacity=".52" transform="rotate(-180 12 12)"></path><path d="M12 2.5v4.2" opacity=".4" transform="rotate(-225 12 12)"></path><path d="M12 2.5v4.2" opacity=".3" transform="rotate(-270 12 12)"></path><path d="M12 2.5v4.2" opacity=".22" transform="rotate(-315 12 12)"></path></g></svg>
+                    <span class="t-sub" style="color:var(--ios-label2)">Loading tasks…</span>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 32px;animation:ios-fade 300ms linear">
+                    <sc-if value="{{ empty.tally }}" hint-placeholder-val="{{ false }}">
+                      <div data-tally-stage="empty" aria-hidden="true" style="width:136px;height:136px;display:flex;align-items:center;justify-content:center;margin-bottom:4px">
+                        <dc-import name="Mascot" kind="note" mood="empty" size="{{ 120 }}" palette="auto" hint-size="120px,120px"></dc-import>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ empty.errTally }}" hint-placeholder-val="{{ false }}">
+                      <div data-tally-stage="error" aria-hidden="true" style="width:136px;height:136px;display:flex;align-items:center;justify-content:center;margin-bottom:4px">
+                        <dc-import name="Mascot" kind="note" mood="error" size="{{ 120 }}" palette="auto" hint-size="120px,120px"></dc-import>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ empty.iconMode }}" hint-placeholder-val="{{ false }}">
+                      <svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ios-label2);margin-bottom:8px"><circle cx="12" cy="12" r="9.5"></circle><path d="M7.8 12.3l2.8 2.8 5.6-6"></path></svg>
+                    </sc-if>
+                    <h2 class="t-title2" style="margin:0;color:var(--ios-label)">{{ empty.title }}</h2>
+                    <p class="t-sub" style="margin:0;color:var(--ios-label2);text-wrap:pretty">{{ empty.body }}</p>
+                    <sc-if value="{{ empty.hasAction }}" hint-placeholder-val="{{ false }}">
+                      <div data-empty-action="true" style="padding-top:12px">
+                        <button type="button" class="cap-btn t-head" onClick="{{ empty.onAction }}">
+                          <sc-if value="{{ empty.retryIcon }}" hint-placeholder-val="{{ false }}">
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"></path><path d="M20 4v4.5h-4.5"></path></svg>
+                          </sc-if>
+                          <sc-if value="{{ empty.addIcon }}" hint-placeholder-val="{{ false }}">
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+                          </sc-if>
+                          <span>{{ empty.actionLabel }}</span>
+                        </button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+
+                <sc-if value="{{ allDone.mount }}" hint-placeholder-val="{{ false }}">
+                  <div data-all-done="true" hidden="{{ allDone.hidden }}" style="margin:12px 16px 0;animation:ios-fade 300ms linear">
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px 12px 10px;border-radius:24px;background:var(--ios-cell)">
+                      <div data-tally-stage="done" aria-hidden="true" style="flex:none;width:88px;height:88px;display:flex;align-items:center;justify-content:center">
+                        <dc-import name="Mascot" kind="note" mood="done" size="{{ 80 }}" palette="auto" hint-size="80px,80px"></dc-import>
+                      </div>
+                      <div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:2px">
+                        <h2 class="t-head" style="margin:0;color:var(--ios-label);overflow-wrap:anywhere">All done for today</h2>
+                        <p class="t-sub" style="margin:0;color:var(--ios-label2);text-wrap:pretty">{{ allDone.body }}</p>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="0">
+                  <section aria-labelledby="{{ sec.hid }}" style="padding:14px 16px 0">
+                    <h2 id="{{ sec.hid }}" style="margin:0">
+                      <button type="button" aria-label="{{ sec.aria }}" aria-expanded="{{ sec.expStr }}" aria-controls="{{ sec.lid }}" onClick="{{ sec.toggle }}" style="width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 4px;margin:0;border:none;background:none;text-align:left;cursor:pointer;color:{{ sec.color }};border-radius:12px">
+                        <span class="t-title3" style="flex:1 1 auto;min-width:0;overflow-wrap:anywhere;font-weight:700">{{ sec.label }}</span>
+                        <span aria-hidden="true" class="t-sub" style="flex:none;color:var(--ios-label2);font-variant-numeric:tabular-nums">{{ sec.countLabel }}</span>
+                        <span aria-hidden="true" style="flex:none;display:flex;color:var(--ios-tint);transition:transform 250ms var(--ios-ease);transform:rotate({{ sec.rot }}deg)">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                      </button>
+                    </h2>
+                    <sc-if value="{{ sec.expanded }}" hint-placeholder-val="{{ true }}">
+                      <ul id="{{ sec.lid }}" class="grp" style="--sep-inset:52px;margin-top:4px">
+                        <sc-for list="{{ sec.items }}" as="t" hint-placeholder-count="3">
+                          <li style="display:flex;align-items:stretch;min-height:56px;padding-left:6px;animation:ios-fade 250ms linear">
+                            <label data-check="{{ t.id }}" class="chk">
+                              <input type="checkbox" checked="{{ t.done }}" onChange="{{ t.onToggle }}" aria-label="{{ t.checkLabel }}">
+                              <span class="ring" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+                            </label>
+                            <button type="button" class="row-btn" data-open="{{ t.id }}" onClick="{{ t.onOpen }}" style="flex:1;padding:10px 14px 10px 4px">
+                              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+                                <span class="t-body" style="color:{{ t.titleColor }};text-decoration:{{ t.deco }};overflow-wrap:anywhere">{{ t.title }}</span>
+                                <sc-if value="{{ t.hasMeta }}" hint-placeholder-val="{{ true }}">
+                                  <span class="t-sub" style="display:flex;align-items:center;gap:5px;min-width:0;color:{{ t.metaColor }}">
+                                    <sc-if value="{{ t.metaCal }}" hint-placeholder-val="{{ false }}">
+                                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" style="flex:none"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"></path></svg>
+                                    </sc-if>
+                                    <sc-if value="{{ t.metaCheck }}" hint-placeholder-val="{{ false }}">
+                                      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                                    </sc-if>
+                                    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:{{ t.ws }};overflow-wrap:anywhere">{{ t.meta }}</span>
+                                  </span>
+                                </sc-if>
+                              </span>
+                              <svg aria-hidden="true" width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;color:var(--ios-label3)"><path d="M1.5 1.5l6 6-6 6"></path></svg>
+                            </button>
+                          </li>
+                        </sc-for>
+                      </ul>
+                    </sc-if>
+                  </section>
+                </sc-for>
+              </main>
+
+              <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
+                <div data-fab="true" style="position:absolute;right:16px;bottom:30px;z-index:5">
+                  <button type="button" class="g-btn t-head" onClick="{{ openSheet }}" style="height:48px;border-radius:24px;padding:0 18px 0 12px;color:var(--ios-tint)">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="currentColor"></circle><path d="M12 7v10M7 12h10" stroke="var(--ios-on-tint)" stroke-width="2.4" stroke-linecap="round"></path></svg>
+                    <span>New Task</span>
+                  </button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isDetails }}" hint-placeholder-val="{{ false }}">
+            <div style="flex:1;min-height:0;display:flex;flex-direction:column;background:var(--ios-bg);animation:ios-push 380ms var(--ios-ease)">
+              <header style="flex:none;position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--ios-bg);box-shadow:{{ detailEdge }};z-index:2;transition:box-shadow 200ms">
+                <button type="button" class="g-btn" aria-label="Back to Today" onClick="{{ back }}" style="padding:0">
+                  <svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"></path></svg>
+                </button>
+                <span aria-hidden="true" class="t-head" style="position:absolute;left:72px;right:120px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:{{ detailCompactOp }};transition:opacity 200ms">{{ cur.title }}</span>
+                <div class="g-group">
+                  <button type="button" aria-label="Edit task" onClick="{{ openEdit }}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
+                  </button>
+                  <button type="button" aria-label="Delete task" onClick="{{ openDelete }}" style="color:var(--ios-red)">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"></path></svg>
+                  </button>
+                </div>
+              </header>
+              <main aria-label="Task details" onScroll="{{ onScrollDetail }}" style="flex:1;min-height:0;overflow-y:auto">
+                <div style="padding:8px 20px 20px;display:flex;flex-direction:column;gap:8px">
+                  <sc-if value="{{ cur.overdue }}" hint-placeholder-val="{{ false }}">
+                    <div class="t-foot" style="display:flex;align-items:center;gap:6px;color:var(--ios-red);font-weight:600">
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-cell)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-cell)"></circle></svg>
+                      <span>Overdue</span>
+                    </div>
+                  </sc-if>
+                  <h1 data-detail-heading="true" tabindex="-1" class="t-title1" style="outline:none;margin:0;color:var(--ios-label);overflow-wrap:anywhere">{{ cur.title }}</h1>
+                  <p class="t-body" style="margin:0;color:var(--ios-label2);white-space:pre-wrap;overflow-wrap:anywhere">{{ cur.notesText }}</p>
+                </div>
+                <dl class="grp" style="margin:0 16px;--sep-inset:56px">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:52px;padding:10px 20px 10px 16px;box-sizing:border-box">
+                    <span aria-hidden="true" style="flex:none;width:28px;display:flex;justify-content:center;color:var(--ios-tint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4" stroke-linecap="round"></path></svg></span>
+                    <dt class="t-body" style="flex:1 0 auto;margin:0">Due Date</dt>
+                    <dd class="t-body" style="margin:0;color:{{ cur.dueColor }};text-align:right;overflow-wrap:anywhere">{{ cur.dueText }}</dd>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:52px;padding:10px 20px 10px 16px;box-sizing:border-box">
+                    <span aria-hidden="true" style="flex:none;width:28px;display:flex;justify-content:center;color:var(--ios-tint)">
+                      <sc-if value="{{ cur.isDone }}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="var(--ios-cell)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+                      <sc-if value="{{ cur.isOpen }}" hint-placeholder-val="{{ true }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9.5"></circle></svg></sc-if>
+                    </span>
+                    <dt class="t-body" style="flex:1 0 auto;margin:0">Status</dt>
+                    <dd class="t-body" style="margin:0;color:var(--ios-label2);text-align:right">{{ cur.statusText }}</dd>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:52px;padding:10px 20px 10px 16px;box-sizing:border-box">
+                    <span aria-hidden="true" style="flex:none;width:28px;display:flex;justify-content:center;color:var(--ios-tint)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"></circle><path d="M12 7v5.2l3.4 2"></path></svg></span>
+                    <dt class="t-body" style="flex:1 0 auto;margin:0">Created</dt>
+                    <dd class="t-body" style="margin:0;color:var(--ios-label2);text-align:right">{{ cur.createdText }}</dd>
+                  </div>
+                </dl>
+              </main>
+              <div data-detail-toggle="true" style="flex:none;padding:12px 16px 34px;background:var(--ios-bg)">
+                <button type="button" class="{{ cur.btnClass }}" onClick="{{ toggleCurrent }}">
+                  <sc-if value="{{ cur.isOpen }}" hint-placeholder-val="{{ true }}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                  </sc-if>
+                  <sc-if value="{{ cur.isDone }}" hint-placeholder-val="{{ false }}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>
+                  </sc-if>
+                  <span class="t-head">{{ cur.btnLabel }}</span>
+                </button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="sheet" style="position:absolute;inset:0;z-index:20">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:var(--ios-dim);animation:ios-fade 300ms linear"></div>
+            <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="position:absolute;left:0;right:0;bottom:0;top:12px;margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
+              <form novalidate="" onSubmit="{{ onSubmitCreate }}" style="display:contents">
+              <span aria-hidden="true" style="position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--ios-label3);opacity:.5"></span>
+              <div style="flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px 16px 8px">
+                <button type="button" class="g-btn" aria-label="Cancel" onClick="{{ requestCloseSheet }}" style="padding:0">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+                </button>
+                <h2 id="sheet-title" class="t-head" style="margin:0;text-align:center;overflow-wrap:anywhere">New Task</h2>
+                <button type="submit" class="g-btn" aria-label="{{ createLabel }}" aria-busy="{{ form.savingStr }}" style="padding:0;background:var(--ios-tint);color:var(--ios-on-tint);border-color:transparent">
+                  <sc-if value="{{ form.saving }}" hint-placeholder-val="{{ false }}">
+                    <svg class="ios-spinner" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 2.5v4.2"></path><path d="M12 2.5v4.2" opacity=".85" transform="rotate(-45 12 12)"></path><path d="M12 2.5v4.2" opacity=".7" transform="rotate(-90 12 12)"></path><path d="M12 2.5v4.2" opacity=".58" transform="rotate(-135 12 12)"></path><path d="M12 2.5v4.2" opacity=".46" transform="rotate(-180 12 12)"></path><path d="M12 2.5v4.2" opacity=".36" transform="rotate(-225 12 12)"></path><path d="M12 2.5v4.2" opacity=".28" transform="rotate(-270 12 12)"></path><path d="M12 2.5v4.2" opacity=".2" transform="rotate(-315 12 12)"></path></g></svg>
+                  </sc-if>
+                  <sc-if value="{{ form.notSaving }}" hint-placeholder-val="{{ true }}">
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                  </sc-if>
+                </button>
+              </div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:8px 16px 40px;display:flex;flex-direction:column;gap:22px">
+                <div class="f-sec">
+                  <label for="in-title" class="f-head t-foot">Title</label>
+                  <div class="f-wrap" data-invalid="{{ v.titleInvalidStr }}">
+                    <input id="in-title" class="f-input" type="text" value="{{ form.title }}" onChange="{{ onTitle }}" maxlength="80" aria-required="true" aria-invalid="{{ v.titleInvalidStr }}" aria-describedby="sup-title" autocomplete="off">
+                  </div>
+                  <sc-if value="{{ v.titleInvalid }}" hint-placeholder-val="{{ false }}">
+                    <p id="sup-title" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Enter a title for this task</span></p>
+                  </sc-if>
+                  <sc-if value="{{ v.titleOk }}" hint-placeholder-val="{{ true }}">
+                    <p id="sup-title" class="f-foot t-foot">Required</p>
+                  </sc-if>
+                </div>
+                <div class="f-sec">
+                  <label for="in-notes" class="f-head t-foot">Notes</label>
+                  <div class="f-wrap">
+                    <textarea id="in-notes" class="f-input" rows="3" maxlength="500" aria-describedby="sup-notes" onChange="{{ onNotes }}" value="{{ form.notes }}"></textarea>
+                  </div>
+                  <p id="sup-notes" class="f-foot t-foot">Optional</p>
+                </div>
+                <div class="f-sec">
+                  <span id="due-label" class="f-head t-foot">Due Date</span>
+                  <div role="group" data-due-group="true" aria-labelledby="due-label" aria-describedby="{{ v.dueDesc }}" class="grp">
+                    <sc-for list="{{ dueOpts }}" as="o" hint-placeholder-count="4">
+                      <button type="button" class="row-btn" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="min-height:48px;padding:12px 20px;flex-wrap:wrap">
+                        <span class="t-body" style="flex:1 0 auto">{{ o.label }}</span>
+                        <span class="t-body" style="color:var(--ios-label2)">{{ o.value }}</span>
+                        <span aria-hidden="true" style="flex:none;width:20px;display:flex;justify-content:flex-end;color:var(--ios-tint)">
+                          <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                        </span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ v.dateInvalid }}" hint-placeholder-val="{{ false }}">
+                    <p id="due-error" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Choose today or a later date</span></p>
+                  </sc-if>
+                </div>
+                <sc-if value="{{ form.saveError }}" hint-placeholder-val="{{ false }}">
+                  <p role="alert" class="t-sub" style="margin:0;padding:12px 16px;border-radius:18px;background:var(--ios-red-soft);color:var(--ios-red-deep);display:flex;align-items:flex-start;gap:8px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Couldn’t create the task. Please try again.</span></p>
+                </sc-if>
+              </div>
+            </form>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ editOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="edit" style="position:absolute;inset:0;z-index:30">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:var(--ios-dim);animation:ios-fade 300ms linear"></div>
+            <div role="dialog" aria-modal="true" aria-labelledby="edit-title" style="position:absolute;left:0;right:0;bottom:0;top:12px;margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
+              <form novalidate="" onSubmit="{{ onSubmitEdit }}" style="display:contents">
+              <span aria-hidden="true" style="position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--ios-label3);opacity:.5"></span>
+              <div style="flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px 16px 8px">
+                <button type="button" class="g-btn" aria-label="Cancel" onClick="{{ requestCloseEdit }}" style="padding:0">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+                </button>
+                <h2 id="edit-title" class="t-head" style="margin:0;text-align:center;overflow-wrap:anywhere">Edit Task</h2>
+                <button type="submit" class="g-btn" aria-label="Save" style="padding:0;background:var(--ios-tint);color:var(--ios-on-tint);border-color:transparent">
+                  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+                </button>
+              </div>
+              <div style="flex:1;min-height:0;overflow-y:auto;padding:8px 16px 40px;display:flex;flex-direction:column;gap:22px">
+                <div class="f-sec">
+                  <label for="in-title" class="f-head t-foot">Title</label>
+                  <div class="f-wrap" data-invalid="{{ v.titleInvalidStr }}">
+                    <input id="in-title" class="f-input" type="text" value="{{ form.title }}" onChange="{{ onTitle }}" maxlength="80" aria-required="true" aria-invalid="{{ v.titleInvalidStr }}" aria-describedby="sup-title" autocomplete="off">
+                  </div>
+                  <sc-if value="{{ v.titleInvalid }}" hint-placeholder-val="{{ false }}">
+                    <p id="sup-title" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Enter a title for this task</span></p>
+                  </sc-if>
+                  <sc-if value="{{ v.titleOk }}" hint-placeholder-val="{{ true }}">
+                    <p id="sup-title" class="f-foot t-foot">Required</p>
+                  </sc-if>
+                </div>
+                <div class="f-sec">
+                  <label for="in-notes" class="f-head t-foot">Notes</label>
+                  <div class="f-wrap">
+                    <textarea id="in-notes" class="f-input" rows="3" maxlength="500" aria-describedby="sup-notes" onChange="{{ onNotes }}" value="{{ form.notes }}"></textarea>
+                  </div>
+                  <p id="sup-notes" class="f-foot t-foot">Optional</p>
+                </div>
+                <div class="f-sec">
+                  <span id="due-label" class="f-head t-foot">Due Date</span>
+                  <div role="group" data-due-group="true" aria-labelledby="due-label" aria-describedby="{{ v.dueDesc }}" class="grp">
+                    <sc-for list="{{ dueOpts }}" as="o" hint-placeholder-count="4">
+                      <button type="button" class="row-btn" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}" style="min-height:48px;padding:12px 20px;flex-wrap:wrap">
+                        <span class="t-body" style="flex:1 0 auto">{{ o.label }}</span>
+                        <span class="t-body" style="color:var(--ios-label2)">{{ o.value }}</span>
+                        <span aria-hidden="true" style="flex:none;width:20px;display:flex;justify-content:flex-end;color:var(--ios-tint)">
+                          <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                        </span>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <sc-if value="{{ v.dateInvalid }}" hint-placeholder-val="{{ false }}">
+                    <p id="due-error" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Choose today or a later date</span></p>
+                  </sc-if>
+                </div>
+              </div>
+            </form>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ pickerOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="picker" style="position:absolute;inset:0;z-index:40;display:flex;align-items:safe center;justify-content:safe center;overflow:auto;padding:16px 0;box-sizing:border-box">
+            <button type="button" tabindex="-1" aria-label="Cancel date selection" onClick="{{ closePicker }}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;background:var(--ios-dim);cursor:default;animation:ios-fade 200ms linear"></button>
+            <div role="dialog" aria-modal="true" aria-labelledby="picker-title" style="position:relative;flex:none;width:min(352px, calc(100% - 24px));min-width:300px;box-sizing:border-box;padding:18px 12px 14px;border-radius:32px;background:var(--ios-elevated);box-shadow:0 12px 40px rgba(0,0,0,.25);animation:ios-pop 300ms var(--ios-ease)">
+              <h2 id="picker-title" class="t-foot" style="margin:0 0 4px;padding:0 12px;color:var(--ios-label2);font-weight:600">Due Date</h2>
+              <div style="display:flex;align-items:center;gap:4px;padding:0 0 0 12px">
+                <span id="picker-month" class="t-head" style="flex:1;min-width:0">{{ cal.monthLabel }}</span>
+                <button type="button" aria-label="Previous month" onClick="{{ cal.prev }}" style="width:44px;height:44px;border:none;background:none;border-radius:22px;color:var(--ios-tint);display:grid;place-items:center;cursor:pointer;margin:0;padding:0"><svg aria-hidden="true" width="11" height="18" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10l8 8"></path></svg></button>
+                <button type="button" aria-label="Next month" onClick="{{ cal.next }}" style="width:44px;height:44px;border:none;background:none;border-radius:22px;color:var(--ios-tint);display:grid;place-items:center;cursor:pointer;margin:0;padding:0"><svg aria-hidden="true" width="11" height="18" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l8 8-8 8"></path></svg></button>
+              </div>
+              <div aria-hidden="true" class="t-foot" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));text-align:center;color:var(--ios-label2);font-weight:600;padding:6px 0 2px">
+                <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+              </div>
+              <div role="group" aria-labelledby="picker-month" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));row-gap:2px">
+                <sc-for list="{{ cal.cells }}" as="c" hint-placeholder-count="35">
+                  <div style="height:44px;display:flex;align-items:center;justify-content:center">
+                    <sc-if value="{{ c.isDay }}" hint-placeholder-val="{{ true }}">
+                      <button type="button" class="cal-day" data-day="{{ c.key }}" tabindex="{{ c.tab }}" aria-label="{{ c.label }}" aria-pressed="{{ c.pressed }}" aria-current="{{ c.current }}" onClick="{{ c.pick }}" style="background:{{ c.bg }};color:{{ c.fg }};font-weight:{{ c.fw }}">{{ c.n }}</button>
+                    </sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px 4px 0">
+                <button type="button" class="gray-btn t-head" onClick="{{ closePicker }}">Cancel</button>
+                <button type="button" class="gray-btn t-head" onClick="{{ confirmPicker }}" style="background:var(--ios-tint);color:var(--ios-on-tint)">Done</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="dialog" style="position:absolute;inset:0;z-index:50;display:flex;align-items:safe center;justify-content:center;overflow-y:auto;padding:24px 0;box-sizing:border-box">
+            <div aria-hidden="true" style="position:absolute;inset:0;background:var(--ios-dim);animation:ios-fade 200ms linear"></div>
+            <div role="{{ dlg.role }}" aria-modal="true" aria-labelledby="dlg-h" aria-describedby="dlg-b" style="position:relative;width:min(300px, calc(100% - 48px));box-sizing:border-box;padding:22px 18px 16px;border-radius:32px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:0 16px 48px rgba(0,0,0,.25);animation:ios-pop 250ms var(--ios-ease)">
+              <h2 id="dlg-h" class="t-head" style="margin:0 4px 6px;overflow-wrap:anywhere">{{ dlg.headline }}</h2>
+              <p id="dlg-b" class="t-sub" style="margin:0 4px 18px;color:var(--ios-label);overflow-wrap:anywhere">{{ dlg.body }}</p>
+              <div data-dialog-actions="true" style="display:flex;flex-wrap:wrap;gap:8px">
+                <button type="button" class="gray-btn t-head" onClick="{{ closeDialog }}">{{ dlg.cancel }}</button>
+                <button type="button" class="gray-btn t-head" onClick="{{ confirmDialog }}" style="background:var(--ios-red-soft);color:var(--ios-red-deep)">{{ dlg.confirm }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+          <div data-layer="menu" style="position:absolute;inset:0;z-index:55">
+            <button type="button" tabindex="-1" aria-label="Close menu" onClick="{{ closeMenu }}" style="position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:none;background:transparent;cursor:default"></button>
+            <div role="dialog" aria-modal="true" aria-labelledby="menu-h" style="position:absolute;top:56px;right:12px;width:min(260px, calc(100% - 24px));box-sizing:border-box;padding:6px;border-radius:26px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:0 12px 40px rgba(0,0,0,.22);transform-origin:calc(100% - 22px) -8px;animation:ios-menu 280ms var(--ios-ease)">
+              <h2 id="menu-h" class="t-foot" style="margin:0;padding:8px 14px 4px;color:var(--ios-label2);font-weight:400">Appearance</h2>
+              <div role="radiogroup" aria-labelledby="menu-h" style="display:flex;flex-direction:column">
+                <sc-for list="{{ themeOptions }}" as="o" hint-placeholder-count="3">
+                  <button type="button" role="radio" aria-checked="{{ o.checked }}" tabindex="{{ o.tab }}" onClick="{{ o.pick }}" class="row-btn" style="min-height:44px;padding:9px 14px 9px 10px;border-radius:18px;gap:8px;color:var(--ios-label)">
+                    <span aria-hidden="true" style="flex:none;width:20px;display:flex;justify-content:center">
+                      <sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+                    </span>
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                      <span class="t-body">{{ o.label }}</span>
+                      <sc-if value="{{ o.hasDesc }}" hint-placeholder-val="{{ false }}">
+                        <span class="t-foot" style="color:var(--ios-label2)">{{ o.desc }}</span>
+                      </sc-if>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+        <div onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;justify-content:center;pointer-events:none">
+          <sc-if value="{{ snackOpen }}" hint-placeholder-val="{{ false }}">
+            <div data-toast="true" style="pointer-events:auto;max-width:100%;min-height:50px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 18px;border-radius:25px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:var(--ios-glass-shadow);animation:ios-rise 320ms var(--ios-ease)">
+              <span class="t-sub" style="flex:1 1 auto;min-width:0;font-weight:500;overflow-wrap:anywhere;padding:4px 6px 4px 0">{{ snack.msg }}</span>
+              <sc-if value="{{ snack.hasAction }}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="t-sub" onClick="{{ snackAction }}" style="flex:none;min-height:40px;padding:0 16px;border:none;border-radius:20px;background:var(--ios-tint-soft);color:var(--ios-tint);font-weight:600;cursor:pointer;margin:0">{{ snack.action }}</button>
+              </sc-if>
+              <button type="button" aria-label="Dismiss" onClick="{{ hideSnack }}" style="flex:none;width:40px;height:40px;border:none;border-radius:20px;background:var(--ios-fill);color:var(--ios-label2);display:grid;place-items:center;cursor:pointer;margin:0;padding:0">
+                <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showWelcome }}" hint-placeholder-val="{{ true }}">
+          <div data-layer="welcome" style="position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;background:var(--ios-cell);color:var(--ios-label)">
+            <main aria-labelledby="welcome-h" style="flex:1 0 auto;display:flex;flex-direction:column">
+              <div style="flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:24px 24px 8px">
+                <div style="position:relative;width:min(248px,100%);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center">
+                  <div aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;background:var(--ios-tint-soft)"></div>
+                  <div aria-hidden="true" style="position:absolute;inset:12%;border-radius:50%;background:var(--ios-tint-soft)"></div>
+                  <div data-tally-stage="welcome" style="position:relative;width:68%;aspect-ratio:1/1">
+                    <dc-import name="Mascot" kind="note" mood="welcome" size="100%" palette="auto" label="Tally, a smiling notecard, waving hello" hint-size="100%,100%"></dc-import>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8px 32px 32px">
+                <p class="t-sub" style="margin:0;color:var(--ios-tint);font-weight:600">Daily Tasks</p>
+                <h1 id="welcome-h" class="t-large" style="margin:0;text-wrap:balance;overflow-wrap:anywhere">Make room for what matters.</h1>
+                <p class="t-body" style="margin:0;color:var(--ios-label2);text-wrap:pretty">A little more clarity, one task at a time.</p>
+              </div>
+              <div style="flex:none;padding:0 24px 40px">
+                <button type="button" class="p-btn t-head" onClick="{{ getStarted }}">Get Started</button>
+              </div>
+            </main>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:{{ homeBar }};z-index:70;pointer-events:none"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{}'>
+class Component extends DCLogic {
+  // Shared data model and rules (core.js); this page is only the iOS interface.
+  C = window.DailyTasksCore;
+  store = this.C.createStore('ios', ['dailyTasksIOS.themePref', 'dailyTasksIOS.onboarded']);
+  screenRef = React.createRef();
+  focusStack = [];
+  saveFailed = false;
+  state = {
+    ...this.initialLoad(), filter: 'all', view: 'today', currentId: null,
+    sheet: false, edit: false, picker: null, menu: false, form: this.blankForm(), dialog: null, snack: null,
+    scrolledToday: false, scrolledDetail: false, themePref: this.readPref(), sysDark: !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches), retried: false,
+    collapsed: {}, settling: {}, live: '', loadSlow: false, onboarded: this.readOnboarded()
+  };
+
+  // Date helpers come from the shared core.
+  keyOf(d) { return this.C.date.keyOf(d); }
+  fromKey(k) { return this.C.date.fromKey(k); }
+  today() { return this.C.date.today(); }
+  addDays(d, n) { return this.C.date.addDays(d, n); }
+  todayKey() { return this.C.date.todayKey(); }
+  diff(k) { return this.C.date.diff(k); }
+  short(k) { return this.C.date.short(k); }
+  rel(k) { return this.C.date.rel(k); }
+  dateText(d) { return this.C.date.dateText(d); }
+
+  // First paint already has the saved tasks (no artificial delay). Review states (?state=...) go through load().
+  initialLoad() {
+    if (this.C.reviewState() !== 'None') return { tasks: [], loadState: 'loading' };
+    const r = this.store.load();
+    this.storeStatus = r.status; this.lastSaved = r.tasks;
+    return { tasks: r.tasks, loadState: 'ready' };
+  }
+  monthKey(d) { return this.keyOf(new Date(d.getFullYear(), d.getMonth(), 1)); }
+
+  blankForm() { return this.C.form.blank(); }
+
+  // onboarding
+  readOnboarded() {
+    const a = document.documentElement.getAttribute('data-ios-onboarded');
+    if (a === 'true' || a === 'false') return a === 'true';
+    try { return localStorage.getItem('dailyTasksIOS.onboarded') === '1'; } catch (e) { return false; }
+  }
+  syncOnboardAttr() {
+    const v = this.state.onboarded ? 'true' : 'false', h = document.documentElement;
+    if (h.getAttribute('data-ios-onboarded') !== v) h.setAttribute('data-ios-onboarded', v);
+  }
+  completeOnboarding = () => {
+    try { localStorage.setItem('dailyTasksIOS.onboarded', '1'); } catch (e) {}
+    this.setState({ onboarded: true }, () => {
+      this.syncOnboardAttr();
+      this.focusLater('[data-today-heading]', 6, true);
+      if (this.pendingAnnounce) { const m = this.pendingAnnounce; this.pendingAnnounce = null; setTimeout(() => this.announce(m), 400); }
+    });
+  };
+
+  // lifecycle
+  componentDidMount() {
+    this.mountedAt = Date.now();
+    this.syncOnboardAttr();
+    if (this.sim() !== 'None') this.load(); else this.afterLoad();
+    // Keep other open tabs of this prototype in step.
+    this.offExternal = this.store.onExternalChange(tasks => { this.lastSaved = tasks; this.setState({ tasks }); });
+    this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+    this.onMq = () => { if (this.state.themePref === 'system' && this.mq.matches !== this.state.sysDark) this.freezeTransitions(); this.setState({ sysDark: this.mq.matches }); };
+    this.onStorage = e => { if (e.key === 'dailyTasksIOS.themePref') { const p = this.validPref(e.newValue) || 'system'; if (p !== this.state.themePref) { this.freezeTransitions(); this.setState({ themePref: p }); } } };
+    window.addEventListener('storage', this.onStorage);
+    this.onMq();
+    this.mq.addEventListener('change', this.onMq);
+    this.onDocKey = e => { const t = e.target, d = t && t.ownerDocument; if (d && (t === d.body || t === d.documentElement)) this.onKeyDown(e); };
+    document.addEventListener('keydown', this.onDocKey);
+    this.applyLayers();
+    this.applyTheme();
+    this.syncTally();
+  }
+  componentWillUnmount() {
+    clearTimeout(this.slowT);
+    Object.values(this.tm || {}).forEach(c => c.destroy()); this.tm = {};
+    clearTimeout(this.lt); clearTimeout(this.st); clearTimeout(this.svt); clearTimeout(this.at); clearTimeout(this.ft);
+    this.mq && this.mq.removeEventListener('change', this.onMq);
+    this.onStorage && window.removeEventListener('storage', this.onStorage);
+    this.onDocKey && document.removeEventListener('keydown', this.onDocKey);
+    this.offExternal && this.offExternal();
+  }
+  componentDidUpdate(pp, ps) {
+    // Save every change to the task list (not in review states, which use throwaway data).
+    if (this.state.tasks !== this.lastSaved && this.state.loadState === 'ready' && this.sim() === 'None') {
+      this.lastSaved = this.state.tasks;
+      if (!this.store.save(this.state.tasks) && this.store.persistent && !this.saveWarned) {
+        this.saveWarned = true; this.showSnack('Couldn’t save changes in this browser');
+      }
+    }
+    this.syncOnboardAttr();
+    this.applyLayers();
+    this.applyTheme();
+    this.syncTally();
+  }
+  // Only the top layer is interactive; everything under it is inert.
+  applyLayers() {
+    const root = this.screenRef.current; if (!root) return;
+    const layers = [...root.querySelectorAll('[data-layer]')], top = layers[layers.length - 1];
+    layers.forEach(l => { const v = l !== top; if (l.inert !== v) l.inert = v; });
+  }
+  // Tally motion: one controller per visible stage (same rules as the Material page).
+  syncTally() {
+    const root = this.screenRef.current, TM = root && root.ownerDocument.defaultView.TallyMotion; if (!TM || !root) return;
+    this.tm = this.tm || {};
+    ['welcome', 'empty', 'done', 'loading', 'error'].forEach(id => {
+      const el = root.querySelector('[data-tally-stage="' + id + '"]'), c = this.tm[id];
+      if (c && c.stage !== el) { c.destroy(); delete this.tm[id]; }
+      if (!el) return;
+      const card = id === 'done' ? el.closest('[data-all-done]') : null;
+      const celebrate = !!(card && !card.hidden && this.celebrateAt && Date.now() - this.celebrateAt < 3000);
+      if (celebrate) this.celebrateAt = 0;
+      const auto = id === 'welcome' || id === 'empty' || (id === 'error' && !this.errorRepeat);
+      if (!this.tm[id]) this.tm[id] = TM.controller(el, id, { autoplay: auto, expire: id === 'done' ? 2500 : 0 });
+      if (celebrate) this.tm[id].play();
+      if (id === 'loading' && this.state.loadSlow && !this.loadPlayed) { this.loadPlayed = true; this.tm[id].play(); }
+    });
+  }
+  todaySet(tasks) { return this.C.tasks.todaySet(tasks); }
+
+  // theme
+  validPref(v) { return v === 'light' || v === 'dark' || v === 'system' ? v : null; }
+  readPref() {
+    const a = this.validPref(document.documentElement.getAttribute('data-ios-pref'));
+    if (a) return a;
+    try { return this.validPref(localStorage.getItem('dailyTasksIOS.themePref')) || 'system'; } catch (e) { return 'system'; }
+  }
+  isDark() { const p = this.state.themePref; return p === 'dark' || (p === 'system' && this.state.sysDark); }
+  freezeTransitions() {
+    const h = document.documentElement; h.setAttribute('data-ios-switching', '');
+    clearTimeout(this.ft); this.ft = setTimeout(() => h.removeAttribute('data-ios-switching'), 80);
+  }
+  setThemePref = v => {
+    const p = this.validPref(v); if (!p) return;
+    try { localStorage.setItem('dailyTasksIOS.themePref', p); } catch (e) {}
+    if (p === this.state.themePref) return;
+    this.freezeTransitions();
+    this.setState({ themePref: p });
+  };
+  applyTheme() {
+    const h = document.documentElement;
+    if (h.getAttribute('data-ios-pref') !== this.state.themePref) h.setAttribute('data-ios-pref', this.state.themePref);
+  }
+  // Pull-down menu: choosing an option applies it and closes the menu, as iOS menus do.
+  openThemeMenu = () => { this.pushFocus(); this.setState({ menu: true, snack: null }); this.focusLater('[data-layer="menu"] [aria-checked="true"]'); };
+  closeMenu = () => { this.setState({ menu: false }); this.restoreFocus(); };
+  pickTheme(v) {
+    this.setThemePref(v);
+    this.closeMenu();
+    this.announce('Appearance: ' + { system: 'System', light: 'Light', dark: 'Dark' }[v]);
+  }
+
+  // loading
+  sim() { return this._sim || (this._sim = this.C.reviewState()); }
+  load() {
+    clearTimeout(this.lt); clearTimeout(this.slowT);
+    this.loadPlayed = false;
+    if (this.state.loadSlow) this.setState({ loadSlow: false });
+    this.slowT = setTimeout(() => { if (this.state.loadState === 'loading') this.setState({ loadSlow: true }); }, 1000);
+    if (this.sim() === 'Loading') return;
+    this.lt = setTimeout(() => {
+      clearTimeout(this.slowT);
+      const fail = (this.sim() === 'Load error' && !this.state.retried) || this.sim() === 'Load error (retry fails)';
+      const fromRetry = this.retryFocus; this.retryFocus = false;
+      if (fail) {
+        this.errorRepeat = !!this.failedBefore; this.failedBefore = true;
+        this.setState({ loadState: 'error', loadSlow: false });
+        this.announce(this.errorRepeat ? 'Still couldn’t load your tasks. Try again.' : 'Couldn’t load your tasks');
+        if (fromRetry) this.focusLater('[data-empty-action] button', 6, true);
+        return;
+      }
+      this.failedBefore = false; this.errorRepeat = false;
+      if (fromRetry) this.focusLater('[data-today-heading]', 6, true);
+      const none = this.sim() === 'Empty list', r = none ? { tasks: [] } : this.store.load();
+      this.setState({ loadState: 'ready', loadSlow: false, tasks: r.tasks });
+      this.announce(r.tasks.length + ' tasks loaded');
+    }, 800);
+  }
+  // After the first load: announce the list, and say so when changes can't be kept.
+  afterLoad() {
+    this.announce(this.state.tasks.length + ' tasks loaded');
+    if (this.storeStatus === 'memory') setTimeout(() => this.showSnack('Changes won’t be saved in this browser'), 600);
+    if (this.storeStatus === 'recovered') setTimeout(() => this.showSnack('Saved tasks couldn’t be read, so the sample tasks were restored'), 600);
+  }
+  announce(msg) { if (!this.state.onboarded) { this.pendingAnnounce = msg; return; } clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: msg }), 60); }
+  setFilter(f) {
+    if (this.state.filter === f) return;
+    const ts = this.state.tasks, n = f === 'all' ? ts.length : ts.filter(t => f === 'active' ? !t.done : t.done).length;
+    this.setState({ filter: f });
+    this.announce(f === 'all' ? 'Showing all ' + n + ' tasks' : 'Showing ' + n + ' ' + f + (n === 1 ? ' task' : ' tasks'));
+  }
+  retry = () => {
+    this.retryFocus = true;
+    this.setState({ loadState: 'loading', retried: true }, () => {
+      const st = this.q('[data-loading-status]'); if (st) st.focus({ preventScroll: true });
+      this.load();
+    });
+  };
+
+  // focus management
+  q(sel) { return this.screenRef.current ? this.screenRef.current.querySelector(sel) : null; }
+  focusLater(target, tries = 4, fb = false) {
+    setTimeout(() => {
+      const el = typeof target === 'function' ? target() : typeof target === 'string' ? this.q(target) : target;
+      if (el && el.isConnected && !el.closest('[inert]')) el.focus();
+      else if (tries > 0) this.focusLater(target, tries - 1, fb);
+      else if (fb) { const f = this.fallbackEl(); f && f.focus(); }
+    }, 70);
+  }
+  pushFocus() { this.focusStack.push(document.activeElement); }
+  restoreFocus() {
+    const el = this.focusStack.pop();
+    this.focusLater(() => el && el.isConnected && el !== document.body && !el.closest('[inert]') ? el : null, 4, true);
+  }
+  topLayer() { const r = this.screenRef.current; const l = r ? [...r.querySelectorAll('[data-layer]')] : []; return l[l.length - 1] || null; }
+  fallbackEl() {
+    const top = this.topLayer(); if (!top) return null;
+    if (top.dataset.layer === 'app') return this.q('[data-detail-heading]') || this.q('[data-fab] button') || top.querySelector('button:not([disabled])');
+    return top.querySelector('input,textarea,button:not([disabled]):not([tabindex="-1"])');
+  }
+  trapTab(e) {
+    const top = this.topLayer(); if (!top || top.dataset.layer === 'app' || top.dataset.layer === 'welcome') return;
+    const f = [...top.querySelectorAll('button,input,textarea,select,a[href],[tabindex]')].filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+  }
+
+  // snackbar → iOS toast (same timing rules: 10 s with an action, 4 s without, paused on hover / focus)
+  showSnack(msg, action, fn, focusTarget) {
+    this.snackFn = fn; this.snackTarget = focusTarget;
+    this.setState({ snack: { msg, action } });
+    this.announce(msg + (action ? '. ' + action + ' available.' : ''));
+    this.armSnack(action ? 10000 : 4000);
+  }
+  armSnack(ms) { clearTimeout(this.st); this.snackLeft = ms; this.snackHold = {}; this.startSnack(); }
+  startSnack() {
+    clearTimeout(this.st);
+    if (!this.state.snack || Object.keys(this.snackHold || {}).length) return;
+    this.snackEnd = Date.now() + this.snackLeft;
+    this.st = setTimeout(() => { this.st = 0; this.setState({ snack: null }); }, this.snackLeft);
+  }
+  holdSnack(why, on) {
+    if (!this.state.snack) return;
+    const h = this.snackHold || (this.snackHold = {}), was = Object.keys(h).length > 0;
+    if (on) h[why] = true; else delete h[why];
+    const now = Object.keys(h).length > 0;
+    if (!was && now) { clearTimeout(this.st); this.st = 0; this.snackLeft = Math.max(0, this.snackEnd - Date.now()); }
+    else if (was && !now) { this.snackLeft = Math.max(this.snackLeft, 1500); this.startSnack(); }
+  }
+  pauseSnack = e => this.holdSnack(e && e.type === 'mouseenter' ? 'hover' : 'focus', true);
+  resumeSnack = e => {
+    if (e && e.type === 'blur' && e.currentTarget && e.relatedTarget && e.currentTarget.contains(e.relatedTarget)) return;
+    this.holdSnack(e && e.type === 'mouseleave' ? 'hover' : 'focus', false);
+  };
+  hideSnack = () => {
+    const had = document.activeElement && document.activeElement.closest && document.activeElement.closest('[data-toast]');
+    clearTimeout(this.st); this.snackHold = {}; this.setState({ snack: null });
+    if (had) this.focusLater(() => this.fallbackEl());
+  };
+  snackAction = () => {
+    const f = this.snackFn, tgt = this.snackTarget;
+    clearTimeout(this.st); this.snackHold = {}; this.setState({ snack: null }); f && f();
+    if (tgt) this.focusLater(tgt, 4, true);
+  };
+
+  // tasks
+  updateTask(id, patch) { this.setState(s => ({ tasks: s.tasks.map(t => t.id === id ? { ...t, ...patch } : t) })); }
+  setDone(id, done) { this.updateTask(id, { done, completedAt: done ? new Date() : null }); }
+  toggle(id) {
+    const t = this.state.tasks.find(x => x.id === id); if (!t) return;
+    const done = !t.done;
+    const ae = document.activeElement, fromRow = !!(ae && ae.closest && ae.closest('[data-check="' + id + '"]'));
+    const target = this.state.view === 'today' ? '[data-check="' + id + '"] input' : '[data-detail-toggle] button';
+    const open = done ? this.todaySet(this.state.tasks).filter(x => !x.done) : [];
+    const allDoneNow = open.length === 1 && open[0].id === id;
+    this.celebrateAt = allDoneNow ? Date.now() : 0;
+    this.setDone(id, done);
+    if (done && this.state.view === 'today') {
+      this.setState(s => ({ settling: { ...s.settling, [id]: true } }));
+      setTimeout(() => {
+        const m = allDoneNow && this.q('[data-layer="app"] main');
+        if (m && m.scrollTop < 140) {
+          m.style.overflowAnchor = 'none';
+          setTimeout(() => { const y = m.scrollTop; m.scrollTop = y + 1; m.scrollTop = y; requestAnimationFrame(() => { m.style.overflowAnchor = ''; }); }, 600);
+        }
+        this.setState(s => { const n = { ...s.settling }; delete n[id]; return { settling: n }; });
+        const a = document.activeElement;
+        if (fromRow && (a === ae || a === document.body)) this.focusLater(target, 4, true);
+      }, 900);
+    } else if (fromRow) this.focusLater(target, 4, true);
+    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => { this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed'); }, target);
+  }
+  openDetails(id) { this.setState({ view: 'details', currentId: id, scrolledDetail: false, snack: null }); this.focusLater('[data-detail-heading]'); }
+  back = () => { const id = this.state.currentId; this.setState({ view: 'today' }); this.focusLater('[data-open="' + id + '"]'); };
+
+  // form
+  dueKey(f) { return this.C.form.dueKey(f); }
+  modeFor(k) { return this.C.form.modeFor(k); }
+  validate(f) { return this.C.form.validate(f); }
+  setForm(p) { this.setState(s => ({ form: { ...s.form, ...p } })); }
+  onTitle = e => this.setForm({ title: e.target.value, saveError: false });
+  onNotes = e => this.setForm({ notes: e.target.value });
+  formDirty() { return this.C.form.dirty(this.state.form, this.state.sheet ? null : this.cur()); }
+  focusInvalid(v, layer) {
+    this.focusLater(v.title ? '[data-layer="' + layer + '"] #in-title' : '[data-layer="' + layer + '"] [data-due-group] button[aria-pressed="true"]');
+  }
+
+  openSheet = () => {
+    this.pushFocus();
+    this.setState({ sheet: true, snack: null, form: this.blankForm() });
+    this.focusLater('[data-layer="sheet"] #in-title');
+  };
+  closeSheet() { this.setState({ sheet: false }); this.restoreFocus(); }
+  requestCloseSheet = () => { if (this.state.form.saving) return; if (this.formDirty()) this.openDialog('discardNew'); else this.closeSheet(); };
+  onSubmitCreate = e => { e && e.preventDefault && e.preventDefault(); this.submitCreate(); };
+  submitCreate() {
+    const f = this.state.form; if (f.saving) return;
+    const v = this.validate(f);
+    if (v.title || v.date) { this.setForm({ submitted: true }); this.focusInvalid(v, 'sheet'); return; }
+    this.setForm({ saving: true, saveError: false, submitted: true });
+    this.announce('Creating task');
+    this.svt = setTimeout(() => {
+      if (this.sim() === 'Save error' && !this.saveFailed) { this.saveFailed = true; this.setForm({ saving: false, saveError: true }); return; }
+      const f2 = this.state.form;
+      const task = this.C.tasks.makeTask({ title: f2.title, notes: f2.notes, due: this.dueKey(f2) });
+      this.setState(s => ({ tasks: [task, ...s.tasks], sheet: false, form: { ...s.form, saving: false }, filter: s.filter === 'completed' ? 'all' : s.filter }));
+      this.restoreFocus();
+      this.showSnack('Task created', 'View', () => this.openDetails(task.id));
+    }, 700);
+  }
+
+  cur() { return this.state.tasks.find(t => t.id === this.state.currentId); }
+  openEdit = () => {
+    const t = this.cur(); if (!t) return;
+    this.pushFocus();
+    this.setState({ edit: true, snack: null, form: this.C.form.forTask(t) });
+    this.focusLater('[data-layer="edit"] #in-title');
+  };
+  closeEdit() { this.setState({ edit: false }); this.restoreFocus(); }
+  requestCloseEdit = () => { if (this.formDirty()) this.openDialog('discardEdit'); else this.closeEdit(); };
+  onSubmitEdit = e => { e && e.preventDefault && e.preventDefault(); this.saveEdit(); };
+  saveEdit() {
+    const f = this.state.form, v = this.validate(f);
+    if (v.title || v.date) { this.setForm({ submitted: true }); this.focusInvalid(v, 'edit'); return; }
+    const dirty = this.formDirty();
+    if (dirty) this.updateTask(this.state.currentId, { title: f.title.trim(), notes: f.notes.trim(), due: this.dueKey(f) });
+    this.closeEdit();
+    if (dirty) this.showSnack('Changes saved');
+  }
+
+  // graphical date picker
+  openPicker = () => {
+    const f = this.state.form, k = (f.due === 'custom' && f.customKey) || this.dueKey(f) || this.todayKey();
+    this.pushFocus();
+    this.setState({ picker: { month: this.monthKey(this.fromKey(k)), sel: k, focus: k } });
+    this.focusLater('[data-layer="picker"] [data-day="' + k + '"]');
+  };
+  closePicker = () => { this.setState({ picker: null }); this.restoreFocus(); };
+  confirmPicker = () => { const p = this.state.picker; if (!p) return; this.setForm({ due: this.modeFor(p.sel), customKey: p.sel }); this.setState({ picker: null }); this.restoreFocus(); };
+  monthLabel(k) { return this.fromKey(k).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }); }
+  shiftMonth(n) {
+    const p = this.state.picker; if (!p) return;
+    const m = this.fromKey(p.month), nm = new Date(m.getFullYear(), m.getMonth() + n, 1), mk = this.keyOf(nm);
+    const f = this.fromKey(p.focus), last = new Date(nm.getFullYear(), nm.getMonth() + 1, 0).getDate();
+    const fk = this.keyOf(new Date(nm.getFullYear(), nm.getMonth(), Math.min(f.getDate(), last)));
+    this.setState({ picker: { ...p, month: mk, focus: fk } });
+    this.announce(this.monthLabel(mk));
+    return fk;
+  }
+  // Calendar keys: arrows (crossing months), Home/End (start/end of week), PageUp/PageDown (month), Shift+Page (year).
+  moveDay(e) {
+    const p = this.state.picker; if (!p) return;
+    const k = e.target.dataset.day; if (!k) return;
+    const d = this.fromKey(k);
+    let nd = null;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -d.getDay(), End: 6 - d.getDay() }[e.key];
+    if (step !== undefined) nd = this.addDays(d, step);
+    else if (e.key === 'PageUp' || e.key === 'PageDown') {
+      const n = (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1);
+      const last = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
+      nd = new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), last));
+    } else return;
+    e.preventDefault();
+    const nk = this.keyOf(nd), mk = this.monthKey(nd);
+    if (mk !== p.month) this.announce(this.monthLabel(mk));
+    this.setState({ picker: { ...p, month: mk, focus: nk } });
+    this.focusLater('[data-layer="picker"] [data-day="' + nk + '"]');
+  }
+
+  // alerts
+  openDialog(kind) { this.pushFocus(); this.setState({ dialog: { kind }, snack: null }); this.focusLater('[data-layer="dialog"] [data-dialog-actions] button'); }
+  closeDialog = () => { this.setState({ dialog: null }); this.restoreFocus(); };
+  confirmDialog = () => {
+    const kind = this.state.dialog && this.state.dialog.kind;
+    if (kind === 'delete') {
+      const idx = this.state.tasks.findIndex(t => t.id === this.state.currentId), task = this.state.tasks[idx];
+      this.focusStack.pop();
+      this.setState(s => ({ dialog: null, view: 'today', tasks: s.tasks.filter(t => t.id !== task.id) }));
+      this.focusLater('[data-fab] button');
+      this.showSnack('Task deleted', 'Undo', () => {
+        this.setState(s => { const a = [...s.tasks]; a.splice(Math.min(idx, a.length), 0, task); return { tasks: a }; });
+        this.announce('Task restored');
+        this.focusLater('[data-open="' + task.id + '"]');
+      });
+    } else if (kind === 'discardNew') {
+      this.focusStack.pop(); this.setState({ dialog: null, sheet: false }); this.restoreFocus();
+    } else if (kind === 'discardEdit') {
+      this.focusStack.pop(); this.setState({ dialog: null, edit: false }); this.restoreFocus();
+    }
+  };
+
+  onKeyDown = e => {
+    if (e.key === 'Tab') return this.trapTab(e);
+    if (/^(Arrow|Home$|End$|Page)/.test(e.key) && e.target.dataset && e.target.dataset.day) return this.moveDay(e);
+    if (/^Arrow(Up|Down|Left|Right)$/.test(e.key) && e.target.getAttribute && e.target.getAttribute('role') === 'radio') return this.moveRadio(e);
+    if (e.key !== 'Escape') return;
+    const s = this.state;
+    if (s.dialog) this.closeDialog();
+    else if (s.menu) this.closeMenu();
+    else if (s.picker) this.closePicker();
+    else if (s.edit) this.requestCloseEdit();
+    else if (s.sheet) this.requestCloseSheet();
+    else if (s.snack) this.hideSnack();
+    else if (s.view === 'details') this.back();
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  };
+
+  moveRadio(e) {
+    const g = e.target.closest('[role=radiogroup]'); if (!g) return;
+    const rs = [...g.querySelectorAll('[role=radio]')], i = rs.indexOf(e.target);
+    const n = rs[(i + (/Up|Left/.test(e.key) ? -1 : 1) + rs.length) % rs.length];
+    e.preventDefault();
+    const v = ['system', 'light', 'dark'][rs.indexOf(n)];
+    this.setThemePref(v); this.announce('Appearance: ' + { system: 'System', light: 'Light', dark: 'Dark' }[v]);
+    this.focusLater('[data-layer="menu"] [aria-checked="true"]');
+  }
+  calVals(tk) {
+    const p = this.state.picker;
+    if (!p) return { monthLabel: '', cells: [], prev: () => {}, next: () => {} };
+    const m = this.fromKey(p.month), y = m.getFullYear(), mo = m.getMonth();
+    const lead = new Date(y, mo, 1).getDay(), n = new Date(y, mo + 1, 0).getDate();
+    const inMonth = k => k && k.slice(0, 7) === p.month.slice(0, 7);
+    const rove = inMonth(p.focus) ? p.focus : inMonth(p.sel) ? p.sel : inMonth(tk) ? tk : p.month;
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ isDay: false, key: 'b' + i });
+    for (let d = 1; d <= n; d++) {
+      const dt = new Date(y, mo, d), key = this.keyOf(dt), sel = key === p.sel, today = key === tk;
+      cells.push({
+        isDay: true, key, n: d, tab: key === rove ? 0 : -1,
+        label: dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) + (today ? ', today' : ''),
+        pressed: sel ? 'true' : 'false', current: today ? 'date' : undefined,
+        bg: sel ? (today ? 'var(--ios-tint)' : 'var(--ios-tint-soft)') : 'transparent',
+        fg: sel && today ? 'var(--ios-on-tint)' : (sel || today) ? 'var(--ios-tint)' : 'var(--ios-label)',
+        fw: sel || today ? 600 : 400,
+        pick: () => this.setState(s => ({ picker: { ...s.picker, sel: key, focus: key } }))
+      });
+    }
+    return {
+      monthLabel: this.monthLabel(p.month), cells,
+      prev: () => this.shiftMonth(-1), next: () => this.shiftMonth(1)
+    };
+  }
+
+  renderVals() {
+    const s = this.state, p = this.props;
+    const dark = this.isDark();
+    const prefName = { system: 'System', light: 'Light', dark: 'Dark' }[s.themePref];
+    const vw = Number(p.viewport ?? '393');
+    const vh = { 375: 812, 393: 852, 430: 932 }[vw] || 852;
+    const zoomVal = parseInt(p.zoom ?? '100%', 10) / 100;
+    const isReady = s.loadState === 'ready';
+    const tk = this.todayKey();
+    const now = this.today();
+    const LONG = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+
+    const row = t => {
+      const m = this.C.tasks.meta(t), overdue = !!(m && m.overdue);
+      return {
+        id: t.id, title: t.title, done: t.done, meta: m ? m.text : '', hasMeta: !!m,
+        metaCal: !!(m && m.icon === 'calendar'), metaCheck: !!(m && m.icon === 'check'), ws: m && m.icon ? 'normal' : 'nowrap',
+        metaColor: overdue ? 'var(--ios-red)' : 'var(--ios-label2)',
+        titleColor: t.done ? 'var(--ios-label2)' : 'var(--ios-label)',
+        deco: t.done ? 'line-through' : 'none',
+        checkLabel: (t.done ? 'Reopen task: ' : 'Complete task: ') + t.title,
+        onToggle: () => this.toggle(t.id), onOpen: () => this.openDetails(t.id)
+      };
+    };
+    const groups = isReady ? this.C.tasks.sections(s.tasks, s.filter, s.settling,
+      { overdue: 'Overdue', today: 'Today', upcoming: 'Upcoming', nodate: 'No Date', done: 'Completed' }) : [];
+    const sections = groups.map(g => {
+      const key = g.key, label = g.label, items = g.items, expanded = !s.collapsed[key];
+      return {
+        hid: 'sec-' + key, lid: 'list-' + key, label, items: items.map(row), expanded, expStr: expanded ? 'true' : 'false',
+        rot: expanded ? 0 : -90, color: key === 'overdue' ? 'var(--ios-red)' : 'var(--ios-label)',
+        countLabel: String(items.length), aria: label + ', ' + items.length + (items.length === 1 ? ' task' : ' tasks'),
+        toggle: () => this.setState(st => ({ collapsed: { ...st.collapsed, [key]: !st.collapsed[key] } }))
+      };
+    });
+    const total = s.tasks.length, completed = s.tasks.filter(t => t.done);
+
+    let empty = null;
+    if (s.loadState === 'error') empty = { errTally: true, title: 'Couldn’t Load Your Tasks', body: 'Something went wrong. Please try again.', hasAction: true, actionLabel: 'Try Again', retryIcon: true, addIcon: false, onAction: this.retry };
+    else if (isReady && !sections.length) {
+      const base = { retryIcon: false, addIcon: true, actionLabel: 'New Task', onAction: this.openSheet };
+      if (!total) empty = { ...base, tally: true, title: 'No Tasks Yet', body: 'Add your first task to plan your day.', hasAction: true };
+      else if (s.filter === 'active') empty = { ...base, title: 'All Caught Up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: true };
+      else empty = { ...base, title: 'Nothing Completed Yet', body: 'Tasks you check off will appear here.', hasAction: false };
+    }
+    if (empty) { empty.tally = !!empty.tally; empty.errTally = !!empty.errTally; empty.iconMode = !empty.tally && !empty.errTally; }
+    const tSet = this.todaySet(s.tasks);
+    const allDone = {
+      mount: isReady && s.view === 'today',
+      show: isReady && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
+      body: this.C.tasks.allDoneMessage(s.tasks)
+    };
+    allDone.hidden = !allDone.show;
+
+    const t = this.cur();
+    let cur = { title: '', notesText: '', dueText: '', dueColor: 'var(--ios-label2)', statusText: '', createdText: '', btnLabel: '', btnClass: 'p-btn', overdue: false, isDone: false, isOpen: true };
+    if (t) {
+      const n = t.due ? this.diff(t.due) : null, overdue = !t.done && n !== null && n < 0;
+      cur = {
+        title: t.title, notesText: t.notes || 'No notes',
+        dueText: !t.due ? 'None' : (n === 0 ? 'Today, ' : n === 1 ? 'Tomorrow, ' : '') + this.short(t.due),
+        dueColor: overdue ? 'var(--ios-red)' : 'var(--ios-label2)',
+        statusText: t.done ? 'Completed ' + this.rel(this.keyOf(t.completedAt || now)).replace(/^(Today|Tomorrow|Yesterday)$/, m => m.toLowerCase()) : 'To do',
+        createdText: this.dateText(t.createdAt),
+        btnLabel: t.done ? 'Reopen Task' : 'Mark as Complete', btnClass: t.done ? 'p-btn soft' : 'p-btn',
+        overdue, isDone: t.done, isOpen: !t.done
+      };
+    }
+
+    const f = s.form, vr = this.validate(f);
+    const titleInvalid = f.submitted && vr.title;
+    const dateInvalid = vr.date && (f.submitted || f.due === 'custom');
+    const opt = (key, label, value, pick) => ({ label, value, on: f.due === key, pressed: f.due === key ? 'true' : 'false', pick });
+    const dueOpts = [
+      opt('today', 'Today', this.short(tk), () => this.setForm({ due: 'today' })),
+      opt('tomorrow', 'Tomorrow', this.short(this.keyOf(this.addDays(now, 1))), () => this.setForm({ due: 'tomorrow' })),
+      opt('custom', 'Pick a Date…', f.due === 'custom' && f.customKey ? this.short(f.customKey) : '', this.openPicker),
+      opt('none', 'No Date', '', () => this.setForm({ due: 'none' }))
+    ];
+
+    let dlg = { role: 'dialog', headline: '', body: '', cancel: 'Cancel', confirm: '' };
+    if (s.dialog) {
+      if (s.dialog.kind === 'delete') dlg = { role: 'alertdialog', headline: 'Delete Task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', cancel: 'Cancel', confirm: 'Delete' };
+      else if (s.dialog.kind === 'discardNew') dlg = { role: 'alertdialog', headline: 'Discard New Task?', body: 'The details you entered won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard' };
+      else dlg = { role: 'alertdialog', headline: 'Discard Changes?', body: 'Your edits to this task won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard' };
+    }
+
+    const isToday = s.view === 'today' || !t;
+    const stacked = s.sheet || s.edit;
+    const scrolled = isToday ? s.scrolledToday : s.scrolledDetail;
+    const pick = v => () => this.pickTheme(v);
+    return {
+      screenRef: this.screenRef, onKeyDown: this.onKeyDown,
+      rmAttr: p.reduceMotion ? 'true' : 'false',
+      showWelcome: !s.onboarded, getStarted: this.completeOnboarding,
+      caption: 'Daily Tasks · iOS • ' + vw + ' × ' + vh + ' pt • ' + (s.themePref === 'system' ? 'System · ' : '') + (dark ? 'Dark' : 'Light') + (zoomVal !== 1 ? ' • ' + Math.round(zoomVal * 100) + '% zoom' : ''),
+      vw, vh, zoomVal, dark, light: !dark,
+      statusBg: stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)',
+      statusFg: stacked || dark ? '#FFFFFF' : '#000000',
+      homeBar: dark || stacked ? '#FFFFFF' : '#000000',
+      appT: stacked ? 'scale(.92) translateY(-6px)' : 'none', appR: stacked ? 28 : 0,
+      todayEdge: s.scrolledToday ? 'inset 0 -.5px 0 var(--ios-sep)' : 'none',
+      detailEdge: s.scrolledDetail ? 'inset 0 -.5px 0 var(--ios-sep)' : 'none',
+      todayCompactOp: s.scrolledToday ? 1 : 0, detailCompactOp: s.scrolledDetail ? 1 : 0,
+      isToday, isDetails: !isToday,
+      todaySubtitle: LONG,
+      themeLabel: 'Appearance: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : ''),
+      menuOpen: s.menu, menuOpenStr: s.menu ? 'true' : 'false', openThemeMenu: this.openThemeMenu, closeMenu: this.closeMenu,
+      themeOptions: [
+        { label: 'System', desc: 'Follows your device · currently ' + (s.sysDark ? 'dark' : 'light'), hasDesc: true, on: s.themePref === 'system', checked: s.themePref === 'system' ? 'true' : 'false', tab: s.themePref === 'system' ? 0 : -1, pick: pick('system') },
+        { label: 'Light', desc: '', hasDesc: false, on: s.themePref === 'light', checked: s.themePref === 'light' ? 'true' : 'false', tab: s.themePref === 'light' ? 0 : -1, pick: pick('light') },
+        { label: 'Dark', desc: '', hasDesc: false, on: s.themePref === 'dark', checked: s.themePref === 'dark' ? 'true' : 'false', tab: s.themePref === 'dark' ? 0 : -1, pick: pick('dark') }
+      ],
+      onScrollToday: e => { const v = e.currentTarget.scrollTop > 40; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onScrollDetail: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledDetail) this.setState({ scrolledDetail: v }); },
+      isReady, notReady: !isReady, isLoading: s.loadState === 'loading',
+      progress: total ? completed.length / total : 0,
+      progressLabel: completed.length + ' of ' + total + ' done',
+      fAll: s.filter === 'all' ? 'true' : 'false', fActive: s.filter === 'active' ? 'true' : 'false', fCompleted: s.filter === 'completed' ? 'true' : 'false',
+      setAll: () => this.setFilter('all'), setActive: () => this.setFilter('active'), setCompleted: () => this.setFilter('completed'),
+      sections, allDone, showEmpty: !!empty,
+      empty: empty || { title: '', body: '', hasAction: false, actionLabel: '', tally: false, errTally: false, iconMode: false, retryIcon: false, addIcon: false },
+      loadTally: { op: s.loadSlow ? 1 : 0, vis: s.loadSlow ? 'visible' : 'hidden' },
+      openSheet: this.openSheet, back: this.back, openEdit: this.openEdit, openDelete: () => this.openDialog('delete'),
+      cur, toggleCurrent: () => t && this.toggle(t.id),
+      liveMsg: s.live,
+      sheetOpen: s.sheet, editOpen: s.edit, pickerOpen: !!s.picker, dialogOpen: !!s.dialog,
+      requestCloseSheet: this.requestCloseSheet, onSubmitCreate: this.onSubmitCreate,
+      requestCloseEdit: this.requestCloseEdit, onSubmitEdit: this.onSubmitEdit,
+      form: { ...f, savingStr: f.saving ? 'true' : 'false', notSaving: !f.saving },
+      createLabel: f.saving ? 'Creating task' : 'Add task',
+      v: { titleInvalid, titleOk: !titleInvalid, titleInvalidStr: titleInvalid ? 'true' : 'false', dateInvalid, dueDesc: dateInvalid ? 'due-error' : undefined },
+      onTitle: this.onTitle, onNotes: this.onNotes,
+      dueOpts,
+      cal: this.calVals(tk), closePicker: this.closePicker, confirmPicker: this.confirmPicker,
+      dlg, closeDialog: this.closeDialog, confirmDialog: this.confirmDialog,
+      snackOpen: !!s.snack, snack: s.snack ? { ...s.snack, hasAction: !!s.snack.action } : { msg: '', action: '', hasAction: false },
+      snackAction: this.snackAction, hideSnack: this.hideSnack, pauseSnack: this.pauseSnack, resumeSnack: this.resumeSnack,
+      snackBottom: isToday ? 92 : 108
+    };
+  }
+}
+</script>
+</body>
+</html>

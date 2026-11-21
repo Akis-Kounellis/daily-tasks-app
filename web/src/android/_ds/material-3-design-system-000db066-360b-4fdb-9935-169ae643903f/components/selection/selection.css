@@ -1,0 +1,111 @@
+/* Selection: Checkbox, Radio, Switch, Slider, Chip, DatePicker, TimePicker. */
+.m3-check,.m3-radio{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m3-check input,.m3-radio input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit}
+.m3-check::before,.m3-radio::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--md-sys-color-on-surface);opacity:0;transition:opacity 150ms linear;pointer-events:none}
+.m3-check:hover::before,.m3-radio:hover::before{opacity:var(--md-sys-state-hover)}
+.m3-check:active::before,.m3-radio:active::before{opacity:var(--md-sys-state-pressed)}
+.m3-check[data-on=true]::before,.m3-radio[data-on=true]::before{background:var(--md-sys-color-primary)}
+.m3-check:has(input:focus-visible),.m3-radio:has(input:focus-visible){outline:3px solid var(--md-focus-ring-color);outline-offset:-2px}
+.m3-check-box{width:18px;height:18px;box-sizing:border-box;border:2px solid var(--md-sys-color-on-surface-variant);border-radius:2px;display:flex;align-items:center;justify-content:center;pointer-events:none;color:var(--md-sys-color-on-primary);transition:background-color 150ms linear}
+.m3-check[data-on=true] .m3-check-box{background:var(--md-sys-color-primary);border-color:var(--md-sys-color-primary)}
+.m3-check[data-error=true] .m3-check-box{border-color:var(--md-sys-color-error)}
+.m3-check[data-error=true][data-on=true] .m3-check-box{background:var(--md-sys-color-error);color:var(--md-sys-color-on-error)}
+.m3-check[data-disabled=true],.m3-radio[data-disabled=true]{cursor:default}
+.m3-check[data-disabled=true]::before,.m3-radio[data-disabled=true]::before{opacity:0}
+.m3-check[data-disabled=true] .m3-check-box{border-color:color-mix(in srgb,var(--md-sys-color-on-surface) 38%,transparent)}
+.m3-check[data-disabled=true][data-on=true] .m3-check-box{background:color-mix(in srgb,var(--md-sys-color-on-surface) 38%,transparent);border-color:transparent;color:var(--md-sys-color-surface)}
+.m3-check-box svg{width:18px;height:18px;flex:none}
+.m3-radio-ring{width:20px;height:20px;box-sizing:border-box;border:2px solid var(--md-sys-color-on-surface-variant);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.m3-radio-ring::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--md-sys-color-primary);transform:scale(0);transition:transform 200ms var(--md-sys-motion-easing-standard)}
+.m3-radio[data-on=true] .m3-radio-ring{border-color:var(--md-sys-color-primary)}
+.m3-radio[data-on=true] .m3-radio-ring::after{transform:scale(1)}
+.m3-radio[data-disabled=true] .m3-radio-ring{border-color:color-mix(in srgb,var(--md-sys-color-on-surface) 38%,transparent)}
+.m3-radio[data-disabled=true] .m3-radio-ring::after{background:color-mix(in srgb,var(--md-sys-color-on-surface) 38%,transparent)}
+.m3-control-label{display:inline-flex;align-items:center;gap:4px;font-family:var(--md-ref-typeface-plain);font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--md-sys-color-on-surface);cursor:pointer}
+
+.m3-switch{position:relative;display:inline-flex;align-items:center;width:52px;height:32px;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m3-switch input{position:absolute;inset:0;margin:0;opacity:0;cursor:inherit;z-index:1}
+.m3-switch-track{position:absolute;inset:0;box-sizing:border-box;border-radius:16px;background:var(--md-sys-color-surface-container-highest);border:2px solid var(--md-sys-color-outline);transition:background-color 200ms linear}
+.m3-switch[data-on=true] .m3-switch-track{background:var(--md-sys-color-primary);border-color:var(--md-sys-color-primary)}
+.m3-switch-handle{position:absolute;top:50%;left:16px;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--md-sys-color-outline);display:flex;align-items:center;justify-content:center;color:var(--md-sys-color-surface-container-highest);transition:all 250ms var(--md-sys-motion-easing-standard)}
+.m3-switch-handle::before{content:'';position:absolute;width:40px;height:40px;border-radius:50%;background:var(--md-sys-color-on-surface);opacity:0;transition:opacity 150ms linear}
+.m3-switch:hover .m3-switch-handle::before{opacity:var(--md-sys-state-hover)}
+.m3-switch[data-on=true] .m3-switch-handle::before{background:var(--md-sys-color-primary)}
+.m3-switch[data-icons=true] .m3-switch-handle{width:24px;height:24px;margin:-12px 0 0 -12px}
+.m3-switch[data-on=true] .m3-switch-handle{left:36px;width:24px;height:24px;margin:-12px 0 0 -12px;background:var(--md-sys-color-on-primary);color:var(--md-sys-color-on-primary-container)}
+.m3-switch:active .m3-switch-handle{width:28px;height:28px;margin:-14px 0 0 -14px}
+.m3-switch[data-on=false]:hover .m3-switch-handle{background:var(--md-sys-color-on-surface-variant)}
+.m3-switch[data-on=true]:hover .m3-switch-handle{background:var(--md-sys-color-primary-container)}
+.m3-switch-handle svg{width:16px;height:16px;position:relative}
+.m3-switch:has(input:focus-visible) .m3-switch-track{outline:3px solid var(--md-focus-ring-color);outline-offset:2px}
+.m3-switch[data-disabled=true]{opacity:.38;cursor:default}
+
+.m3-slider{position:relative;display:flex;align-items:center;width:100%;min-width:120px;touch-action:none;cursor:pointer;font-family:var(--md-ref-typeface-plain)}
+.m3-slider[data-size=xs]{height:44px;--track:16px;--handle:44px;--tr:8px}
+.m3-slider[data-size=s]{height:44px;--track:24px;--handle:44px;--tr:8px}
+.m3-slider[data-size=m]{height:52px;--track:40px;--handle:52px;--tr:12px}
+.m3-slider[data-size=l]{height:68px;--track:56px;--handle:68px;--tr:16px}
+.m3-slider[data-size=xl]{height:108px;--track:96px;--handle:108px;--tr:28px}
+.m3-slider-active,.m3-slider-inactive{position:absolute;top:50%;height:var(--track);margin-top:calc(var(--track) / -2);box-sizing:border-box}
+.m3-slider-active{left:0;background:var(--md-sys-color-primary);border-radius:var(--tr) 2px 2px var(--tr)}
+.m3-slider-inactive{right:0;background:var(--md-sys-color-secondary-container);border-radius:2px var(--tr) var(--tr) 2px}
+.m3-slider-handle{position:absolute;top:50%;width:4px;height:var(--handle);margin:calc(var(--handle) / -2) 0 0 -2px;border-radius:2px;background:var(--md-sys-color-primary);transition:width 100ms linear}
+.m3-slider:active .m3-slider-handle{width:2px;margin-left:-1px}
+.m3-slider-stop{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none}
+.m3-slider-stop[data-on=true]{background:var(--md-sys-color-on-primary)}
+.m3-slider-stop[data-on=false]{background:var(--md-sys-color-on-secondary-container)}
+.m3-slider-value{position:absolute;bottom:calc(50% + var(--handle) / 2 + 4px);transform:translateX(-50%);min-width:48px;height:44px;padding:12px 16px;box-sizing:border-box;border-radius:22px;background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface);font-size:14px;line-height:20px;letter-spacing:.1px;font-weight:500;text-align:center;pointer-events:none}
+.m3-slider[data-disabled=true]{opacity:.38;pointer-events:none}
+
+.m3-chip{position:relative;display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;height:32px;padding:0 16px;border-radius:var(--md-sys-shape-corner-small);border:none;background:transparent;color:var(--md-sys-color-on-surface-variant);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline-variant);font-family:var(--md-ref-typeface-plain);font-size:14px;line-height:20px;letter-spacing:.1px;font-weight:500;cursor:pointer;overflow:hidden;white-space:nowrap;flex:none}
+.m3-chip::before{content:'';position:absolute;inset:0;background:currentColor;opacity:0;transition:opacity 150ms linear;pointer-events:none}
+.m3-chip:hover::before{opacity:var(--md-sys-state-hover)}.m3-chip:active::before{opacity:var(--md-sys-state-pressed)}
+.m3-chip:focus-visible{outline:3px solid var(--md-focus-ring-color);outline-offset:2px}
+.m3-chip svg{width:18px;height:18px;flex:none}
+.m3-chip[data-lead=true]{padding-left:8px}.m3-chip[data-trail=true]{padding-right:8px}
+.m3-chip[data-type=assist] .lead{color:var(--md-sys-color-primary)}
+.m3-chip[data-type=assist]{color:var(--md-sys-color-on-surface)}
+.m3-chip[data-type=input] .m3-avatar{margin-left:-4px}
+.m3-chip[data-type=input][data-lead=true]:has(.m3-avatar){padding-left:4px;border-radius:16px}
+.m3-chip[data-elevated=true]{background:var(--md-sys-color-surface-container-low);box-shadow:var(--md-sys-elevation-1)}
+.m3-chip[data-selected=true]{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none}
+.m3-chip[data-selected=true][data-elevated=true]{box-shadow:var(--md-sys-elevation-1)}
+.m3-chip:disabled{color:color-mix(in srgb,var(--md-sys-color-on-surface) 38%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--md-sys-color-on-surface) 12%,transparent);cursor:default}
+.m3-chip:disabled::before{opacity:0}
+.m3-chip-trail{display:inline-flex;margin-right:-2px;border-radius:50%}
+
+.m3-datepicker{display:flex;flex-direction:column;box-sizing:border-box;width:360px;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface);border-radius:var(--md-sys-shape-corner-extra-large);box-shadow:var(--md-sys-elevation-3);font-family:var(--md-ref-typeface-plain);overflow:hidden}
+.m3-datepicker[data-docked=true]{border-radius:var(--md-sys-shape-corner-large)}
+.m3-datepicker-head{padding:16px 12px 12px 24px;border-bottom:1px solid var(--md-sys-color-outline-variant)}
+.m3-datepicker-head .sup{font-size:14px;line-height:20px;letter-spacing:.1px;font-weight:500;color:var(--md-sys-color-on-surface-variant);padding-bottom:36px}
+.m3-datepicker-head .hl{display:flex;align-items:center;justify-content:space-between;font-family:var(--md-ref-typeface-brand);font-size:32px;line-height:40px;color:var(--md-sys-color-on-surface-variant)}
+.m3-datepicker-nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:4px 12px 4px 16px;box-sizing:border-box}
+.m3-datepicker-month{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 8px;border:none;background:none;border-radius:20px;font:inherit;font-size:14px;line-height:20px;letter-spacing:.1px;font-weight:500;color:var(--md-sys-color-on-surface-variant);cursor:pointer}
+.m3-datepicker-grid{display:grid;grid-template-columns:repeat(7,48px);padding:0 12px;justify-content:center}
+.m3-datepicker-dow{height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;letter-spacing:.5px;color:var(--md-sys-color-on-surface)}
+.m3-datepicker-day{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:none;background:none;padding:0;cursor:pointer;font:inherit}
+.m3-datepicker-day span{position:relative;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:20px;letter-spacing:.25px;color:var(--md-sys-color-on-surface);overflow:hidden}
+.m3-datepicker-day span::before{content:'';position:absolute;inset:0;background:currentColor;opacity:0}
+.m3-datepicker-day:hover span::before{opacity:var(--md-sys-state-hover)}
+.m3-datepicker-day[data-today=true] span{box-shadow:inset 0 0 0 1px var(--md-sys-color-primary);color:var(--md-sys-color-primary)}
+.m3-datepicker-day[aria-selected=true] span{background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary);box-shadow:none}
+.m3-datepicker-day[data-outside=true]{visibility:hidden}
+.m3-datepicker-actions{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px 12px}
+
+.m3-timepicker{display:flex;flex-direction:column;box-sizing:border-box;width:328px;padding:24px;background:var(--md-sys-color-surface-container-high);color:var(--md-sys-color-on-surface-variant);border-radius:var(--md-sys-shape-corner-extra-large);box-shadow:var(--md-sys-elevation-3);font-family:var(--md-ref-typeface-plain)}
+.m3-timepicker-label{font-size:12px;line-height:16px;letter-spacing:.5px;font-weight:500;padding-bottom:20px}
+.m3-timepicker-row{display:flex;align-items:center;gap:0}
+.m3-timepicker-field{width:96px;height:80px;border:none;border-radius:var(--md-sys-shape-corner-small);background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface);font-family:var(--md-ref-typeface-brand);font-size:57px;line-height:64px;letter-spacing:-.25px;text-align:center;cursor:pointer;padding:0}
+.m3-timepicker-field[aria-pressed=true]{background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+.m3-timepicker-sep{width:24px;text-align:center;font-family:var(--md-ref-typeface-brand);font-size:57px;line-height:64px;color:var(--md-sys-color-on-surface)}
+.m3-timepicker-ampm{display:flex;flex-direction:column;width:52px;height:80px;margin-left:12px;border-radius:var(--md-sys-shape-corner-small);box-shadow:inset 0 0 0 1px var(--md-sys-color-outline);overflow:hidden}
+.m3-timepicker-ampm button{flex:1;border:none;background:none;font:inherit;font-size:16px;line-height:24px;letter-spacing:.15px;font-weight:500;color:var(--md-sys-color-on-surface-variant);cursor:pointer}
+.m3-timepicker-ampm button+button{border-top:1px solid var(--md-sys-color-outline)}
+.m3-timepicker-ampm button[aria-pressed=true]{background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)}
+.m3-timepicker-dial{position:relative;width:256px;height:256px;margin:36px auto 0;border-radius:50%;background:var(--md-sys-color-surface-container-highest)}
+.m3-timepicker-num{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:16px;line-height:24px;color:var(--md-sys-color-on-surface);cursor:pointer;border:none;background:none;padding:0;z-index:1}
+.m3-timepicker-num[aria-selected=true]{color:var(--md-sys-color-on-primary)}
+.m3-timepicker-hand{position:absolute;left:50%;top:50%;width:2px;margin-left:-1px;background:var(--md-sys-color-primary);transform-origin:50% 0}
+.m3-timepicker-center{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--md-sys-color-primary)}
+.m3-timepicker-knob{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--md-sys-color-primary)}
+.m3-timepicker-actions{display:flex;align-items:center;gap:8px;padding-top:24px;margin-right:-12px}

@@ -1,0 +1,12 @@
+/* Minimal base: body defaults to M3 surface + Body Large. */
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);font-family:var(--md-ref-typeface-plain);font-size:var(--md-sys-typescale-body-medium-size);line-height:var(--md-sys-typescale-body-medium-line-height);letter-spacing:var(--md-sys-typescale-body-medium-tracking)}
+a{color:var(--md-sys-color-primary);text-decoration:underline}
+a:hover{color:var(--md-sys-color-on-primary-container)}
+.md-state{position:relative;overflow:hidden}
+.md-state::before{content:'';position:absolute;inset:0;background:currentColor;opacity:0;pointer-events:none;transition:opacity var(--md-sys-motion-duration-short) linear;border-radius:inherit}
+.md-state:hover::before{opacity:var(--md-sys-state-hover)}
+.md-state:focus-visible::before{opacity:var(--md-sys-state-focus)}
+.md-state:active::before{opacity:var(--md-sys-state-pressed)}
+.md-state:focus-visible{outline:var(--md-focus-ring-width) solid var(--md-focus-ring-color);outline-offset:var(--md-focus-ring-offset)}
+.md-state[disabled]::before,.md-state[aria-disabled=true]::before{opacity:0}

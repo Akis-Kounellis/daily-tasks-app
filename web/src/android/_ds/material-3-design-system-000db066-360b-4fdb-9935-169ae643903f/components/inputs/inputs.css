@@ -1,0 +1,26 @@
+/* Inputs: TextField (filled / outlined). Kit: Text fields. */
+.m3-field{display:inline-flex;flex-direction:column;min-width:210px;font-family:var(--md-ref-typeface-plain);box-sizing:border-box}
+.m3-field-box{position:relative;display:flex;align-items:center;min-height:56px;box-sizing:border-box;padding:0 16px;gap:16px;cursor:text;color:var(--md-sys-color-on-surface-variant)}
+.m3-field[data-lead=true] .m3-field-box{padding-left:12px}.m3-field[data-trail=true] .m3-field-box{padding-right:12px}
+.m3-field[data-variant=filled] .m3-field-box{background:var(--md-sys-color-surface-container-highest);border-radius:4px 4px 0 0;box-shadow:inset 0 -1px 0 var(--md-sys-color-on-surface-variant)}
+.m3-field[data-variant=filled] .m3-field-box:hover{box-shadow:inset 0 -1px 0 var(--md-sys-color-on-surface)}
+.m3-field[data-variant=filled][data-focused=true] .m3-field-box{box-shadow:inset 0 -2px 0 var(--md-sys-color-primary)}
+.m3-field[data-variant=outlined] .m3-field-box{border-radius:4px;box-shadow:inset 0 0 0 1px var(--md-sys-color-outline)}
+.m3-field[data-variant=outlined] .m3-field-box:hover{box-shadow:inset 0 0 0 1px var(--md-sys-color-on-surface)}
+.m3-field[data-variant=outlined][data-focused=true] .m3-field-box{box-shadow:inset 0 0 0 2px var(--md-sys-color-primary)}
+.m3-field-main{position:relative;flex:1;min-width:0;align-self:stretch;display:flex;align-items:center}
+.m3-field-label{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:16px;line-height:24px;letter-spacing:.5px;color:var(--md-sys-color-on-surface-variant);pointer-events:none;transition:all 150ms var(--md-sys-motion-easing-standard);white-space:nowrap}
+.m3-field[data-floating=true] .m3-field-label{font-size:12px;line-height:16px;letter-spacing:.4px}
+.m3-field[data-variant=filled][data-floating=true] .m3-field-label{top:8px;transform:none}
+.m3-field[data-variant=outlined][data-floating=true] .m3-field-label{top:-8px;transform:none;left:-4px;padding:0 4px;background:var(--md-field-bg,var(--md-sys-color-surface))}
+.m3-field[data-focused=true] .m3-field-label{color:var(--md-sys-color-primary)}
+.m3-field input,.m3-field textarea{width:100%;border:none;outline:none;background:none;padding:0;font:inherit;font-size:16px;line-height:24px;letter-spacing:.5px;color:var(--md-sys-color-on-surface);caret-color:var(--md-sys-color-primary)}
+.m3-field[data-variant=filled] input{padding-top:16px}
+.m3-field[data-variant=filled]:not([data-has-label=true]) input{padding-top:0}
+.m3-field-affix{font-size:16px;line-height:24px;color:var(--md-sys-color-on-surface-variant)}
+.m3-field-support{display:flex;justify-content:space-between;gap:16px;padding:4px 16px 0;font-size:12px;line-height:16px;letter-spacing:.4px;color:var(--md-sys-color-on-surface-variant)}
+.m3-field[data-error=true] .m3-field-label,.m3-field[data-error=true] .m3-field-support,.m3-field[data-error=true] .m3-field-trail{color:var(--md-sys-color-error)}
+.m3-field[data-error=true][data-variant=filled] .m3-field-box{box-shadow:inset 0 -2px 0 var(--md-sys-color-error)}
+.m3-field[data-error=true][data-variant=outlined] .m3-field-box{box-shadow:inset 0 0 0 2px var(--md-sys-color-error)}
+.m3-field[data-disabled=true]{opacity:.38;pointer-events:none}
+.m3-field-trail{display:flex;align-items:center}

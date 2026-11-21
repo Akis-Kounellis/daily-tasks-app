@@ -1,0 +1,16 @@
+{
+  "name": "daily-tasks-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily Tasks: interactive iOS and Android web prototypes sharing one core",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node serve.mjs",
+    "test": "node build.mjs && node tests/run.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.2",
+    "playwright": "1.63.0"
+  }
+}
