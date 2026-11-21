@@ -1,0 +1,449 @@
+{
+  "ranAt": "2026-11-21T14:50:39.772Z",
+  "passed": 40,
+  "failed": 0,
+  "results": [
+    {
+      "name": "ios: first visit shows Welcome, loads with no errors or third-party requests",
+      "ok": true,
+      "ms": 1994
+    },
+    {
+      "name": "ios: create a task (validation, then success, then saved across reload)",
+      "ok": true,
+      "ms": 4751
+    },
+    {
+      "name": "ios: pick a future due date with the keyboard; past dates are refused",
+      "ok": true,
+      "ms": 5767
+    },
+    {
+      "name": "ios: open details, edit the title, saved across reload",
+      "ok": true,
+      "ms": 4371
+    },
+    {
+      "name": "ios: discarding unsaved edits asks first; Escape keeps editing",
+      "ok": true,
+      "ms": 2755
+    },
+    {
+      "name": "ios: complete with Undo; completion saved",
+      "ok": true,
+      "ms": 4803
+    },
+    {
+      "name": "ios: filters show the right tasks",
+      "ok": true,
+      "ms": 2054
+    },
+    {
+      "name": "ios: delete asks first, Undo restores it",
+      "ok": true,
+      "ms": 3527
+    },
+    {
+      "name": "ios: menu works by keyboard; Reset demo restores the first-visit state",
+      "ok": true,
+      "ms": 5771
+    },
+    {
+      "name": "ios: switching platform goes to the other prototype",
+      "ok": true,
+      "ms": 1869
+    },
+    {
+      "name": "ios: dark theme is saved and passes axe",
+      "ok": true,
+      "ms": 3546
+    },
+    {
+      "name": "ios: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1689
+    },
+    {
+      "name": "ios: phone 390 px: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1669
+    },
+    {
+      "name": "ios: phone in landscape: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1655
+    },
+    {
+      "name": "ios: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1728
+    },
+    {
+      "name": "ios: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
+      "ok": true,
+      "ms": 1673
+    },
+    {
+      "name": "ios: reduced motion: Tally animations do not run",
+      "ok": true,
+      "ms": 1654
+    },
+    {
+      "name": "ios: blocked storage: app still works and says changes won’t be saved",
+      "ok": true,
+      "ms": 2245
+    },
+    {
+      "name": "ios: review states (?state=empty, error) render and pass axe",
+      "ok": true,
+      "ms": 4283
+    },
+    {
+      "name": "android: first visit shows Welcome, loads with no errors or third-party requests",
+      "ok": true,
+      "ms": 2031
+    },
+    {
+      "name": "android: create a task (validation, then success, then saved across reload)",
+      "ok": true,
+      "ms": 5120
+    },
+    {
+      "name": "android: pick a future due date with the keyboard; past dates are refused",
+      "ok": true,
+      "ms": 5996
+    },
+    {
+      "name": "android: open details, edit the title, saved across reload",
+      "ok": true,
+      "ms": 4584
+    },
+    {
+      "name": "android: discarding unsaved edits asks first; Escape keeps editing",
+      "ok": true,
+      "ms": 2929
+    },
+    {
+      "name": "android: complete with Undo; completion saved",
+      "ok": true,
+      "ms": 4990
+    },
+    {
+      "name": "android: filters show the right tasks",
+      "ok": true,
+      "ms": 2205
+    },
+    {
+      "name": "android: delete asks first, Undo restores it",
+      "ok": true,
+      "ms": 3597
+    },
+    {
+      "name": "android: menu works by keyboard; Reset demo restores the first-visit state",
+      "ok": true,
+      "ms": 5827
+    },
+    {
+      "name": "android: switching platform goes to the other prototype",
+      "ok": true,
+      "ms": 1968
+    },
+    {
+      "name": "android: dark theme is saved and passes axe",
+      "ok": true,
+      "ms": 3984
+    },
+    {
+      "name": "android: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1811
+    },
+    {
+      "name": "android: phone 390 px: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1805
+    },
+    {
+      "name": "android: phone in landscape: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1809
+    },
+    {
+      "name": "android: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
+      "ok": true,
+      "ms": 1698
+    },
+    {
+      "name": "android: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
+      "ok": true,
+      "ms": 1747
+    },
+    {
+      "name": "android: reduced motion: Tally animations do not run",
+      "ok": true,
+      "ms": 1750
+    },
+    {
+      "name": "android: blocked storage: app still works and says changes won’t be saved",
+      "ok": true,
+      "ms": 2254
+    },
+    {
+      "name": "android: review states (?state=empty, error) render and pass axe",
+      "ok": true,
+      "ms": 4338
+    },
+    {
+      "name": "ios: swipe left reveals Delete; deleting offers Undo",
+      "ok": true,
+      "ms": 2355
+    },
+    {
+      "name": "landing page links to both prototypes and passes axe (light and dark)",
+      "ok": true,
+      "ms": 1231
+    }
+  ],
+  "axe": [
+    {
+      "label": "ios welcome",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios new task with error",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios date picker",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios details",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios discard dialog",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "ios toast",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 6
+        }
+      ]
+    },
+    {
+      "label": "ios delete alert",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios menu",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios today dark",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 6
+        }
+      ]
+    },
+    {
+      "label": "ios today 320x568",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 3
+        }
+      ]
+    },
+    {
+      "label": "ios today 390x844",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 6
+        }
+      ]
+    },
+    {
+      "label": "ios today 844x390",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "ios today 640x400",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "ios empty state",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "ios error state",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android welcome",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android new task with error",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "label": "android date picker",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "bypass",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "label": "android details",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "label": "android discard dialog",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "label": "android toast",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android delete alert",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android menu",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "bypass",
+          "n": 1
+        }
+      ]
+    },
+    {
+      "label": "android today dark",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android today 320x568",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "android today 390x844",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "android today 844x390",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "android today 640x400",
+      "violations": [],
+      "needsReview": [
+        {
+          "id": "color-contrast",
+          "n": 2
+        }
+      ]
+    },
+    {
+      "label": "android empty state",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "android error state",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "landing light",
+      "violations": [],
+      "needsReview": []
+    },
+    {
+      "label": "landing dark",
+      "violations": [],
+      "needsReview": []
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+// Daily Tasks web prototypes: functional, responsive and accessibility tests.
+// Runs against dist/ with Playwright (Chromium) and axe-core. Usage: npm test
+// Writes tests/results.json (used by docs/accessibility-report.md) and exits non-zero on any failure.
+import { chromium } from 'playwright';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { serve } from '../serve.mjs';
+
+const require = createRequire(import.meta.url);
+const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const PORT = 4180, BASE = `http://localhost:${PORT}`;
+const SHOTS = new URL('./screens/', import.meta.url).pathname;
+mkdirSync(SHOTS, { recursive: true });
+
+// Platform-specific labels; everything else is shared.
+const P = {
+  ios: { create: 'Add task', pick: /Pick a Date/, pickDone: 'Done', pickPrev: 'Previous month', day: '[data-layer="picker"] [data-day]',
+    back: 'Back to Today', deleteConfirm: 'Delete', saveEdit: 'Save', other: 'android' },
+  android: { create: 'Create', pick: /Pick a date/, pickDone: 'OK', pickPrev: null, day: '.m3-datepicker-day[role="option"]',
+    back: 'Back', deleteConfirm: 'Delete', saveEdit: 'Save', other: 'ios' }
+};
+
+const results = [];
+let failed = 0;
+async function test(name, fn) {
+  if (typeof ONLY !== 'undefined' && ONLY && !ONLY.test(name)) return;
+  const t0 = Date.now();
+  try { await fn(); results.push({ name, ok: true, ms: Date.now() - t0 }); console.log('  ✓', name); }
+  catch (e) { failed++; results.push({ name, ok: false, error: String(e.message || e).split('\n')[0] }); console.log('  ✗', name, '\n     ', String(e.message || e).split('\n')[0]); }
+}
+function assert(cond, msg) { if (!cond) throw new Error(msg); }
+
+const server = await serve(PORT);
+const browser = await chromium.launch();
+const ONLY = process.env.ONLY ? new RegExp(process.env.ONLY) : null;
+const axeFindings = [];
+
+async function newPage(opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, ...opts });
+  const page = await ctx.newPage();
+  page.problems = [];
+  page.on('pageerror', e => page.problems.push('pageerror: ' + e.message));
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) page.problems.push('console: ' + m.text()); });
+  page.on('response', r => { if (r.status() >= 400) page.problems.push(r.status() + ' ' + r.url()); });
+  page.on('request', r => { if (!r.url().startsWith(BASE)) page.problems.push('external request: ' + r.url()); });
+  return { ctx, page };
+}
+async function start(page, plat, query = '') {
+  await page.goto(`${BASE}/${plat}/${query}`);
+  await page.waitForSelector('[data-layer]', { state: 'attached' });
+  await page.waitForTimeout(600);
+  const gs = page.getByRole('button', { name: /get started/i });
+  if (await gs.isVisible().catch(() => false)) { await gs.click(); await page.waitForTimeout(400); }
+}
+// modal: a dialog or menu is open, so everything behind it is inert by design. Three best-practice rules are
+// skipped in that state: two expect a page-level <main> and <h1> to be reachable, and "region" flags popup
+// menus, which sit outside landmarks in the ARIA menu pattern. Every WCAG rule still runs.
+async function axe(page, label, modal = false) {
+  await page.addScriptTag({ content: AXE });
+  const r = await page.evaluate(async (modal) => {
+    const rules = modal ? { 'landmark-one-main': { enabled: false }, 'page-has-heading-one': { enabled: false }, region: { enabled: false } } : {};
+    const res = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], rules });
+    return { v: res.violations.map(v => ({ id: v.id, impact: v.impact, n: v.nodes.length, sample: v.nodes[0] && v.nodes[0].target.join(' ') })),
+      inc: res.incomplete.map(v => ({ id: v.id, n: v.nodes.length })) };
+  }, modal);
+  axeFindings.push({ label, violations: r.v, needsReview: r.inc });
+  assert(!r.v.length, 'axe: ' + r.v.map(v => `${v.id} (${v.n}) at ${v.sample}`).join('; '));
+}
+const taskRow = (page, title) => page.locator('[data-open]', { hasText: title });
+const noProblems = page => assert(!page.problems.length, page.problems.slice(0, 3).join(' | '));
+
+for (const plat of ['ios', 'android']) {
+  const L = P[plat];
+  console.log(`\n${plat.toUpperCase()}`);
+
+  await test(`${plat}: first visit shows Welcome, loads with no errors or third-party requests`, async () => {
+    const { ctx, page } = await newPage();
+    await page.goto(`${BASE}/${plat}/`); await page.waitForTimeout(900);
+    assert(await page.locator('[data-layer="welcome"]').isVisible(), 'welcome not visible');
+    await axe(page, `${plat} welcome`);
+    await page.screenshot({ path: `${SHOTS}${plat}-welcome-desktop.png` });
+    await page.getByRole('button', { name: /get started/i }).click(); await page.waitForTimeout(500);
+    const rows = await page.locator('[data-open]').count();
+    assert(rows === 8, 'expected the 8 sample tasks, got ' + rows);
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: create a task (validation, then success, then saved across reload)`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(500);
+    await page.getByRole('button', { name: L.create }).click(); await page.waitForTimeout(300);
+    assert(await page.getByText('Enter a title for this task').isVisible(), 'no title error');
+    assert(await page.evaluate(() => document.activeElement.id) === 'in-title', 'focus not moved to the title field');
+    await axe(page, `${plat} new task with error`, true);
+    await page.locator('[data-layer="sheet"] #in-title').fill('Water the plants');
+    await page.getByRole('button', { name: L.create }).click(); await page.waitForTimeout(1200);
+    assert(await taskRow(page, 'Water the plants').count() === 1, 'task not in list');
+    await page.reload(); await page.waitForTimeout(900);
+    assert(await taskRow(page, 'Water the plants').count() === 1, 'task not saved across reload');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: pick a future due date with the keyboard; past dates are refused`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(500);
+    await page.locator('[data-layer="sheet"] #in-title').fill('Dated task');
+    await page.getByRole('button', { name: L.pick }).click(); await page.waitForTimeout(500);
+    await axe(page, `${plat} date picker`, true);
+    await page.keyboard.press('ArrowDown'); await page.waitForTimeout(200); // one week later
+    await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+    await page.getByRole('button', { name: L.pickDone, exact: true }).click(); await page.waitForTimeout(300);
+    const week = new Date(); week.setDate(week.getDate() + 7);
+    const label = week.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).replace(/,/, ',');
+    assert(await page.locator('[data-layer="sheet"]').getByText(new RegExp(label.split(', ')[1])).count() > 0, 'picked date not shown: ' + label);
+    // past date
+    await page.getByRole('button', { name: new RegExp(label.split(', ')[1]) }).first().click(); await page.waitForTimeout(400);
+    if (L.pickPrev) await page.getByRole('button', { name: L.pickPrev }).click();
+    else await page.locator('.m3-datepicker-nav .m3-iconbtn').first().click();
+    await page.waitForTimeout(300);
+    await page.locator(L.day).first().click(); await page.waitForTimeout(150);
+    await page.getByRole('button', { name: L.pickDone, exact: true }).click(); await page.waitForTimeout(300);
+    assert(await page.getByText('Choose today or a later date').isVisible(), 'no past-date error');
+    await page.getByRole('button', { name: L.create }).click(); await page.waitForTimeout(900);
+    assert(await page.locator('[data-layer="sheet"]').count() === 1, 'sheet closed despite past date');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: open details, edit the title, saved across reload`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(500);
+    assert(await page.evaluate(() => !!document.activeElement.dataset.detailHeading), 'focus not on the details heading');
+    await axe(page, `${plat} details`);
+    await page.getByRole('button', { name: 'Edit task' }).click(); await page.waitForTimeout(600);
+    await page.locator('[data-layer="edit"] #in-title').fill('Renew car registration online');
+    await page.getByRole('button', { name: L.saveEdit, exact: true }).click(); await page.waitForTimeout(600);
+    assert((await page.locator('[data-detail-heading]').innerText()).includes('online'), 'title not updated');
+    await page.reload(); await page.waitForTimeout(900);
+    assert(await taskRow(page, 'Renew car registration online').count() === 1, 'edit not saved');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: discarding unsaved edits asks first; Escape keeps editing`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(500);
+    await page.locator('[data-layer="sheet"] #in-title').fill('Half-written');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    assert(await page.locator('[role="alertdialog"]').isVisible(), 'no discard confirmation');
+    await axe(page, `${plat} discard dialog`, true);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    assert(await page.locator('[data-layer="sheet"] #in-title').inputValue() === 'Half-written', 'text lost');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: complete with Undo; completion saved`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.getByLabel('Complete task: Review pull request #482').check(); await page.waitForTimeout(400);
+    assert(await page.getByRole('button', { name: 'Undo' }).isVisible(), 'no Undo');
+    await axe(page, `${plat} toast`);
+    await page.getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(300);
+    assert(!(await page.getByLabel(/task: Review pull request #482/).isChecked()), 'undo failed');
+    await page.getByLabel('Complete task: Review pull request #482').check(); await page.waitForTimeout(1300);
+    await page.reload(); await page.waitForTimeout(900);
+    assert(await page.getByLabel(/task: Review pull request #482/).isChecked(), 'completion not saved');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: filters show the right tasks`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.getByRole('button', { name: 'Completed', exact: true }).first().click(); await page.waitForTimeout(300);
+    assert(await page.locator('[data-open]').count() === 2, 'Completed filter should show 2');
+    await page.getByRole('button', { name: 'Active', exact: true }).click(); await page.waitForTimeout(300);
+    assert(await page.locator('[data-open]').count() === 6, 'Active filter should show 6');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: delete asks first, Undo restores it`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await taskRow(page, 'Book dentist appointment').click(); await page.waitForTimeout(500);
+    await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(400);
+    await axe(page, `${plat} delete alert`, true);
+    await page.getByRole('button', { name: L.deleteConfirm, exact: true }).click(); await page.waitForTimeout(500);
+    assert(await taskRow(page, 'Book dentist appointment').count() === 0, 'not deleted');
+    await page.getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(400);
+    assert(await taskRow(page, 'Book dentist appointment').count() === 1, 'undo did not restore');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: menu works by keyboard; Reset demo restores the first-visit state`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.getByLabel('Complete task: Submit Q4 budget draft to Priya').check(); await page.waitForTimeout(1300);
+    await page.getByRole('button', { name: 'More options' }).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400);
+    await axe(page, `${plat} menu`, true);
+    await page.screenshot({ path: `${SHOTS}${plat}-menu.png` });
+    await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+    assert(await page.evaluate(() => document.activeElement.getAttribute('aria-label')) === 'More options', 'focus not returned to the menu button');
+    await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(300);
+    await page.getByRole(plat === 'android' ? 'menuitem' : 'button', { name: /reset demo/i }).click(); await page.waitForTimeout(400);
+    await page.getByRole('button', { name: /^reset$/i }).click(); await page.waitForTimeout(700);
+    assert(await page.locator('[data-layer="welcome"]').isVisible(), 'welcome not shown after reset');
+    await page.getByRole('button', { name: /get started/i }).click(); await page.waitForTimeout(400);
+    assert(!(await page.getByLabel(/task: Submit Q4 budget draft/).isChecked()), 'sample tasks not restored');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: switching platform goes to the other prototype`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(300);
+    await page.getByRole(plat === 'android' ? 'menuitem' : 'button', { name: plat === 'android' ? /switch to ios/i : /view android version/i }).click();
+    await page.waitForURL(`**/${L.other}/`);
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: dark theme is saved and passes axe`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    if (plat === 'ios') {
+      await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(300);
+      await page.getByRole('radio', { name: /^Dark/ }).click();
+    } else {
+      await page.getByRole('button', { name: /^Theme:/ }).click(); await page.waitForTimeout(300);
+      await page.getByRole('radio', { name: /^Dark/ }).check(); await page.waitForTimeout(200);
+      await page.getByRole('button', { name: 'Done' }).click();
+    }
+    await page.waitForTimeout(400); await page.reload(); await page.waitForTimeout(900);
+    const attr = await page.evaluate(() => document.documentElement.getAttribute('data-ios-pref') || document.documentElement.getAttribute('data-dt-pref'));
+    assert(attr === 'dark', 'dark not saved: ' + attr);
+    await axe(page, `${plat} today dark`);
+    await page.screenshot({ path: `${SHOTS}${plat}-today-dark-desktop.png` });
+    noProblems(page); await ctx.close();
+  });
+
+  for (const [w, h, label] of [[320, 568, '320 px (400% zoom equivalent)'], [390, 844, 'phone 390 px'], [844, 390, 'phone in landscape'], [640, 400, '200% zoom on a 1280 × 800 window']]) {
+    await test(`${plat}: ${label}: full screen, no horizontal scrolling, passes axe`, async () => {
+      const { ctx, page } = await newPage({ viewport: { width: w, height: h }, hasTouch: w < 600 || h < 500, isMobile: w < 600 || h < 500 });
+      await start(page, plat);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      assert(over <= 0, 'horizontal overflow ' + over + 'px');
+      const frame = await page.evaluate(() => !!document.querySelector('nav[aria-label="Prototype"]'));
+      assert(!frame, 'device frame shown at this size');
+      await axe(page, `${plat} today ${w}x${h}`);
+      await page.screenshot({ path: `${SHOTS}${plat}-today-${w}.png` });
+      noProblems(page); await ctx.close();
+    });
+  }
+
+  await test(`${plat}: text spacing override (WCAG 1.4.12) causes no horizontal overflow`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } }); await start(page, plat);
+    await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });
+    await page.waitForTimeout(300);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert(over <= 0, 'overflow ' + over);
+    await page.screenshot({ path: `${SHOTS}${plat}-text-spacing.png` });
+    await ctx.close();
+  });
+
+  await test(`${plat}: reduced motion: Tally animations do not run`, async () => {
+    const { ctx, page } = await newPage({ reducedMotion: 'reduce' });
+    await page.goto(`${BASE}/${plat}/`); await page.waitForTimeout(1500);
+    const log = await page.evaluate(() => (window.TallyMotion && window.TallyMotion.log) || []);
+    assert(log.length > 0 && log.every(e => !e.played), 'motion played: ' + JSON.stringify(log));
+    await ctx.close();
+  });
+
+  await test(`${plat}: blocked storage: app still works and says changes won’t be saved`, async () => {
+    const { ctx, page } = await newPage();
+    await page.addInitScript(() => {
+      const no = () => { throw new DOMException('blocked', 'SecurityError'); };
+      Object.defineProperty(window, 'localStorage', { get: no });
+    });
+    await page.goto(`${BASE}/${plat}/`); await page.waitForTimeout(800);
+    await page.getByRole('button', { name: /get started/i }).click(); await page.waitForTimeout(1200);
+    assert(await page.locator('[data-open]').count() > 0, 'no tasks shown');
+    assert(await page.getByText(/won’t be saved in this browser/).count() > 0, 'no notice about storage');
+    await ctx.close();
+  });
+
+  await test(`${plat}: review states (?state=empty, error) render and pass axe`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat, '?state=empty');
+    await page.waitForTimeout(900);
+    assert(await page.getByRole('heading', { name: /no tasks yet/i }).isVisible(), 'empty state missing');
+    await axe(page, `${plat} empty state`);
+    await page.goto(`${BASE}/${plat}/?state=error`); await page.waitForTimeout(1500);
+    assert(await page.getByRole('button', { name: /try again/i }).isVisible(), 'error state missing');
+    await axe(page, `${plat} error state`);
+    await ctx.close();
+  });
+}
+
+console.log('\nIOS ONLY');
+await test('ios: swipe left reveals Delete; deleting offers Undo', async () => {
+  const { ctx, page } = await newPage(); await start(page, 'ios');
+  const row = page.locator('[data-swipe]').nth(0), box = await row.boundingBox();
+  await page.mouse.move(box.x + box.width - 20, box.y + box.height / 2); await page.mouse.down();
+  for (let i = 1; i <= 10; i++) await page.mouse.move(box.x + box.width - 20 - i * 10, box.y + box.height / 2);
+  await page.mouse.up(); await page.waitForTimeout(400);
+  const del = page.locator('[data-row] > button[aria-hidden="false"]');
+  assert(await del.count() === 1, 'Delete not revealed');
+  await del.click(); await page.waitForTimeout(400);
+  assert(await page.getByRole('button', { name: 'Undo' }).isVisible(), 'no Undo after swipe delete');
+  noProblems(page); await ctx.close();
+});
+
+console.log('\nLANDING');
+await test('landing page links to both prototypes and passes axe (light and dark)', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await newPage({ colorScheme: scheme });
+    await page.goto(`${BASE}/`); await page.waitForTimeout(300);
+    assert(await page.getByRole('link', { name: /open the ios prototype/i }).getAttribute('href') === 'ios/', 'iOS link');
+    assert(await page.getByRole('link', { name: /open the android prototype/i }).getAttribute('href') === 'android/', 'Android link');
+    await axe(page, `landing ${scheme}`);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    assert(over <= 0, 'overflow');
+    noProblems(page); await ctx.close();
+  }
+});
+
+await browser.close(); server.close();
+writeFileSync(new URL('./results.json', import.meta.url), JSON.stringify({ ranAt: new Date().toISOString(), passed: results.filter(r => r.ok).length, failed, results, axe: axeFindings }, null, 2));
+console.log(`\n${results.length - failed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

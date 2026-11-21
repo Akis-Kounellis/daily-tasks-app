@@ -1,0 +1,33 @@
+name: Web prototypes
+
+# Builds the static site (web/dist) and runs the functional, responsive and accessibility tests
+# (Playwright + axe-core) on every push that touches the web prototypes.
+on:
+  push:
+    paths: ["web/**", ".github/workflows/web.yml"]
+  pull_request:
+    paths: ["web/**"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build and test
+        run: npm test
+      - name: Test summary
+        if: always()
+        run: |
+          node -e "const r=require('./tests/results.json'); console.log(r.passed+' passed, '+r.failed+' failed'); r.results.filter(x=>!x.ok).forEach(x=>console.log('FAILED: '+x.name+': '+x.error))" | tee -a $GITHUB_STEP_SUMMARY

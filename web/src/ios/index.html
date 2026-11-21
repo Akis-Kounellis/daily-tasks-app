@@ -160,13 +160,13 @@
 </helmet>
 <div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:18px;background:{{ sh.bg }};font-family:var(--ios-font)">
   <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
-    <header style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--ios-page-fg)">
+    <nav aria-label="Prototype" style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--ios-page-fg)">
       <p class="t-head" style="margin:0">Daily Tasks <span style="font-weight:400">· iOS prototype, Human Interface Guidelines</span></p>
-      <nav aria-label="Prototype versions" class="t-sub" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+      <div class="t-sub" style="display:flex;flex-wrap:wrap;gap:8px 20px">
         <a href="../android/" style="display:inline-flex;align-items:center;min-height:44px;color:var(--ios-page-link)">View Android version</a>
         <a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:var(--ios-page-link)">About the project</a>
-      </nav>
-    </header>
+      </div>
+    </nav>
   </sc-if>
 
   <div ref="{{ screenRef }}" data-ios-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ sh.w }};height:{{ sh.h }};zoom:{{ sh.scale }};border-radius:{{ sh.radius }};overflow:hidden;background:{{ sh.screenBg }};color:var(--ios-label);font-family:var(--ios-font);-webkit-font-smoothing:antialiased;box-shadow:{{ sh.shadow }}">
@@ -210,7 +210,7 @@
               <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
                 <div style="flex:none;display:flex;align-items:center;gap:12px;padding:10px 20px 2px">
                   <div style="flex:1;min-width:0"><progress class="ios-prog" max="1" value="{{ progress }}" aria-labelledby="progress-label"></progress></div>
-                  <span id="progress-label" class="t-foot" style="flex:none;color:var(--ios-label2);font-variant-numeric:tabular-nums">{{ progressLabel }}</span>
+                  <span id="progress-label" aria-hidden="true" class="t-foot" style="flex:none;color:var(--ios-label2);font-variant-numeric:tabular-nums">{{ progressLabel }}</span>
                 </div>
               </sc-if>
 
@@ -385,7 +385,7 @@
                   </div>
                 </dl>
               </main>
-              <div data-detail-toggle="true" style="flex:none;padding:12px 16px 34px;background:var(--ios-bg)">
+              <section aria-label="Task actions" data-detail-toggle="true" style="flex:none;padding:12px 16px 34px;background:var(--ios-bg)">
                 <button type="button" class="{{ cur.btnClass }}" onClick="{{ toggleCurrent }}">
                   <sc-if value="{{ cur.isOpen }}" hint-placeholder-val="{{ true }}">
                     <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
@@ -395,7 +395,7 @@
                   </sc-if>
                   <span class="t-head">{{ cur.btnLabel }}</span>
                 </button>
-              </div>
+              </section>
             </div>
           </sc-if>
         </div>
@@ -598,7 +598,7 @@
           </div>
         </sc-if>
 
-        <div onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;justify-content:center;pointer-events:none">
+        <div role="{{ toastRole }}" aria-label="{{ toastLabel }}" onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;justify-content:center;pointer-events:none">
           <sc-if value="{{ snackOpen }}" hint-placeholder-val="{{ false }}">
             <div data-toast="true" style="pointer-events:auto;max-width:100%;min-height:50px;box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 18px;border-radius:25px;background:var(--ios-glass-strong);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:.5px solid var(--ios-glass-edge);box-shadow:var(--ios-glass-shadow);animation:ios-rise 320ms var(--ios-ease)">
               <span class="t-sub" style="flex:1 1 auto;min-width:0;font-weight:500;overflow-wrap:anywhere;padding:4px 6px 4px 0">{{ snack.msg }}</span>
@@ -1314,6 +1314,7 @@ class Component extends DCLogic {
       cal: this.calVals(tk), closePicker: this.closePicker, confirmPicker: this.confirmPicker,
       dlg, closeDialog: this.closeDialog, confirmDialog: this.confirmDialog,
       snackOpen: !!s.snack, snack: s.snack ? { ...s.snack, hasAction: !!s.snack.action } : { msg: '', action: '', hasAction: false },
+      toastRole: s.snack ? 'region' : undefined, toastLabel: s.snack ? 'Notifications' : undefined,
       snackAction: this.snackAction, hideSnack: this.hideSnack, pauseSnack: this.pauseSnack, resumeSnack: this.resumeSnack,
       snackBottom: isToday ? 92 : 108
     };

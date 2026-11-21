@@ -25,7 +25,6 @@
   <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/navigation/navigation.css">
   <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/selection/selection.css">
   <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/components/inputs/inputs.css">
-  <link rel="stylesheet" href="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/styles.css">
   <script src="_ds/material-3-design-system-000db066-360b-4fdb-9935-169ae643903f/_ds_bundle.js"></script>
   <script src="tally-motion.js"></script>
   <script>
@@ -88,13 +87,13 @@
 </helmet>
 <div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:16px;background:{{ sh.bg }};font-family:var(--md-ref-typeface-plain)">
   <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
-    <header style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--md-sys-color-on-surface)">
+    <nav aria-label="Prototype" style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--md-sys-color-on-surface)">
       <p class="md-typescale-title-medium" style="margin:0">Daily Tasks <span style="color:var(--md-sys-color-on-surface-variant)">· Android prototype, Material Design 3</span></p>
-      <nav aria-label="Prototype versions" class="md-typescale-label-large" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+      <div class="md-typescale-label-large" style="display:flex;flex-wrap:wrap;gap:8px 20px">
         <a href="../ios/" style="display:inline-flex;align-items:center;min-height:48px">View iOS version</a>
         <a href="../" style="display:inline-flex;align-items:center;min-height:48px">About the project</a>
-      </nav>
-    </header>
+      </div>
+    </nav>
   </sc-if>
 
   <div ref="{{ screenRef }}" data-dt-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ sh.w }};height:{{ sh.h }};zoom:{{ sh.scale }};border-radius:{{ sh.radius }};overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:{{ sh.shadow }}">
@@ -116,12 +115,13 @@
           <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
             <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.TopAppBar" size="large" title="Today" subtitle="{{ todaySubtitle }}" leading-icon="{{ noIcon }}" actions="{{ todayActions }}" scrolled="{{ scrolledToday }}" hint-size="100%,148px"></x-import>
+              <section aria-label="Progress and filters" style="flex:none;display:flex;flex-direction:column">
               <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
                 <div data-progress="true" style="flex:none;display:flex;align-items:center;gap:12px;padding:0 16px 8px;background:{{ chipRowBg }}">
                   <div style="flex:1;min-width:0">
                     <x-import component-from-global-scope="Material3DesignSystem_000db0.LinearProgress" value="{{ progress }}" hint-size="100%,4px"></x-import>
                   </div>
-                  <span id="progress-label" class="md-typescale-label-large" style="flex:none;color:var(--md-sys-color-on-surface-variant)">{{ progressLabel }}</span>
+                  <span id="progress-label" aria-hidden="true" class="md-typescale-label-large" style="flex:none;color:var(--md-sys-color-on-surface-variant)">{{ progressLabel }}</span>
                 </div>
               </sc-if>
 
@@ -130,6 +130,7 @@
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Active" selected="{{ fActive }}" disabled="{{ notReady }}" on-click="{{ setActive }}" hint-size="auto,32px"></x-import>
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Completed" selected="{{ fCompleted }}" disabled="{{ notReady }}" on-click="{{ setCompleted }}" hint-size="auto,32px"></x-import>
               </div>
+              </section>
 
               <main aria-label="Tasks" onScroll="{{ onScrollToday }}" style="flex:1;min-height:0;overflow-y:auto;padding-bottom:104px;box-sizing:border-box">
                 <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
@@ -253,9 +254,9 @@
                   <x-import component-from-global-scope="Material3DesignSystem_000db0.ListItem" leading="Schedule" leading-type="icon" lines="{{ liLines }}" headline="Created" supporting="{{ cur.createdText }}" hint-size="100%,72px"></x-import>
                 </x-import>
               </main>
-              <div data-detail-toggle="true" style="flex:none;padding:12px 16px 28px;background:var(--md-sys-color-surface)">
+              <section aria-label="Task actions" data-detail-toggle="true" style="flex:none;padding:12px 16px 28px;background:var(--md-sys-color-surface)">
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.Button" variant="{{ cur.btnVariant }}" size="m" icon="{{ cur.btnIcon }}" on-click="{{ toggleCurrent }}" dc-props="{{ toggleProps }}" hint-size="100%,56px">{{ cur.btnLabel }}</x-import>
-              </div>
+              </section>
             </div>
           </sc-if>
         </div>
@@ -386,7 +387,7 @@
           </div>
         </sc-if>
 
-        <div onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;flex-direction:column">
+        <div role="{{ toastRole }}" aria-label="{{ toastLabel }}" onFocus="{{ pauseSnack }}" onBlur="{{ resumeSnack }}" onMouseEnter="{{ pauseSnack }}" onMouseLeave="{{ resumeSnack }}" style="position:absolute;left:16px;right:16px;bottom:{{ snackBottom }}px;z-index:60;display:flex;flex-direction:column">
           <sc-if value="{{ snackOpen }}" hint-placeholder-val="{{ false }}">
             <div style="animation:dt-rise 250ms var(--md-sys-motion-easing-emphasized-decelerate)">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.Snackbar" message="{{ snack.msg }}" action="{{ snack.action }}" on-action="{{ snackAction }}" closable="{{ true }}" on-close="{{ hideSnack }}" two-line="{{ snack.twoLine }}" hint-size="100%,48px"></x-import>
@@ -673,7 +674,8 @@ class Component extends DCLogic {
       const h = d.querySelector('.m3-dialog-headline'), b = d.querySelector('.m3-dialog-body');
       if (h) { h.id = 'dlg-h'; d.setAttribute('aria-labelledby', 'dlg-h'); }
       if (b) { b.id = 'dlg-b'; d.setAttribute('aria-describedby', 'dlg-b'); }
-      d.setAttribute('role', this.state.dialog && (this.state.dialog.kind === 'delete' || this.state.dialog.kind === 'reset') ? 'alertdialog' : 'dialog');
+      // Confirmations (delete, discard, reset) are alert dialogs; Choose theme and About are plain dialogs.
+      d.setAttribute('role', this.state.dialog && !['theme', 'about'].includes(this.state.dialog.kind) ? 'alertdialog' : 'dialog');
       if (this.state.dialog && this.state.dialog.kind === 'theme') d.removeAttribute('aria-describedby');
       const ic = d.querySelector('.m3-dialog-icon'); ic && ic.setAttribute('aria-hidden', 'true');
     });
@@ -717,6 +719,11 @@ class Component extends DCLogic {
       for (let p = li.parentElement; p && !p.classList.contains('m3-list'); p = p.parentElement) p.setAttribute('role', 'none');
     });
     root.querySelectorAll('[data-progress] .m3-linear').forEach(p => p.setAttribute('aria-labelledby', 'progress-label'));
+    // Row checkboxes: name the input directly and hide the visually-hidden label text, so it isn't read twice.
+    root.querySelectorAll('[data-check]').forEach(l => {
+      const input = l.querySelector('input'), span = l.querySelector(':scope > span:last-child');
+      if (input && span) { input.setAttribute('aria-label', span.textContent); span.setAttribute('aria-hidden', 'true'); }
+    });
     root.querySelectorAll('.m3-snackbar').forEach(s => s.removeAttribute('role'));
   }
 
@@ -1143,6 +1150,7 @@ class Component extends DCLogic {
       pickerInitial: this.fromKey(pickerKey), todayDate: now,
       dlg, closeDialog: this.closeDialog,
       snackOpen: !!s.snack, snack: s.snack || { msg: '', action: undefined, twoLine: false },
+      toastRole: s.snack ? 'region' : undefined, toastLabel: s.snack ? 'Notifications' : undefined,
       snackAction: this.snackAction, hideSnack: this.hideSnack, pauseSnack: this.pauseSnack, resumeSnack: this.resumeSnack,
       snackBottom: isToday ? 96 : 104
     };
