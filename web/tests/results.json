@@ -1,207 +1,227 @@
 {
-  "ranAt": "2026-11-21T14:50:39.772Z",
-  "passed": 40,
+  "ranAt": "2026-11-21T15:07:19.843Z",
+  "passed": 44,
   "failed": 0,
   "results": [
     {
       "name": "ios: first visit shows Welcome, loads with no errors or third-party requests",
       "ok": true,
-      "ms": 1994
+      "ms": 1957
     },
     {
       "name": "ios: create a task (validation, then success, then saved across reload)",
       "ok": true,
-      "ms": 4751
+      "ms": 4802
     },
     {
       "name": "ios: pick a future due date with the keyboard; past dates are refused",
       "ok": true,
-      "ms": 5767
+      "ms": 5898
     },
     {
       "name": "ios: open details, edit the title, saved across reload",
       "ok": true,
-      "ms": 4371
+      "ms": 4402
     },
     {
       "name": "ios: discarding unsaved edits asks first; Escape keeps editing",
       "ok": true,
-      "ms": 2755
+      "ms": 2797
     },
     {
       "name": "ios: complete with Undo; completion saved",
       "ok": true,
-      "ms": 4803
+      "ms": 4904
     },
     {
       "name": "ios: filters show the right tasks",
       "ok": true,
-      "ms": 2054
+      "ms": 2071
     },
     {
       "name": "ios: delete asks first, Undo restores it",
       "ok": true,
-      "ms": 3527
+      "ms": 3493
     },
     {
       "name": "ios: menu works by keyboard; Reset demo restores the first-visit state",
       "ok": true,
-      "ms": 5771
+      "ms": 5783
     },
     {
       "name": "ios: switching platform goes to the other prototype",
       "ok": true,
-      "ms": 1869
+      "ms": 1847
     },
     {
       "name": "ios: dark theme is saved and passes axe",
       "ok": true,
-      "ms": 3546
+      "ms": 3475
     },
     {
       "name": "ios: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1689
+      "ms": 1671
     },
     {
       "name": "ios: phone 390 px: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1669
+      "ms": 1782
     },
     {
       "name": "ios: phone in landscape: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1655
+      "ms": 1634
     },
     {
       "name": "ios: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1728
+      "ms": 1670
+    },
+    {
+      "name": "ios: 390 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
+      "ok": true,
+      "ms": 4709
+    },
+    {
+      "name": "ios: 1440 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
+      "ok": true,
+      "ms": 4709
     },
     {
       "name": "ios: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
       "ok": true,
-      "ms": 1673
+      "ms": 1651
     },
     {
       "name": "ios: reduced motion: Tally animations do not run",
       "ok": true,
-      "ms": 1654
+      "ms": 1646
     },
     {
       "name": "ios: blocked storage: app still works and says changes won’t be saved",
       "ok": true,
-      "ms": 2245
+      "ms": 2214
     },
     {
       "name": "ios: review states (?state=empty, error) render and pass axe",
       "ok": true,
-      "ms": 4283
+      "ms": 4144
     },
     {
       "name": "android: first visit shows Welcome, loads with no errors or third-party requests",
       "ok": true,
-      "ms": 2031
+      "ms": 1986
     },
     {
       "name": "android: create a task (validation, then success, then saved across reload)",
       "ok": true,
-      "ms": 5120
+      "ms": 4936
     },
     {
       "name": "android: pick a future due date with the keyboard; past dates are refused",
       "ok": true,
-      "ms": 5996
+      "ms": 5894
     },
     {
       "name": "android: open details, edit the title, saved across reload",
       "ok": true,
-      "ms": 4584
+      "ms": 4578
     },
     {
       "name": "android: discarding unsaved edits asks first; Escape keeps editing",
       "ok": true,
-      "ms": 2929
+      "ms": 2916
     },
     {
       "name": "android: complete with Undo; completion saved",
       "ok": true,
-      "ms": 4990
+      "ms": 4968
     },
     {
       "name": "android: filters show the right tasks",
       "ok": true,
-      "ms": 2205
+      "ms": 2097
     },
     {
       "name": "android: delete asks first, Undo restores it",
       "ok": true,
-      "ms": 3597
+      "ms": 3641
     },
     {
       "name": "android: menu works by keyboard; Reset demo restores the first-visit state",
       "ok": true,
-      "ms": 5827
+      "ms": 5705
     },
     {
       "name": "android: switching platform goes to the other prototype",
       "ok": true,
-      "ms": 1968
+      "ms": 1823
     },
     {
       "name": "android: dark theme is saved and passes axe",
       "ok": true,
-      "ms": 3984
+      "ms": 3872
     },
     {
       "name": "android: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1811
+      "ms": 1819
     },
     {
       "name": "android: phone 390 px: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1805
+      "ms": 1721
     },
     {
       "name": "android: phone in landscape: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1809
+      "ms": 1714
     },
     {
       "name": "android: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1698
+      "ms": 1728
+    },
+    {
+      "name": "android: 390 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
+      "ok": true,
+      "ms": 4797
+    },
+    {
+      "name": "android: 1440 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
+      "ok": true,
+      "ms": 4862
     },
     {
       "name": "android: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
       "ok": true,
-      "ms": 1747
+      "ms": 1736
     },
     {
       "name": "android: reduced motion: Tally animations do not run",
       "ok": true,
-      "ms": 1750
+      "ms": 1655
     },
     {
       "name": "android: blocked storage: app still works and says changes won’t be saved",
       "ok": true,
-      "ms": 2254
+      "ms": 2283
     },
     {
       "name": "android: review states (?state=empty, error) render and pass axe",
       "ok": true,
-      "ms": 4338
+      "ms": 4367
     },
     {
       "name": "ios: swipe left reveals Delete; deleting offers Undo",
       "ok": true,
-      "ms": 2355
+      "ms": 2328
     },
     {
       "name": "landing page links to both prototypes and passes axe (light and dark)",
       "ok": true,
-      "ms": 1231
+      "ms": 1290
     }
   ],
   "axe": [
@@ -238,12 +258,7 @@
     {
       "label": "ios toast",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 6
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios delete alert",
@@ -258,52 +273,27 @@
     {
       "label": "ios today dark",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 6
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios today 320x568",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 3
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios today 390x844",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 6
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios today 844x390",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 2
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios today 640x400",
       "violations": [],
-      "needsReview": [
-        {
-          "id": "color-contrast",
-          "n": 2
-        }
-      ]
+      "needsReview": []
     },
     {
       "label": "ios empty state",

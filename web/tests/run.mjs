@@ -242,6 +242,36 @@ for (const plat of ['ios', 'android']) {
     });
   }
 
+  for (const [w, h] of [[390, 844], [1440, 900]]) {
+    await test(`${plat}: ${w} px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)`, async () => {
+      const { ctx, page } = await newPage({ viewport: { width: w, height: h } }); await start(page, plat);
+      // Worst case: a toast is showing while the visitor tabs through the whole list.
+      await page.getByLabel('Complete task: Review pull request #482').check(); await page.waitForTimeout(300);
+      await page.evaluate(() => document.activeElement.blur());
+      const hidden = [];
+      for (let i = 0; i < 45; i++) {
+        await page.keyboard.press('Tab'); await page.waitForTimeout(60);
+        const r = await page.evaluate(() => {
+          const el = document.activeElement; if (!el || el === document.body) return null;
+          const b = el.getBoundingClientRect(), pts = [];
+          for (const fx of [.1, .5, .9]) for (const fy of [.2, .5, .8]) pts.push([b.left + b.width * fx, b.top + b.height * fy]);
+          const seen = pts.some(([x, y]) => { if (x < 0 || y < 0 || x > innerWidth || y > innerHeight) return false; const t = document.elementFromPoint(x, y); return t && (t === el || el.contains(t) || t.contains(el)); });
+          return { name: el.getAttribute('aria-label') || el.textContent.trim().slice(0, 40), seen };
+        });
+        if (r && !r.seen) hidden.push(r.name);
+      }
+      assert(!hidden.length, 'focus hidden on: ' + hidden.join(', '));
+      const small = await page.evaluate(() => [...document.querySelectorAll('button, a[href], input, [role="button"], [tabindex="0"]')].flatMap(el => {
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height || getComputedStyle(el).visibility === 'hidden' || el.closest('[aria-hidden="true"]')) return [];
+        let tw = r.width, th = r.height; const l = el.tagName === 'INPUT' && el.closest('label');
+        if (l) { const lr = l.getBoundingClientRect(); tw = Math.max(tw, lr.width); th = Math.max(th, lr.height); }
+        return tw < 24 || th < 24 ? [`${(el.getAttribute('aria-label') || el.textContent).trim().slice(0, 30)} ${tw | 0}x${th | 0}`] : [];
+      }));
+      assert(!small.length, 'targets under 24 px: ' + small.join(', '));
+      await ctx.close();
+    });
+  }
+
   await test(`${plat}: text spacing override (WCAG 1.4.12) causes no horizontal overflow`, async () => {
     const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } }); await start(page, plat);
     await page.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' });

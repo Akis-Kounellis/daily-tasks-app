@@ -29,7 +29,7 @@ async function open(page, plat, query = '', skipWelcome = true) {
   if (skipWelcome && await gs.isVisible().catch(() => false)) { await gs.click(); await wait(page, 600); }
 }
 // Blur so no focus ring is captured unless the shot is about focus.
-const shot = async (page, path) => { await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur()); await wait(page, 250); await page.screenshot({ path: OUT + path }); };
+const shot = async (page, path) => { await page.mouse.move(0, 0); await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur()); await wait(page, 250); await page.screenshot({ path: OUT + path }); };
 const fab = page => page.locator('[data-fab] button').click();
 const row = (page, t) => page.locator('[data-open]', { hasText: t });
 
@@ -38,7 +38,7 @@ async function capture(plat, name, scheme, steps, keepFocus = false) {
   const { ctx, page } = await phone(plat, scheme);
   await steps(page);
   const path = `${plat}/${name}.png`;
-  if (keepFocus) { await wait(page, 250); await page.screenshot({ path: OUT + path }); } else await shot(page, path);
+  if (keepFocus) { await page.mouse.move(0, 0); await wait(page, 250); await page.screenshot({ path: OUT + path }); } else await shot(page, path);
   captured.push(path); await ctx.close();
 }
 
@@ -57,19 +57,15 @@ for (const plat of ['ios', 'android']) {
   await capture(plat, '11-filter-completed', 'light', async p => { await open(p, plat); await p.getByRole('button', { name: 'Completed', exact: true }).first().click(); await wait(p, 500); });
   await capture(plat, '12-menu', 'light', async p => { await open(p, plat); await p.getByRole('button', { name: 'More options' }).click(); await wait(p, 600); });
   await capture(plat, '13-empty', 'light', p => open(p, plat, '?state=empty').then(() => wait(p, 1200)));
-  await capture(plat, '14-load-error', 'light', p => open(p, plat, '?state=error', false).then(() => wait(p, 1500)));
+  await capture(plat, '14-load-error', 'light', async p => { await open(p, plat); await p.goto(`${BASE}/${plat}/?state=error`); await wait(p, 1800); });
   await capture(plat, '15-all-done', 'light', async p => {
+    // Complete the tasks due today and the overdue one (the "today" set in core.js), as a visitor would.
     await open(p, plat);
-    await p.getByRole('button', { name: 'Active', exact: true }).click(); await wait(p, 400);
-    for (let i = 0; i < 12; i++) {
-      const box = p.locator('input[aria-label^="Complete task:"]:not(:checked)');
-      if (!(await box.count())) break;
-      await box.first().check(); await wait(p, 1400);
+    for (const t of ['Renew car registration', 'Submit Q4 budget draft to Priya', 'Review pull request #482']) {
+      await p.getByLabel('Complete task: ' + t).check(); await wait(p, 1500);
     }
-    await p.getByRole('button', { name: 'All', exact: true }).click(); await wait(p, 1200);
-    const close = p.getByRole('button', { name: /dismiss|close/i });
-    if (await close.count()) await close.first().click().catch(() => {});
-    await wait(p, 600);
+    await wait(p, 800);
+    await p.evaluate(() => { const m = document.querySelector('[data-layer="app"] main'); if (m) m.scrollTop = 0; }); await wait(p, 600);
   });
   await capture(plat, '16-keyboard-focus', 'light', async p => { await open(p, plat); for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); await wait(p, 120); } }, true);
   if (plat === 'ios') await capture(plat, '17-swipe-delete', 'light', async p => {

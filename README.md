@@ -1,15 +1,16 @@
 # Daily Tasks
 
-**Daily Tasks** is a small to-do app with a mascot called Tally, built natively for iPhone and Android, with the interactive design prototypes it was built from.
+**Daily Tasks** is a small to-do app with a mascot called Tally, designed for both iOS and Android. The main deliverable is a pair of interactive web prototypes (`web/`), one per platform, built for a portfolio case study. The repository also holds the original design prototypes and an exploratory native build of each app.
 
 | Folder | What it is |
 | --- | --- |
+| `web/` | **Interactive web prototypes** for iOS and Android: one static site with a shared core, routes `/ios/` and `/android/`. This is the portfolio version. See [`web/README.md`](web/README.md). |
 | `ios/` | Native iPhone app: SwiftUI, iOS 17+, Liquid Glass on iOS 26. Open `ios/DailyTasks.xcodeproj` in Xcode 26. |
 | `android/` | Native Android app: Kotlin, Jetpack Compose, Material 3, Android 8.0+, targets API 36. Open `android/` in Android Studio. |
 | `store/` | Privacy policy, App Store and Google Play listing text, store graphics and the release checklist. |
 | `prototype/` | The design prototypes (Material 3 and iOS) the apps are built from. |
 
-Every push to `main` builds and checks both apps on GitHub Actions (iOS build, Android tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. To publish, follow [`store/release-checklist.md`](store/release-checklist.md).
+Every push to `main` builds and checks both apps on GitHub Actions (iOS build, Android tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
 
 ## The prototypes
 
@@ -95,6 +96,8 @@ Target: WCAG 2.2 AA.
 - **Still to test:** VoiceOver and TalkBack on real devices, landscape, the largest Dynamic Type and font sizes, text spacing.
 
 WCAG conformance applies to the shipped product, so the native iOS and Android builds need their own audit.
+
+The notes above cover the design prototypes in `prototype/`. For the web prototypes in `web/`, including landscape and text spacing, see [`web/docs/accessibility-report.md`](web/docs/accessibility-report.md).
 
 ## Native apps
 

@@ -34,7 +34,9 @@ web/
 │   └── site/                landing page
 ├── build.mjs                assembles dist/ (no dependencies)
 ├── serve.mjs                local preview server (no dependencies)
-└── tests/run.mjs            functional, responsive and accessibility tests (Playwright + axe-core)
+├── tests/run.mjs            functional, responsive and accessibility tests (Playwright + axe-core)
+├── tools/capture.mjs        portfolio screenshots from the real prototypes
+└── docs/                    testing checklist, accessibility report, design comparison, portfolio assets, case study
 ```
 
 **What is shared (`core.js`)**: the task model; date logic (due-date buckets, relative labels); the sorting and grouping into Overdue, Today, Upcoming, No date and Completed; row subtitles; the All done rule; form validation (title required, no past dates except a task's existing date); `localStorage` persistence with schema versioning, recovery from unreadable data and an in-memory fallback when storage is blocked; the sample tasks; and Reset demo.
@@ -66,7 +68,18 @@ npx playwright install chromium   # first time only
 npm test                          # builds, then runs tests/run.mjs
 ```
 
-The suite covers creating, editing, completing (with Undo), filtering, dating, deleting (with Undo) and resetting on both platforms; saving across reloads; keyboard use of menus, dialogs and date pickers; focus management; responsive layouts at 320, 390 and 1440 px and at 200% zoom; text spacing; reduced motion; blocked storage; and axe-core accessibility checks in light and dark. Results are written to `tests/results.json` and screenshots to `tests/screens/`. GitHub Actions runs it on every push (`.github/workflows/web.yml`).
+The suite covers creating, editing, completing (with Undo), filtering, dating, deleting (with Undo) and resetting on both platforms; saving across reloads; keyboard use of menus, dialogs and date pickers; focus management; responsive layouts at 320, 390 and 1440 px, phone landscape and 200% zoom; focus never hidden behind floating controls (WCAG 2.4.11); target size (WCAG 2.5.8); text spacing; reduced motion; blocked storage; and axe-core accessibility checks in light and dark. Results are written to `tests/results.json` and screenshots to `tests/screens/`. GitHub Actions runs it on every push (`.github/workflows/web.yml`).
+
+### Documentation
+
+| File | What it is |
+| --- | --- |
+| [`docs/testing-checklist.md`](docs/testing-checklist.md) | Functional testing checklist, marking which checks are automated |
+| [`docs/accessibility-report.md`](docs/accessibility-report.md) | What was tested, issues found and fixed, remaining limitations |
+| [`docs/design-comparison.md`](docs/design-comparison.md) | iOS and Android differences and the reasons for them |
+| [`docs/portfolio-assets.md`](docs/portfolio-assets.md) | Screenshots and assets for the case study |
+| [`docs/case-study.md`](docs/case-study.md) | Case study draft |
+| [`docs/screens/`](docs/screens/) | Screenshots captured from the prototypes (`node tools/capture.mjs`) |
 
 ### Review states
 

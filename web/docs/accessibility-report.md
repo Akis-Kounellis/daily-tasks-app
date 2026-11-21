@@ -1,0 +1,165 @@
+# Accessibility testing report
+
+**Product:** Daily Tasks web prototypes (`/ios/` and `/android/`) and the landing page
+**Target:** WCAG 2.2 Level AA
+**Report date:** 21 November 2026
+**Build tested:** `web/dist` built from this repository (`node build.mjs`)
+
+## Summary
+
+The prototypes were tested on 21 November 2026 with automated checks, scripted keyboard and layout tests, and targeted manual measurements in Chromium. All automated and scripted checks pass, and every issue they found has been fixed.
+
+They have **not** been tested with a screen reader on a real device, on real phones, or in Safari and Firefox. **This report does not claim WCAG 2.2 AA conformance.** It records what was checked and what is still needed before such a claim could be made (see [Remaining limitations](#remaining-limitations)).
+
+## 1. What was tested
+
+### Tools and environment
+
+| Item | Version or setting |
+| --- | --- |
+| Browser engine | Chromium (Playwright 1.63.0, headless) on Linux |
+| Rules engine | axe-core 4.10.2, rule tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa` and `best-practice` |
+| Test runner | `web/tests/run.mjs` (run with `npm test`; also runs on GitHub Actions on every push) |
+| Raw results | `web/tests/results.json` (every test, every axe run, and every item axe could not decide) |
+
+### Automated rule checks (axe-core)
+
+32 axe runs cover each meaningful screen and state, on both platforms and the landing page:
+
+- Welcome; Today (light and dark); new task with a validation error; date picker; task details
+- Discard confirmation; delete confirmation; Undo toast; More options menu
+- Empty state; load error
+- Today at 320 × 568, 390 × 844, 844 × 390 (phone landscape) and 640 × 400 (a 1280 × 800 window at 200% zoom)
+- The landing page in light and dark
+
+**Result: 0 violations** (final run: 44 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
+
+While a modal dialog or menu is open, three best-practice rules are switched off for that run: `landmark-one-main`, `page-has-heading-one` and `region`. In that state the page behind is intentionally inert, so those rules can't apply. All WCAG rules still run.
+
+### Scripted keyboard, focus and behaviour tests
+
+These run in the same suite and pass on both platforms:
+
+| Check | WCAG |
+| --- | --- |
+| Validation errors: the message appears, focus moves to the field, the field is marked invalid and described by the message | 3.3.1, 3.3.3, 4.1.2 |
+| Date picker by keyboard: arrows move the day, Enter selects, OK or Done confirms; past dates are refused with a message | 2.1.1, 3.3.1 |
+| Opening a task moves focus to its heading; closing dialogs returns focus to the control that opened them | 2.4.3 |
+| Discard and delete use confirmation dialogs (`alertdialog`); Escape keeps editing | 3.3.4 (applied as good practice) |
+| The More options menu opens with Enter, moves with arrow keys and closes with Escape, returning focus | 2.1.1, 2.1.2, 4.1.2 |
+| Tabbing through the whole Today view, with an Undo toast showing, at 390 px and 1440 px: no focused control is ever completely hidden | 2.4.11 |
+| Every button, link, checkbox and focusable control is at least 24 × 24 CSS px | 2.5.8 |
+| No horizontal scrolling at 320 px, at 390 px, in phone landscape, or at 200% zoom on a laptop window | 1.4.4, 1.4.10 |
+| WCAG text-spacing override (line height 1.5, letter spacing 0.12em, word spacing 0.16em, paragraph spacing 2em): no overflow | 1.4.12 |
+| `prefers-reduced-motion: reduce`: Tally's animations don't run | 2.3.3 (applied as good practice) |
+| Dark theme is saved and passes the same checks | 1.4.3, 1.4.11 |
+| Swipe-to-delete (iOS) has a non-gesture alternative (Delete on the details page) | 2.5.1, 2.5.7 |
+| With browser storage blocked, the app still works and says changes won't be saved | 4.1.3 (status message) |
+
+### Manual review
+
+- **Accessibility tree:** the Chromium accessibility tree of each main screen was read to check names, roles, states, heading levels and landmarks. This found three issues that axe did not flag (see section 3).
+- **Contrast for items axe could not compute:** measured from the computed colours, and from rendered pixels where backgrounds are translucent (section 2).
+- **Visual review** of every portfolio screenshot (`docs/screens/`) at 2x.
+
+## 2. Items axe could not decide, checked by hand
+
+| Item | Why axe could not decide | Measured | Result |
+| --- | --- | --- | --- |
+| iOS swipe Delete button (white on red), light and dark | Hidden behind the row until swiped | 5.38:1 | Pass |
+| iOS Discard alert: message, Keep Editing, Discard | Alert sits on a translucent material | Message 19.47:1 light, 14.52:1 dark. Keep Editing 16.25 / 10.00. Discard 5.74 / 4.98 | Pass |
+| iOS section count (e.g. "2") | Overlapped by another element | 4.69:1 light, 9.50:1 dark | Pass |
+| Android section header and count badge | Pseudo-element state layer | Header 16.31:1 light, 14.37:1 dark. Badge 7.16 / 7.22 | Pass |
+| Android Create button | Pseudo-element state layer | 6.22:1 light, 10.04:1 dark | Pass |
+| Android title error text | Pseudo-element state layer | 5.81:1 light, 10.07:1 dark | Pass |
+| Android task notes on details | Partly overlapped by the bottom action bar | 8.86:1 light, 10.85:1 dark | Pass |
+| Android "bypass" (skip link) in date picker and menu | Only while a modal is open; the page behind is inert, so there is nothing to bypass | n/a | Not applicable in that state; passes otherwise |
+
+The iOS secondary colours use Apple's Increase Contrast values where the default system values fall under 4.5:1. That decision was made during the earlier design review and is unchanged.
+
+## 3. Issues found and fixed
+
+### During this phase (web prototypes)
+
+| # | Issue | Found by | Fix |
+| --- | --- | --- | --- |
+| 1 | The page header and the app header both formed `banner` landmarks, and the header text sat outside any landmark | axe (`landmark-no-duplicate-banner`, `region`) | The page header is now a `nav` labelled "Prototype" |
+| 2 | Android progress bar and filter chips sat outside any landmark | axe (`region`) | Wrapped in a section labelled "Progress and filters" |
+| 3 | The Undo toast sat outside any landmark | axe (`region`) | The toast becomes a labelled region only while it is shown |
+| 4 | The Android discard confirmation was a plain `dialog` | Manual tree review | Now an `alertdialog`, consistent with delete and reset |
+| 5 | Android checkbox names were read twice (input label plus visible text) | Manual tree review | The input carries the name; the duplicate visible text is hidden from assistive technology |
+| 6 | The "2 of 8 done" text was read twice next to the progress bar, which already announces it | Manual tree review | The visible text is hidden from assistive technology |
+| 7 | The details page's Mark as Complete button sat outside any landmark | Manual tree review | Wrapped in a section labelled "Task actions" |
+| 8 | Android at phone width: with the Undo snackbar showing, tabbing to the last section header could leave it completely hidden behind the snackbar and the add button | New WCAG 2.4.11 test | The list now reserves scroll space at the bottom (as the iOS list already did), so focused items scroll clear of floating controls |
+| 9 | Android stylesheets returned 404 errors after self-hosting (a duplicate stylesheet link) | Test suite (network errors) | Removed the duplicate link |
+
+A visual defect was also found during the screenshot review and fixed: a thin red edge showed at the rounded corners of iOS list groups, from the hidden swipe Delete button. The button now stays hidden until a row is swiped.
+
+### Earlier, during the design prototype work (recorded in the repository history)
+
+- Accessible names, roles and states added where the Material 3 design-system components didn't expose them: text-field labels, descriptions and invalid state; dialog labels; the top app bar heading; list semantics.
+- The Material date picker grid exposed `role="grid"` without rows or cells, and `aria-selected` on plain buttons. It now uses a listbox with options, full date names, one roving tab stop, today marked with `aria-current`, and month changes announced.
+- A non-functional month/year button in the design-system date picker was removed from the tab order.
+- Everything behind the top layer is made `inert`, so focus can't leave an open dialog, sheet or menu.
+- iOS colours use the Increase Contrast values where defaults fail 4.5:1.
+
+## 4. WCAG 2.2 AA criteria: coverage
+
+"Tested" means checked by the automated suite or by hand as described above. "Not tested" means no evidence yet.
+
+| Criterion | Status |
+| --- | --- |
+| 1.1.1 Non-text content | Tested (axe and tree review: Tally is hidden where it's decorative, icon-only buttons have names) |
+| 1.3.1 Info and relationships | Tested (axe, manual tree review) |
+| 1.3.2 Meaningful sequence, 1.3.3 Sensory characteristics | Tested by manual review |
+| 1.3.4 Orientation | Tested (portrait and landscape) |
+| 1.3.5 Identify input purpose | Not applicable (no personal-data fields) |
+| 1.4.1 Use of colour | Tested by manual review (overdue tasks also say "Overdue" or "Due 2 days ago") |
+| 1.4.3 Contrast (minimum), 1.4.11 Non-text contrast | Tested (axe plus the manual measurements above), light and dark |
+| 1.4.4 Resize text, 1.4.10 Reflow | Tested at 200% zoom, 320 px and landscape, Chromium only |
+| 1.4.12 Text spacing | Tested |
+| 1.4.13 Content on hover or focus | Not applicable (no tooltips or hover content) |
+| 2.1.1 Keyboard, 2.1.2 No keyboard trap | Tested (scripted flows) |
+| 2.1.4 Character key shortcuts | Not applicable (none) |
+| 2.2.1 Timing adjustable | Tested by review. A toast with Undo stays 10 seconds (4 seconds without an action) and pauses while it has keyboard focus or the pointer is over it. Undo is a shortcut: every action can also be reversed by hand |
+| 2.3.1 Three flashes | Tested by review (no flashing content) |
+| 2.4.1 Bypass blocks | Tested (landmarks) |
+| 2.4.2 Page titled | Tested |
+| 2.4.3 Focus order | Tested |
+| 2.4.6 Headings and labels | Tested |
+| 2.4.7 Focus visible | Tested in screenshots and by hand |
+| 2.4.11 Focus not obscured (minimum) | Tested (new scripted test) |
+| 2.5.1 Pointer gestures, 2.5.7 Dragging movements | Tested (swipe has a single-pointer alternative) |
+| 2.5.2 Pointer cancellation, 2.5.3 Label in name | Tested by review |
+| 2.5.8 Target size (minimum) | Tested (new scripted test) |
+| 3.1.1 Language of page | Tested (axe) |
+| 3.2.1 On focus, 3.2.2 On input | Tested by review |
+| 3.2.6 Consistent help | Not applicable (no help mechanism) |
+| 3.3.1 Error identification, 3.3.2 Labels, 3.3.3 Error suggestion | Tested |
+| 3.3.7 Redundant entry, 3.3.8 Accessible authentication | Not applicable |
+| 4.1.2 Name, role, value | Tested (axe, manual tree review) |
+| 4.1.3 Status messages | Tested in the tree (polite live region for confirmations, filter results and storage notices); not yet heard through a screen reader |
+
+## Remaining limitations
+
+These are known gaps. Each needs a person, a real device, or both.
+
+1. **No screen-reader testing.** VoiceOver (iOS Safari, macOS Safari), TalkBack (Android Chrome) and NVDA or JAWS (Windows) have not been used. Announcements were checked in the accessibility tree, not heard.
+2. **Chromium only.** Safari and Firefox were not tested. Safari matters most for the iOS prototype.
+3. **No real devices.** Touch behaviour, safe areas, the on-screen keyboard and the swipe gesture were tested only in emulation.
+4. **Operating-system text size.** iOS Dynamic Type and Android font scale don't apply to web pages the way they do to native apps. Browser zoom and text spacing were tested; large system font settings in mobile browsers were not.
+5. **Windows High Contrast / forced colours** was not tested.
+6. **Dates only.** Tasks have a due date but no due time, so there is no time picker to test.
+7. **The device frame on desktop** includes a decorative status bar and home indicator. They are hidden from assistive technology and are not part of the app.
+8. **No testing with disabled users.** No usability sessions were run.
+
+## How to reproduce
+
+```bash
+cd web
+npm ci
+npx playwright install chromium
+npm test
+```
+
+Results are written to `tests/results.json`. The suite also runs on GitHub Actions on every push that changes `web/`.
