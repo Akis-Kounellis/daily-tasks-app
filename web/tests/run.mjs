@@ -372,6 +372,56 @@ await test('ios: swipe shows the Delete label only when the whole word fits', as
   await ctx.close();
 });
 
+for (const rm of ['no-preference', 'reduce']) {
+  await test(`ios: full swipe snaps the red action across the row and back (reduced motion: ${rm})`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: rm }); await start(page, 'ios');
+    const T = (await page.locator('[data-swipe]').nth(1).locator('.t-body').first().textContent()).trim();
+    const st = () => page.evaluate(t => {
+      const r = [...document.querySelectorAll('[data-swipe]')].find(x => x.textContent.includes(t)); if (!r) return { gone: true };
+      const li = r.parentElement, b = li.querySelector(':scope > button'), lab = b.querySelector('[data-del-label]'), lr = li.getBoundingClientRect();
+      return { w: Math.round(lr.width), tx: Math.round(r.getBoundingClientRect().left - lr.left), actionW: Math.round(b.getBoundingClientRect().width), full: b.hasAttribute('data-full'),
+        labelLeft: Math.round(lab.getBoundingClientRect().left - lr.left), labelOp: Number(getComputedStyle(lab).opacity), open: b.getAttribute('aria-hidden') === 'false' };
+    }, T);
+    const box = await page.locator('[data-swipe]').nth(1).boundingBox(), y = box.y + box.height / 2, x = box.x + box.width - 20;
+    const to = async (d, from = x) => { for (let i = 1; i <= 6; i++) await page.mouse.move(from - d * i / 6, y); };
+    await page.mouse.move(x, y); await page.mouse.down(); await to(box.width * 0.7); await page.waitForTimeout(rm === 'reduce' ? 40 : 300);
+    let s = await st();
+    assert(s.full && s.tx === -s.w && s.actionW === s.w, 'past the threshold the action should fill the row: ' + JSON.stringify(s));
+    assert(s.labelLeft <= 30 && s.labelOp > 0.9, 'label should sit at the leading end: ' + JSON.stringify(s));
+    await to(box.width * 0.4); await page.waitForTimeout(rm === 'reduce' ? 40 : 300);
+    s = await st(); const back = Math.round(box.width * 0.4);
+    assert(!s.full && Math.abs(s.tx + back) <= 2 && Math.abs(s.actionW - back) <= 2, 'moving back should cancel the full state: ' + JSON.stringify(s));
+    await page.mouse.up(); await page.waitForTimeout(500);
+    s = await st(); assert(!s.gone && s.open && s.tx === -88, 'release below the threshold should open, not delete: ' + JSON.stringify(s));
+    await page.mouse.move(x - 100, y); await page.mouse.down(); await to(box.width * 0.6, x - 100); await page.waitForTimeout(300); await page.mouse.up(); await page.waitForTimeout(500);
+    s = await st(); assert(s.gone, 'release past the threshold should delete');
+    await page.getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(500);
+    s = await st(); assert(!s.gone && s.tx === 0 && !s.open && s.actionW === 88 && !s.full, 'Undo should restore the row at rest: ' + JSON.stringify(s));
+    noProblems(page); await ctx.close();
+  });
+}
+await test('ios: an open swipe closes on scroll and on taps outside its row, without blocking other controls', async () => {
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await start(page, 'ios');
+  const row = page.locator('[data-swipe]').nth(1);
+  const openRow = async () => { const b = await row.boundingBox(), y = b.y + b.height / 2, x = b.x + b.width - 20; await page.mouse.move(x, y); await page.mouse.down(); for (let i = 1; i <= 8; i++) await page.mouse.move(x - 15 * i, y); await page.mouse.up(); await page.waitForTimeout(450); };
+  const isOpen = () => page.locator('[data-row] > button[aria-hidden="false"]').count().then(n => n === 1);
+  await openRow(); assert(await isOpen(), 'row did not open');
+  await page.evaluate(() => { document.querySelector('main').scrollTop += 60; }); await page.waitForTimeout(300);
+  assert(!(await isOpen()), 'scrolling the list should close the open row');
+  await page.evaluate(() => { document.querySelector('main').scrollTop = 0; }); await page.waitForTimeout(300);
+  await openRow(); await page.getByRole('heading', { name: 'Today', level: 1 }).click(); await page.waitForTimeout(400);
+  assert(!(await isOpen()), 'a tap outside the rows should close the open row');
+  await openRow(); await page.locator('[data-open]').nth(3).click(); await page.waitForTimeout(500);
+  assert(!(await isOpen()), 'a tap on another row should close the open row');
+  assert(!(await page.locator('[data-detail-heading]').isVisible()), 'that tap should only close the row, not open details');
+  await openRow(); await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+  assert(!(await isOpen()) && await page.locator('[data-layer="sheet"] #in-title').isVisible(), 'New Task should still open while closing the row');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  await page.locator('[data-open]').nth(3).click(); await page.waitForTimeout(600);
+  assert(await page.locator('[data-detail-heading]').isVisible(), 'with no open row, a tap opens details as usual');
+  noProblems(page); await ctx.close();
+});
+
 console.log('\nVISUAL REGRESSIONS');
 for (const plat of ['ios', 'android']) {
   await test(`${plat}: full-screen layouts keep top controls at least 8 px from the screen edge`, async () => {

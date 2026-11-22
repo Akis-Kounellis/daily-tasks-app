@@ -65,6 +65,12 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 6.5 | iOS only: drag a row slowly left, then well past the Delete button, and hold | The red area grows with the drag; "Delete" appears only once the whole word fits, never cut off; no gap, no grey highlight | Yes |
 | 6.6 | iOS only: drag back and release, or swipe right on an open row | The row returns to rest | Yes |
 | 6.7 | iOS only: full swipe to delete, then Undo | The task returns in place, not shifted | Yes |
+| 6.8 | iOS only: drag a row past about 60% of its width and hold | The red area quickly expands across the whole row and "Delete" moves to the left end | Yes |
+| 6.9 | iOS only: from 6.8, drag back towards the right and release | The row returns to the finger; releasing opens or closes it, nothing is deleted | Yes |
+| 6.10 | iOS only: open a row, then scroll the list | The row closes; scrolling works normally | Yes |
+| 6.11 | iOS only: open a row, then tap another row | The open row closes; the tapped row does not open | Yes |
+| 6.12 | iOS only: open a row, then tap New Task or a filter | The row closes and the control works in the same tap | Yes (New Task) |
+| 6.13 | iOS only: repeat 6.8 and 6.9 with Reduce Motion on | Same states, without the animation | Yes |
 
 ## 7. Menu, theme, reset and platform switch
 

@@ -32,7 +32,7 @@ They have **not** been tested with a screen reader on a real device, on real pho
 - Today at 320 × 568, 390 × 844, 844 × 390 (phone landscape) and 640 × 400 (a 1280 × 800 window at 200% zoom)
 - The landing page in light and dark
 
-**Result: 0 violations** (final run, 22 November: 52 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
+**Result: 0 violations** (final run, 22 November: 56 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
 
 While a modal dialog or menu is open, three best-practice rules are switched off for that run: `landmark-one-main`, `page-has-heading-one` and `region`. In that state the page behind is intentionally inert, so those rules can't apply. All WCAG rules still run.
 
@@ -114,6 +114,48 @@ Before-and-after evidence is in `docs/screens/qa/`: both builds (commit 959baad 
 A regression found during this pass was also fixed before release: after a full-swipe delete, Undo brought the row back shifted 300 px, because the reused row element kept its drag position.
 
 Checked and not changed: the iOS new-task sheet uses the full-height (large) detent; the empty area below the form is where the keyboard sits on a phone. The Android bottom sheet scrolls when the keyboard leaves too little room, so its actions stay reachable. The details screen content scrolls clear of the bottom button at every size tested.
+
+### iOS swipe fidelity refinements (22 November)
+
+A comparison with Apple's documentation for list swipe actions led to two targeted changes. Both have regression tests, and both were checked in light, dark and reduced motion at 390 px.
+
+| # | Change | Before | Now |
+| --- | --- | --- | --- |
+| 17 | Full-swipe feedback | Past the delete point, nothing showed that releasing would delete | Past 60% of the row width, the red action expands across the whole row and "Delete" moves to the leading edge. Moving back below 60% returns the row to the finger and cancels the full swipe; releasing there opens or closes the row as usual. Releasing while full deletes, with Undo |
+| 18 | Automatic dismissal | An open row stayed open until it was swiped back or the row was tapped | An open row also closes when the list scrolls, or on a tap anywhere outside it. A tap on another row only closes the open one (it doesn't also open details or tick a box). A tap on any other control closes the row and the control still works. Swiping right still closes it |
+
+Accessibility checks for these changes:
+
+- **2.5.2 Pointer cancellation:** a full swipe deletes only on release, and moving back before release cancels it.
+- **2.5.1 / 2.5.7:** unchanged. Swiping stays optional; Delete on the details page is the single-pointer and keyboard alternative.
+- **Contrast:** the expanded action uses the same white on red (5.38:1) in light and dark.
+- **Reduced motion:** the 200 ms expansion and the label fade are instant; the states are the same.
+- axe reports 0 violations with a row open, in light and dark.
+
+Evidence: `docs/screens/qa/8-ios-swipe-fidelity.png`, rendered with the fixed date (21 November 2026). It shows each state (held below the threshold, full swipe, cancelled back, open, dismissed) in light, dark and reduced motion.
+
+#### Which swipe behaviours follow iOS, and which are web choices
+
+The values marked "Implementation decision" were chosen for this web prototype. They are not Apple HIG specifications: Apple does not publish thresholds, distances or timings for swipe actions.
+
+| Behaviour | Basis |
+| --- | --- |
+| Delete sits on the trailing edge, revealed by swiping left | Documented by Apple: trailing edge is the SwiftUI `swipeActions` default |
+| Delete is red | Documented: the destructive button role is shown in red |
+| A full swipe performs the action | Documented: `allowsFullSwipe` is on by default and runs the first action |
+| The row is removed at once (no confirmation dialog) | Documented: `onDelete` removes the row immediately |
+| A text label "Delete" | Documented: Apple's own example uses a Delete label |
+| The action expands across the row when a full swipe will happen | Common iOS behaviour (Mail, Messages); not specified in Apple's documentation |
+| An open row closes on scroll or on a tap elsewhere | Common iOS behaviour in system lists; not specified in Apple's documentation |
+| A tap on another row only closes the open one | Common iOS behaviour; not specified |
+| Swipe starts after 8 px of horizontal movement | Implementation decision, not an Apple specification |
+| Releasing past 44 px opens the row; 88 px open width | Implementation decision (half and full width of the action), not an Apple specification |
+| Full swipe at 60% of the row width | Implementation decision, not an Apple specification |
+| The label appears only once "Delete" fits (76 px), fading over 150 ms | Implementation decision, from the earlier label refinement |
+| The 200 ms expansion into and out of the full state | Implementation decision. It is visual confirmation that releasing will delete. It is not an equivalent of the haptic feedback native iOS gives at that point, which a web page can't reliably produce |
+| Undo after deleting | Implementation decision. Native `onDelete` has no Undo; the prototype keeps one because a swipe can delete by accident |
+| Delete on the details page as the accessible alternative | Implementation decision. Native iOS exposes swipe actions to VoiceOver through the actions rotor, which a web page can't replicate |
+| Circular, separated action buttons (reported for iOS 26) | Not adopted. Only an unconfirmed forum report describes it, and Apple's documentation doesn't show it |
 
 ### Earlier, during the design prototype work (recorded in the repository history)
 

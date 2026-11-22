@@ -116,6 +116,7 @@
     [data-row][data-del-hidden="false"] > button,[data-row][data-dragging] > button{visibility:visible;transition:none}
     [data-row] > button > [data-del-label]{opacity:1;transition:opacity 150ms linear}
     [data-row][data-dragging] > button:not([data-label-fits]) > [data-del-label],[data-row] > button[data-settling] > [data-del-label]{opacity:0}
+    [data-row] > button[data-full]{text-align:left;padding-left:24px}
     /* Inset grouped list */
     .grp{list-style:none;margin:0;padding:0;background:var(--ios-cell);border-radius:24px;overflow:hidden}
     .grp > *{position:relative}
@@ -725,6 +726,13 @@ class Component extends DCLogic {
     this.mq.addEventListener('change', this.onMq);
     this.onDocKey = e => { const t = e.target, d = t && t.ownerDocument; if (d && (t === d.body || t === d.documentElement)) this.onKeyDown(e); };
     document.addEventListener('keydown', this.onDocKey);
+    this.onDocPointer = e => {
+      const id = this.state.swipeOpen; if (!id) return;
+      const row = this.q('[data-row="' + id + '"]'); if (row && row.contains(e.target)) return;
+      if (e.target.closest && e.target.closest('[data-row]')) this.closedByTapAt = Date.now();
+      this.setState({ swipeOpen: null });
+    };
+    document.addEventListener('pointerdown', this.onDocPointer, true);
     this.applyLayers();
     this.applyTheme();
     this.syncTally();
@@ -736,6 +744,7 @@ class Component extends DCLogic {
     this.mq && this.mq.removeEventListener('change', this.onMq);
     this.onStorage && window.removeEventListener('storage', this.onStorage);
     this.onDocKey && document.removeEventListener('keydown', this.onDocKey);
+    this.onDocPointer && document.removeEventListener('pointerdown', this.onDocPointer, true);
     this.offExternal && this.offExternal();
     window.removeEventListener('resize', this.onResize);
   }
@@ -1073,7 +1082,8 @@ class Component extends DCLogic {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (this.state.swipeOpen && this.state.swipeOpen !== id) this.setState({ swipeOpen: null });
     const ACTION_W = 88, el = e.currentTarget, action = el.parentElement.querySelector(':scope > button'), label = action && action.querySelector('[data-del-label]'), sx = e.clientX, sy = e.clientY, base = this.state.swipeOpen === id ? -ACTION_W : 0;
-    let dx = base, active = false;
+    const FULL = 0.6;            // past 60% of the row width, releasing deletes
+    let dx = base, active = false, full = false, easeUntil = 0;
     if (action) { clearTimeout(this.settleTimer); delete action.dataset.settling; }
     const done = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
     const move = ev => {
@@ -1084,9 +1094,14 @@ class Component extends DCLogic {
         else return;
       }
       dx = Math.min(0, Math.max(base + mx, -el.offsetWidth));
-      el.style.transition = 'none'; el.style.transform = 'translateX(' + dx + 'px)'; el.parentElement.dataset.dragging = '';
+      // Crossing the full-swipe point snaps the red action across the whole row (and back), so it's clear
+      // that releasing will delete. Only that snap animates; reduced motion makes it instant.
+      const nowFull = -dx >= el.offsetWidth * FULL;
+      if (nowFull !== full) { full = nowFull; easeUntil = Date.now() + 200; if (action) { if (full) action.dataset.full = ''; else delete action.dataset.full; } }
+      const snapping = Date.now() < easeUntil, pos = full ? -el.offsetWidth : dx;
+      el.style.transition = snapping ? 'transform 200ms var(--ios-ease)' : 'none'; el.style.transform = 'translateX(' + pos + 'px)'; el.parentElement.dataset.dragging = '';
       if (action) {
-        const shown = Math.max(0, -dx); action.style.transition = 'none'; action.style.width = shown + 'px';
+        const shown = Math.max(0, -pos); action.style.transition = snapping ? 'width 200ms var(--ios-ease)' : 'none'; action.style.width = shown + 'px';
         if (label && shown >= label.offsetWidth + 24) action.dataset.labelFits = ''; else delete action.dataset.labelFits;
       }
     };
@@ -1101,7 +1116,8 @@ class Component extends DCLogic {
         }
         action.style.transition = 'width 300ms var(--ios-ease)'; action.style.width = ACTION_W + 'px'; delete action.dataset.labelFits;
       }
-      if (dx < -el.offsetWidth * 0.6) {
+      if (action) delete action.dataset.full;
+      if (full) {
         // The list may reuse this element (for Undo or the next task), so leave it at rest before removing the task.
         el.style.transition = 'none'; el.style.transform = 'translateX(0px)';
         if (action) { action.style.transition = 'none'; action.style.width = ACTION_W + 'px'; delete action.dataset.labelFits; }
@@ -1115,7 +1131,7 @@ class Component extends DCLogic {
     el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   }
   // A drag ends with a click on whatever was under the finger; ignore it.
-  justSwiped() { return this.swipedAt && Date.now() - this.swipedAt < 350; }
+  justSwiped() { return (this.swipedAt && Date.now() - this.swipedAt < 350) || (this.closedByTapAt && Date.now() - this.closedByTapAt < 600); }
 
   // Delete with Undo (shared by the alert and the swipe action).
   deleteTask(id, focusTarget) {
@@ -1316,7 +1332,7 @@ class Component extends DCLogic {
         { label: 'Light', desc: '', hasDesc: false, on: s.themePref === 'light', checked: s.themePref === 'light' ? 'true' : 'false', tab: s.themePref === 'light' ? 0 : -1, pick: pick('light') },
         { label: 'Dark', desc: '', hasDesc: false, on: s.themePref === 'dark', checked: s.themePref === 'dark' ? 'true' : 'false', tab: s.themePref === 'dark' ? 0 : -1, pick: pick('dark') }
       ],
-      onScrollToday: e => { const v = e.currentTarget.scrollTop > 40; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onScrollToday: e => { const v = e.currentTarget.scrollTop > 40; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); if (this.state.swipeOpen) this.setState({ swipeOpen: null }); },
       onScrollDetail: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledDetail) this.setState({ scrolledDetail: v }); },
       isReady, notReady: !isReady, isLoading: s.loadState === 'loading',
       progress: total ? completed.length / total : 0,
