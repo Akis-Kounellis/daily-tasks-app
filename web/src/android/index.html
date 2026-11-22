@@ -110,6 +110,7 @@
     <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
     <div aria-hidden="true" class="md-typescale-label-large" style="position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;background:{{ statusBg }};color:var(--md-sys-color-on-surface);z-index:1">
       <span>9:30</span>
+      <span style="position:absolute;top:13px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000"></span>
       <span style="display:flex;align-items:center;gap:4px">
         <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
         <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
@@ -659,12 +660,13 @@ class Component extends DCLogic {
     e.preventDefault();
     const panel = e.currentTarget, layer = panel.closest('[data-layer="sheet"]'), scrim = layer && layer.querySelector('.m3-scrim');
     const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!panel.closest('[data-reduce-motion="true"]');
-    const sy = e.clientY, H = panel.offsetHeight, trail = [{ y: sy, t: performance.now() }]; let dy = 0;
+    // z: the desktop device frame scales the screen with CSS zoom; pointer distances are divided by it so the sheet tracks the pointer 1:1.
+    const sy = e.clientY, H = panel.offsetHeight, z = panel.getBoundingClientRect().height / H || 1, trail = [{ y: sy, t: performance.now() }]; let dy = 0;
     try { handle.setPointerCapture(e.pointerId); } catch (err) {}
     panel.style.animation = 'none'; layer.dataset.dragging = '';
     const move = ev => {
       const t = performance.now(); trail.push({ y: ev.clientY, t }); while (trail.length > 2 && t - trail[0].t > 100) trail.shift();
-      dy = Math.max(0, ev.clientY - sy);
+      dy = Math.max(0, (ev.clientY - sy) / z);
       panel.style.transition = 'none'; panel.style.transform = dy ? 'translateY(' + dy + 'px)' : '';
       if (scrim) { scrim.style.transition = 'none'; scrim.style.opacity = String(1 - Math.min(1, dy / H)); }
     };
@@ -1117,10 +1119,13 @@ class Component extends DCLogic {
     const NS = window.Material3DesignSystem_000db0;
     const dark = this.isDark();
     const prefName = { system: 'System default', light: 'Light', dark: 'Dark' }[s.themePref];
-    // Device frame on desktop, full screen on phones (see core.shellLayout).
-    const dev = { w: 412, h: 915 }, lay = this.C.shellLayout(s.win.w, s.win.h, dev);
+    // Device frame on desktop, full screen on phones (see core.shellLayout). The frame appears at the same window sizes
+    // as the iOS prototype's (the decision uses the iPhone frame's 393 x 852), and this Pixel-sized 412 x 915 screen is
+    // scaled to the iPhone frame's on-screen height (never taller), so the two prototypes present alike side by side.
+    const ios = { w: 393, h: 852 }, dev = { w: 412, h: 915 }, ref = this.C.shellLayout(s.win.w, s.win.h, ios);
+    const lay = ref.frame ? { frame: true, wide: true, scale: Math.round(ref.scale * ios.h / dev.h * 1000) / 1000 } : ref;
     const sh = lay.frame
-      ? { frame: true, w: dev.w + 'px', h: dev.h + 'px', scale: lay.scale, radius: '28px', shadow: '0 0 0 8px #1d1b20, 0 20px 60px rgba(0,0,0,.25)', top: '40px', bottom: '0px', pad: '20px 16px 32px', bg: 'var(--md-sys-color-surface-container-highest)' }
+      ? { frame: true, w: dev.w + 'px', h: dev.h + 'px', scale: lay.scale, radius: '34px', shadow: '0 0 0 10px #1d1b20, 0 0 0 11px #3a3a3c, 0 24px 70px rgba(0,0,0,.3)', top: '40px', bottom: '0px', pad: '20px 16px 32px', bg: 'var(--md-sys-color-surface-container-highest)' }
       : { frame: false, w: 'min(100%, 600px)', h: '100dvh', scale: 1, radius: '0px', shadow: 'none', top: 'env(safe-area-inset-top, 0px)', bottom: 'env(safe-area-inset-bottom, 0px)', pad: '0px', bg: lay.wide ? 'var(--md-sys-color-surface-container-highest)' : 'var(--md-sys-color-surface)' };
     const isReady = s.loadState === 'ready';
     const tk = this.todayKey();

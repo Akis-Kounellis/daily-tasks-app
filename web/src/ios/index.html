@@ -1083,6 +1083,7 @@ class Component extends DCLogic {
     if (this.state.swipeOpen && this.state.swipeOpen !== id) this.setState({ swipeOpen: null });
     const ACTION_W = 88, el = e.currentTarget, action = el.parentElement.querySelector(':scope > button'), label = action && action.querySelector('[data-del-label]'), sx = e.clientX, sy = e.clientY, base = this.state.swipeOpen === id ? -ACTION_W : 0;
     const FULL = 0.6;            // past 60% of the row width, releasing deletes
+    const z = el.getBoundingClientRect().width / el.offsetWidth || 1;   // desktop frame scales the screen with CSS zoom; the row follows the pointer 1:1
     let dx = base, active = false, full = false, easeUntil = 0;
     if (action) { clearTimeout(this.settleTimer); delete action.dataset.settling; }
     const done = () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
@@ -1093,7 +1094,7 @@ class Component extends DCLogic {
         else if (Math.abs(my) > 8) { done(); return; }
         else return;
       }
-      dx = Math.min(0, Math.max(base + mx, -el.offsetWidth));
+      dx = Math.min(0, Math.max(base + mx / z, -el.offsetWidth));
       // Crossing the full-swipe point snaps the red action across the whole row (and back), so it's clear
       // that releasing will delete. Only that snap animates; reduced motion makes it instant.
       const nowFull = -dx >= el.offsetWidth * FULL;

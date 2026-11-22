@@ -563,6 +563,35 @@ for (const [w, h] of [[390, 844], [844, 390], [320, 568]]) {
   });
 }
 
+await test('ios: swipe follows the pointer 1:1 in the scaled desktop frame and on phones; thresholds unchanged', async () => {
+  for (const vp of [{ width: 1536, height: 730 }, { width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+    const { ctx, page } = await newPage({ viewport: vp, hasTouch: vp.width < 600, isMobile: vp.width < 600 }); await start(page, 'ios');
+    const row = page.locator('[data-swipe]').nth(1), b = await row.boundingBox(), y = b.y + b.height / 2, x = b.x + b.width - 12;
+    const z = await row.evaluate(el => el.getBoundingClientRect().width / el.offsetWidth);
+    const at = async d => { for (let i = 1; i <= 8; i++) await page.mouse.move(x - d * i / 8, y); await page.waitForTimeout(260); return Math.round(b.x - (await row.boundingBox()).x); };
+    await page.mouse.move(x, y); await page.mouse.down();
+    const moved = await at(60); assert(Math.abs(moved - 60) <= 1, `${vp.width}x${vp.height} (zoom ${z.toFixed(3)}): 60 px of pointer moved the row ${moved} px`);
+    const full = await at(b.width * 0.65);
+    assert(await page.locator('[data-row] > button[data-full]').count() === 1 && Math.abs(full - b.width) <= 1, `${vp.width}x${vp.height}: past 60% of the row should show the full swipe (${full})`);
+    await at(70); await page.mouse.up(); await page.waitForTimeout(500);
+    const open = Math.round(b.x - (await row.boundingBox()).x);
+    assert(await page.locator('[data-row] > button[aria-hidden="false"]').count() === 1 && Math.abs(open - 88 * z) <= 1, `${vp.width}x${vp.height}: release at 70 px should open to the 88 px action (${open})`);
+    noProblems(page); await ctx.close();
+  }
+});
+
+await test('desktop presentation: the Android device frame appears at the same window sizes as the iOS frame, at the same height and centred', async () => {
+  for (const [w, h] of [[1536, 730], [1440, 900], [1280, 720], [1920, 1080], [1366, 657]]) {
+    const g = {};
+    for (const plat of ['ios', 'android']) {
+      const { ctx, page } = await newPage({ viewport: { width: w, height: h } }); await start(page, plat);
+      g[plat] = await page.evaluate(() => { const s = document.querySelector('[data-dt-screen],[data-ios-screen]'), r = s.getBoundingClientRect(); return { framed: getComputedStyle(s).boxShadow !== 'none', h: Math.round(r.height), cx: Math.round(r.x + r.width / 2) }; });
+      noProblems(page); await ctx.close();
+    }
+    assert(g.ios.framed === g.android.framed && Math.abs(g.ios.h - g.android.h) <= 1 && Math.abs(g.ios.cx - g.android.cx) <= 1, `${w}x${h}: ` + JSON.stringify(g));
+  }
+});
+
 console.log('\nVISUAL REGRESSIONS');
 for (const plat of ['ios', 'android']) {
   await test(`${plat}: full-screen layouts keep top controls at least 8 px from the screen edge`, async () => {
