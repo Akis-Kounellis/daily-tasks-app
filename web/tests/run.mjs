@@ -329,6 +329,93 @@ await test('ios: swipe left reveals Delete; deleting offers Undo', async () => {
   noProblems(page); await ctx.close();
 });
 
+await test('ios: swipe regression: stays aligned when re-swiped, Delete grows with an over-drag, Undo restores the row at rest', async () => {
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await start(page, 'ios');
+  const title = (await page.locator('[data-swipe]').nth(1).locator('.t-body').first().textContent()).trim();
+  const st = () => page.evaluate(t => {
+    const r = [...document.querySelectorAll('[data-swipe]')].find(x => x.textContent.includes(t)); if (!r) return { gone: true };
+    const li = r.parentElement, b = li.querySelector(':scope > button'), rr = r.getBoundingClientRect(), br = b.getBoundingClientRect(), lr = li.getBoundingClientRect();
+    return { tx: Math.round(rr.left - lr.left), w: Math.round(br.width), gap: Math.round(br.left - rr.right), open: b.getAttribute('aria-hidden') === 'false',
+      pressed: getComputedStyle(r.querySelector('.row-btn')).backgroundColor, hScroll: document.scrollingElement.scrollWidth > innerWidth };
+  }, title);
+  const box = await page.locator('[data-swipe]').nth(1).boundingBox(), y = box.y + box.height / 2, right = box.x + box.width - 20, mid = box.x + 120;
+  const drag = async (from, to, release = true) => { await page.mouse.move(from, y); await page.mouse.down(); for (let i = 1; i <= 14; i++) await page.mouse.move(from + (to - from) * i / 14, y); if (release) { await page.mouse.up(); await page.waitForTimeout(450); } };
+  await drag(right, right - 110); let s = await st(); assert(s.tx === -88 && s.open && s.gap === 0, 'open: ' + JSON.stringify(s));
+  await drag(mid, mid - 25); s = await st(); assert(s.tx === -88 && s.open, 're-swiped open row drawn closed: ' + JSON.stringify(s));
+  await drag(mid, mid + 80); s = await st(); assert(s.tx === 0 && !s.open, 'drag right should close: ' + JSON.stringify(s));
+  await drag(right, right - 200, false); s = await st();
+  assert(s.tx === -200 && s.w === 200 && s.gap === 0, 'over-drag leaves a gap: ' + JSON.stringify(s));
+  assert(/rgba\(0, 0, 0, 0\)|transparent/.test(s.pressed), 'pressed highlight shown while dragging: ' + s.pressed);
+  assert(!s.hScroll, 'horizontal page scroll during swipe');
+  for (let i = 1; i <= 10; i++) await page.mouse.move(right - 200 + 17 * i, y); await page.mouse.up(); await page.waitForTimeout(450);
+  s = await st(); assert(s.tx === 0 && !s.open && s.w === 88, 'cancelled drag should rest closed: ' + JSON.stringify(s));
+  await drag(right, right - 300); s = await st(); assert(s.gone, 'full swipe should delete');
+  await page.getByRole('button', { name: 'Undo' }).click(); await page.waitForTimeout(500);
+  s = await st(); assert(!s.gone && s.tx === 0 && !s.open && s.w === 88, 'restored row not at rest: ' + JSON.stringify(s));
+  noProblems(page); await ctx.close();
+});
+
+await test('ios: swipe shows the Delete label only when the whole word fits', async () => {
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await start(page, 'ios');
+  const row = page.locator('[data-swipe]').nth(1), b = await row.boundingBox(), y = b.y + b.height / 2, x = b.x + b.width - 20;
+  const lab = () => page.evaluate(() => {
+    const li = document.querySelectorAll('[data-swipe]')[1].parentElement, r = li.querySelector('[data-swipe]').getBoundingClientRect(), l = li.querySelector('[data-del-label]'), lr = l.getBoundingClientRect();
+    return { op: Number(getComputedStyle(l).opacity), inside: lr.left >= r.right - 0.5 && lr.right <= li.getBoundingClientRect().right + 0.5 };
+  });
+  await page.mouse.move(x, y); await page.mouse.down();
+  for (let i = 1; i <= 6; i++) await page.mouse.move(x - 44 * i / 6, y); await page.waitForTimeout(250);
+  let s = await lab(); assert(s.op < 0.05, `label visible at 44 px (opacity ${s.op})`);
+  for (let i = 1; i <= 6; i++) await page.mouse.move(x - 44 - 44 * i / 6, y); await page.waitForTimeout(250);
+  s = await lab(); assert(s.op > 0.9 && s.inside, `label at 88 px: ${JSON.stringify(s)}`);
+  await page.mouse.up(); await page.waitForTimeout(500);
+  s = await lab(); assert(s.op > 0.9 && s.inside, `label when open: ${JSON.stringify(s)}`);
+  await ctx.close();
+});
+
+console.log('\nVISUAL REGRESSIONS');
+for (const plat of ['ios', 'android']) {
+  await test(`${plat}: full-screen layouts keep top controls at least 8 px from the screen edge`, async () => {
+    for (const [w, h] of [[320, 568], [390, 844], [844, 390]]) {
+      const { ctx, page } = await newPage({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true }); await start(page, plat);
+      const more = await page.getByRole('button', { name: 'More options' }).boundingBox();
+      assert(more.y >= 8, `${w}x${h}: More options is ${Math.round(more.y)} px from the top`);
+      await page.locator('[data-open]').first().click(); await page.waitForTimeout(600);
+      const back = await page.getByRole('button', { name: /back/i }).first().boundingBox();
+      assert(back.y >= 8, `${w}x${h}: Back is ${Math.round(back.y)} px from the top`);
+      await ctx.close();
+    }
+  });
+  await test(`${plat}: page header is centred over the device frame when it wraps (tablet)`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 768, height: 1024 } }); await start(page, plat);
+    // Each line of the header (one line, or two when it wraps) is centred on the page, like the device frame below it.
+    const c = await page.evaluate(() => {
+      const n = document.querySelector('nav[aria-label="Prototype"]'), lines = [];
+      [...n.children].map(k => k.getBoundingClientRect()).sort((a, b) => a.top - b.top).forEach(r => {
+        const line = lines.find(l => r.top < l.bottom && r.bottom > l.top);   // same visual line = vertical overlap
+        if (line) { line.left = Math.min(line.left, r.left); line.right = Math.max(line.right, r.right); line.bottom = Math.max(line.bottom, r.bottom); }
+        else lines.push({ top: r.top, bottom: r.bottom, left: r.left, right: r.right });
+      });
+      return { centres: lines.map(l => (l.left + l.right) / 2), mid: innerWidth / 2 };
+    });
+    c.centres.forEach(k => assert(Math.abs(k - c.mid) <= 2, `header line centred at ${Math.round(k)}, page centre ${c.mid}`));
+    await ctx.close();
+  });
+  await test(`${plat}: task titles balance their last line (text-wrap: pretty)`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    const tw = await page.evaluate(() => { const s = document.querySelector('[data-open] span span'); const cs = getComputedStyle(s); return cs.textWrapStyle || cs.textWrap || ''; });
+    assert(/pretty/.test(tw), 'title text-wrap is ' + tw);
+    await ctx.close();
+  });
+}
+await test('ios: the labelled New Task button uses the opaque glass material', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await newPage({ colorScheme: scheme }); await start(page, 'ios');
+    const a = await page.evaluate(() => { const m = getComputedStyle(document.querySelector('[data-fab] button')).backgroundColor.match(/rgba?\(([^)]+)\)/)[1].split(/[ ,\/]+/).filter(Boolean); return m[3] === undefined ? 1 : Number(m[3]); });
+    assert(a >= 0.9, `${scheme}: FAB background alpha ${a}`);
+    await ctx.close();
+  }
+});
+
 console.log('\nLANDING');
 await test('landing page links to both prototypes and passes axe (light and dark)', async () => {
   for (const scheme of ['light', 'dark']) {

@@ -65,6 +65,9 @@ for (const plat of ['ios', 'android']) {
       await p.getByLabel('Complete task: ' + t).check(); await wait(p, 1500);
     }
     await wait(p, 800);
+    // Close the confirmation toast so the screen shows the resting "All done" state, not a transition.
+    const close = p.locator('[data-toast] [aria-label="Dismiss"], .m3-snackbar button').last();
+    if (await close.count()) { await close.click(); await wait(p, 600); }
     await p.evaluate(() => { const m = document.querySelector('[data-layer="app"] main'); if (m) m.scrollTop = 0; }); await wait(p, 600);
   });
   await capture(plat, '16-keyboard-focus', 'light', async p => { await open(p, plat); for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); await wait(p, 120); } }, true);

@@ -61,6 +61,10 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 6.1 | **Delete task** on the details page | A confirmation dialog appears; Cancel keeps the task | Yes |
 | 6.2 | Confirm **Delete** | The task is removed; **Undo** restores it | Yes |
 | 6.3 | iOS only: swipe a row left | Delete is revealed; a long swipe deletes; Undo restores | Yes |
+| 6.4 | iOS only: swipe an open row a little further, then release | It stays open, aligned with Delete | Yes |
+| 6.5 | iOS only: drag a row slowly left, then well past the Delete button, and hold | The red area grows with the drag; "Delete" appears only once the whole word fits, never cut off; no gap, no grey highlight | Yes |
+| 6.6 | iOS only: drag back and release, or swipe right on an open row | The row returns to rest | Yes |
+| 6.7 | iOS only: full swipe to delete, then Undo | The task returns in place, not shifted | Yes |
 
 ## 7. Menu, theme, reset and platform switch
 
@@ -91,6 +95,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 9.1 | Desktop window (1440 × 900) | The app sits in a device frame with a short header and platform links | Yes (screenshots) |
 | 9.2 | Phone width (390 px) and 320 px | The app fills the screen with no sideways scrolling | Yes |
 | 9.3 | Phone in landscape (844 × 390) | Fills the screen, content scrolls, nothing is cut off | Yes |
+| 9.3a | Phone width: top controls (More, Back) | At least 8 px from the top edge | Yes |
 | 9.4 | Browser zoom at 200% on a laptop | Switches to the full-screen layout, no sideways scrolling | Yes (640 × 400 viewport) |
 | 9.5 | Embedded in a Framer page at about 390 × 844 | Fills the embed without the device frame | Manual |
 | 9.6 | Real iPhone (Safari) and real Android phone (Chrome) | Safe areas respected, touch targets comfortable, keyboard doesn't hide the field being typed in | Manual |

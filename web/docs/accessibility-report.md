@@ -32,7 +32,7 @@ They have **not** been tested with a screen reader on a real device, on real pho
 - Today at 320 × 568, 390 × 844, 844 × 390 (phone landscape) and 640 × 400 (a 1280 × 800 window at 200% zoom)
 - The landing page in light and dark
 
-**Result: 0 violations** (final run: 44 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
+**Result: 0 violations** (final run, 22 November: 52 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
 
 While a modal dialog or menu is open, three best-practice rules are switched off for that run: `landmark-one-main`, `page-has-heading-one` and `region`. In that state the page behind is intentionally inert, so those rules can't apply. All WCAG rules still run.
 
@@ -94,6 +94,26 @@ The iOS secondary colours use Apple's Increase Contrast values where the default
 | 9 | Android stylesheets returned 404 errors after self-hosting (a duplicate stylesheet link) | Test suite (network errors) | Removed the duplicate link |
 
 A visual defect was also found during the screenshot review and fixed: a thin red edge showed at the rounded corners of iOS list groups, from the hidden swipe Delete button. The button now stays hidden until a row is swiped.
+
+### Visual and interaction QA pass (22 November)
+
+A review of rendered screens at 320, 360, 390 and 430 px, tablet, desktop, phone landscape and a short keyboard-height viewport, in light and dark, found these issues. Each fix has a regression test.
+
+| # | Issue | Cause | Fix |
+| --- | --- | --- | --- |
+| 10 | iOS: top controls 4 px from the screen edge outside the device frame | The nav bar relied on the status bar for its top space; in a browser tab the safe-area inset is 0 | Top inset of at least 8 px (or the device's safe area, if larger) |
+| 11 | iOS: swiping an already-open row drew it closed while its Delete button stayed focusable | On release the row's position was cleared, and React didn't redraw it because the state hadn't changed | Release now sets the resting position explicitly |
+| 12 | iOS: dragging past the action left an empty gap between the row and Delete | The Delete action stayed 88 px wide | The red action grows with the drag from 0 px; its label appears only once the whole word fits, fading in (instantly with reduced motion) |
+| 13 | iOS: grey pressed highlight on a row while dragging it | The `:active` style still applied | Highlight suppressed during a drag |
+| 14 | iOS: faint ghosting of list text through the New Task button's label, depending on what scrolls behind it | Translucent glass (72%) behind a text label | The labelled button uses the stronger glass material (94%) |
+| 15 | Both: page header left-aligned above a centred device on tablet | The header justified its parts to the edges | Header lines centred |
+| 16 | Both: titles could end with a one-word line ("stand- / up") | No line balancing | `text-wrap: pretty` on task titles |
+
+Before-and-after evidence is in `docs/screens/qa/`: both builds (commit 959baad and the fixed build) rendered with the same fixed date (21 November 2026, Europe/Athens), sample tasks, viewport, theme and state, so each pair differs only by its fix.
+
+A regression found during this pass was also fixed before release: after a full-swipe delete, Undo brought the row back shifted 300 px, because the reused row element kept its drag position.
+
+Checked and not changed: the iOS new-task sheet uses the full-height (large) detent; the empty area below the form is where the keyboard sits on a phone. The Android bottom sheet scrolls when the keyboard leaves too little room, so its actions stay reachable. The details screen content scrolls clear of the bottom button at every size tested.
 
 ### Earlier, during the design prototype work (recorded in the repository history)
 

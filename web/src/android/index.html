@@ -87,9 +87,9 @@
 </helmet>
 <div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:16px;background:{{ sh.bg }};font-family:var(--md-ref-typeface-plain)">
   <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
-    <nav aria-label="Prototype" style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;color:var(--md-sys-color-on-surface)">
+    <nav aria-label="Prototype" style="width:min(100%, 760px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;text-align:center;gap:8px 24px;color:var(--md-sys-color-on-surface)">
       <p class="md-typescale-title-medium" style="margin:0">Daily Tasks <span style="color:var(--md-sys-color-on-surface-variant)">· Android prototype, Material Design 3</span></p>
-      <div class="md-typescale-label-large" style="display:flex;flex-wrap:wrap;gap:8px 20px">
+      <div class="md-typescale-label-large" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px">
         <a href="../ios/" style="display:inline-flex;align-items:center;min-height:48px">View iOS version</a>
         <a href="../" style="display:inline-flex;align-items:center;min-height:48px">About the project</a>
       </div>
@@ -203,7 +203,7 @@
                           </label>
                           <button type="button" class="md-state" data-open="{{ t.id }}" onClick="{{ t.onOpen }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 4px;margin:0;border:none;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:var(--md-sys-shape-corner-medium)">
                             <span style="flex:1;min-width:0;display:flex;flex-direction:column">
-                              <span class="md-typescale-body-large" style="color:{{ t.titleColor }};text-decoration:{{ t.deco }};overflow-wrap:anywhere">{{ t.title }}</span>
+                              <span class="md-typescale-body-large" style="color:{{ t.titleColor }};text-decoration:{{ t.deco }};overflow-wrap:anywhere;text-wrap:pretty">{{ t.title }}</span>
                               <sc-if value="{{ t.hasMeta }}" hint-placeholder-val="{{ true }}">
                                 <span class="md-typescale-body-medium" style="display:flex;align-items:center;gap:6px;min-width:0;padding-top:2px;color:{{ t.metaColor }}">
                                   <sc-if value="{{ t.metaIcon }}" hint-placeholder-val="{{ false }}">
@@ -244,7 +244,7 @@
                       <span>Overdue</span>
                     </div>
                   </sc-if>
-                  <h1 data-detail-heading="true" tabindex="-1" class="md-typescale-headline-small" style="outline:none;margin:0;color:var(--md-sys-color-on-surface);overflow-wrap:anywhere;text-decoration:{{ cur.deco }}">{{ cur.title }}</h1>
+                  <h1 data-detail-heading="true" tabindex="-1" class="md-typescale-headline-small" style="outline:none;margin:0;color:var(--md-sys-color-on-surface);overflow-wrap:anywhere;text-wrap:pretty;text-decoration:{{ cur.deco }}">{{ cur.title }}</h1>
                   <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);white-space:pre-wrap;overflow-wrap:anywhere">{{ cur.notesText }}</p>
                 </div>
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.Divider" hint-size="100%,1px"></x-import>
