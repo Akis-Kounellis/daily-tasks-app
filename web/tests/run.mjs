@@ -641,8 +641,8 @@ await test('landing page links to both prototypes and passes axe (light and dark
   for (const scheme of ['light', 'dark']) {
     const { ctx, page } = await newPage({ colorScheme: scheme });
     await page.goto(`${BASE}/`); await page.waitForTimeout(300);
-    assert(await page.getByRole('link', { name: /open the ios prototype/i }).getAttribute('href') === 'ios/', 'iOS link');
-    assert(await page.getByRole('link', { name: /open the android prototype/i }).getAttribute('href') === 'android/', 'Android link');
+    assert(await page.getByRole('link', { name: 'Explore iOS Prototype' }).getAttribute('href') === 'ios/', 'iOS link');
+    assert(await page.getByRole('link', { name: 'Explore Android Prototype' }).getAttribute('href') === 'android/', 'Android link');
     await axe(page, `landing ${scheme}`);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 0, 'overflow');
