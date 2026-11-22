@@ -24,6 +24,8 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 2.3 | Reload | The new task is still there | Yes |
 | 2.4 | Choose each due option: Today, Tomorrow, Pick a date, No date | The task lands in Today, Upcoming or No date accordingly | Manual |
 | 2.5 | Type in the sheet, then press Escape or tap outside | A "Discard" confirmation appears; choosing to keep editing keeps the text | Yes |
+| 2.6 | Android only: drag the sheet's handle down a little, then a long way | A short drag settles back; a long drag (or a quick flick) closes the sheet. Dragging inside the form never closes it. With text typed, the Discard confirmation appears instead | Yes |
+| 2.7 | Android only, real phone: open the sheet and type in Notes with the keyboard up | The sheet sits above the keyboard, the field stays visible, and Create can be reached by scrolling | Manual (a shrunken window is tested automatically) |
 
 ## 3. Dates
 
@@ -82,6 +84,8 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 7.4 | Switch to the other platform from the menu | The other prototype opens at its own address | Yes |
 | 7.5 | Change data in one prototype | The other prototype's data is unaffected (each keeps its own) | Manual |
 | 7.6 | Open the same prototype in two tabs and change a task in one | The other tab updates | Manual |
+| 7.7 | Android only: press Back with a dialog, menu, date picker or sheet open, then on a task's details | Back closes the top layer only, then returns to Today; with text typed, the Discard confirmation appears first. Nothing is added to the browser history | Yes (emulated close requests) |
+| 7.8 | Android only, real phone: repeat 7.7 with the system Back gesture, then press Back on Today | Same as 7.7; on Today, Back leaves the prototype as usual | Manual |
 
 ## 8. States and resilience
 
@@ -103,6 +107,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 9.3 | Phone in landscape (844 × 390) | Fills the screen, content scrolls, nothing is cut off | Yes |
 | 9.3a | Phone width: top controls (More, Back) | At least 8 px from the top edge | Yes |
 | 9.4 | Browser zoom at 200% on a laptop | Switches to the full-screen layout, no sideways scrolling | Yes (640 × 400 viewport) |
-| 9.5 | Embedded in a Framer page at about 390 × 844 | Fills the embed without the device frame | Manual |
+| 9.5 | Embedded in a Framer page at about 390 × 844 | Fills the embed without the device frame. Android: check Back and the keyboard inside the embed on a real phone (see 2.7 and 7.8) | Manual |
+| 9.5a | Android only: scroll the Today list | The large title slides into the top bar and "Today" appears there; progress and filters stay pinned below; scrolling back up restores the large title | Yes |
 | 9.6 | Real iPhone (Safari) and real Android phone (Chrome) | Safe areas respected, touch targets comfortable, keyboard doesn't hide the field being typed in | Manual |
 | 9.7 | Firefox and Safari on desktop | Same behaviour as Chromium | Manual |

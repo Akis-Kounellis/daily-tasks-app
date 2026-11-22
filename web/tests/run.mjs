@@ -422,6 +422,147 @@ await test('ios: an open swipe closes on scroll and on taps outside its row, wit
   noProblems(page); await ctx.close();
 });
 
+// ANDROID MATERIAL 3 REFINEMENTS: keyboard, Back (close requests), drag handle, collapsing top app bar.
+// A close request (Android Back) is emulated with Esc while focus is outside the app's own key handling: Chromium
+// delivers both to CloseWatcher. Real Android Back gestures can only be confirmed on a device.
+const closeRequest = async page => { await page.evaluate(() => document.activeElement && document.activeElement.blur()); await page.keyboard.press('Escape'); await page.waitForTimeout(450); };
+const openAndroid = async (vp, extra = {}) => { const r = await newPage({ viewport: vp, hasTouch: true, isMobile: vp.width < 600, ...extra }); await start(r.page, 'android'); return r; };
+
+await test('android: keyboard: page resizes with the on-screen keyboard; the sheet fits, the field being typed in stays visible, Create stays reachable', async () => {
+  for (const [w, h, kh, rm] of [[390, 844, 460], [320, 568, 300], [844, 390, 200], [844, 390, 200, 'reduce']]) {
+    const { ctx, page } = await openAndroid({ width: w, height: h }, rm ? { reducedMotion: rm } : {});
+    const meta = await page.evaluate(() => document.querySelector('meta[name=viewport]').content);
+    assert(/interactive-widget=resizes-content/.test(meta), 'viewport meta: ' + meta);
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    await page.locator('#in-title').fill('Water the plants'); await page.locator('#in-notes').focus();
+    await page.setViewportSize({ width: w, height: kh }); await page.waitForTimeout(500);
+    const g = await page.evaluate(() => { const s = document.querySelector('.m3-bottomsheet'), sr = s.getBoundingClientRect(), n = document.activeElement.getBoundingClientRect();
+      return { bottom: sr.bottom, top: sr.top, vh: innerHeight, fTop: n.top, fBottom: n.bottom, focus: document.activeElement.id, scrolls: s.scrollHeight > s.clientHeight }; });
+    assert(g.bottom <= g.vh + 1 && g.top >= 0, `${w}x${h}: sheet outside the shrunken window ` + JSON.stringify(g));
+    assert(g.focus === 'in-notes' && g.fTop >= g.top - 1 && g.fTop < g.bottom, `${w}x${h}: focused field not visible ` + JSON.stringify(g));
+    const create = page.locator('[data-layer="sheet"]').getByRole('button', { name: 'Create', exact: true });
+    await create.scrollIntoViewIfNeeded(); assert(await create.isVisible(), `${w}x${h}: Create not reachable`);
+    await create.click(); await page.waitForTimeout(1300);
+    assert(!(await page.locator('[data-layer="sheet"]').count()) && await taskRow(page, 'Water the plants').count() === 1, `${w}x${h}: task not created`);
+    noProblems(page); await ctx.close();
+  }
+});
+
+await test('android: Back closes the topmost layer first, keeps unsaved-change confirmation, adds no history entries', async () => {
+  const { ctx, page } = await openAndroid({ width: 390, height: 844 });
+  const hist = await page.evaluate(() => history.length), url = page.url();
+  await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(500);
+  await closeRequest(page);
+  assert(!(await page.locator('[data-layer="dialog"]').count()) && await page.locator('[data-detail-heading]').isVisible(), 'Back should close the dialog only');
+  await closeRequest(page);
+  assert(await page.locator('[data-fab] button').isVisible(), 'Back should return from details to Today');
+  await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(400);
+  await closeRequest(page); assert(!(await page.locator('[data-layer="menu"]').count()), 'Back should close the menu');
+  await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+  await page.keyboard.type('Call the bank');
+  await page.getByRole('button', { name: /Pick a date/ }).click(); await page.waitForTimeout(600);
+  await closeRequest(page);
+  assert(!(await page.locator('[data-layer="picker"]').count()) && await page.locator('[data-layer="sheet"]').count() === 1, 'Back should close the picker only');
+  await closeRequest(page);
+  assert(await page.locator('[data-layer="dialog"]').getByText('Discard new task?').isVisible(), 'unsaved text should ask before discarding');
+  await closeRequest(page);
+  assert(!(await page.locator('[data-layer="dialog"]').count()) && await page.locator('#in-title').inputValue() === 'Call the bank', 'Back on the confirmation should keep editing');
+  await page.locator('#in-title').focus(); await page.keyboard.press('Escape'); await page.waitForTimeout(450);
+  assert(await page.locator('[data-layer="dialog"]').count() === 1 && await page.locator('[data-layer="sheet"]').count() === 1, 'Esc inside the app should still close one layer at a time');
+  await page.locator('[data-layer="dialog"]').getByRole('button', { name: 'Discard' }).click(); await page.waitForTimeout(500);
+  await closeRequest(page);
+  assert(await page.locator('[data-fab] button').isVisible() && page.url() === url, 'with nothing open, the app should not act on Back');
+  assert(await page.evaluate(() => history.length) === hist, 'history entries were added');
+  noProblems(page); await ctx.close();
+});
+
+await test('android: Back inside a cross-origin iframe (as in a Framer embed) closes the prototype layer, not the host page', async () => {
+  const { ctx, page } = await newPage({ viewport: { width: 600, height: 900 } });
+  await page.goto(BASE.replace('localhost', '127.0.0.1') + '/');
+  await page.evaluate(src => { document.body.innerHTML = `<iframe title="Daily Tasks" src="${src}" style="width:390px;height:844px;border:0"></iframe>`; }, BASE + '/android/');
+  await page.waitForTimeout(1500);
+  const f = page.frameLocator('iframe');
+  const gs = f.getByRole('button', { name: /get started/i }); if (await gs.isVisible().catch(() => false)) { await gs.click(); await page.waitForTimeout(400); }
+  const hostUrl = page.url();
+  await f.locator('[data-open]').first().click(); await page.waitForTimeout(600);
+  const frame = page.frames().find(fr => fr.url().includes('/android/'));
+  await frame.evaluate(() => document.activeElement && document.activeElement.blur()); await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+  assert(await f.locator('[data-fab] button').isVisible(), 'Back in the iframe should return to Today');
+  assert(page.url() === hostUrl, 'host page navigated');
+  await ctx.close();
+});
+
+for (const rm of ['no-preference', 'reduce']) {
+  await test(`android: bottom sheet drag handle: drag down to dismiss, short drags settle back, form drags never dismiss (reduced motion: ${rm})`, async () => {
+    const { ctx, page } = await openAndroid({ width: 390, height: 844 }, { reducedMotion: rm });
+    const sheetOpen = () => page.locator('[data-layer="sheet"]').count().then(n => n === 1);
+    const drag = async (sel, dist, steps = 10, pause = 120) => { const b = await page.locator(sel).boundingBox(), x = b.x + b.width / 2, y = b.y + Math.min(24, b.height / 2);
+      await page.mouse.move(x, y); await page.mouse.down(); for (let i = 1; i <= steps; i++) await page.mouse.move(x, y + dist * i / steps); await page.waitForTimeout(pause); await page.mouse.up(); await page.waitForTimeout(rm === 'reduce' ? 120 : 500); };
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    await drag('.m3-bottomsheet-handle', 80);
+    assert(await sheetOpen(), 'a short drag should settle back');
+    assert(await page.evaluate(() => getComputedStyle(document.querySelector('[data-sheet-panel]')).transform) === 'none', 'sheet should settle back in place');
+    assert(await page.evaluate(() => document.activeElement.id) === 'in-title', 'dragging the handle should not move focus (keyboard stays up)');
+    await drag('[data-layer="sheet"] [data-field="notes"]', 300); assert(await sheetOpen(), 'dragging inside the form must not dismiss');
+    await drag('.m3-bottomsheet-handle', 250);
+    assert(!(await sheetOpen()), 'a long drag should dismiss'); assert(await page.evaluate(() => !!document.activeElement.closest('[data-fab]')), 'focus should return to the New task button');
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    await drag('.m3-bottomsheet-handle', 60, 3, 0); assert(!(await sheetOpen()), 'a quick downward flick should dismiss');
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700); await page.keyboard.type('Draft text');
+    await drag('.m3-bottomsheet-handle', 300);
+    assert(await sheetOpen() && await page.locator('[data-layer="dialog"]').getByText('Discard new task?').isVisible(), 'unsaved text should ask before discarding');
+    assert(await page.evaluate(() => getComputedStyle(document.querySelector('[data-sheet-panel]')).transform) === 'none', 'sheet should return in place behind the confirmation');
+    noProblems(page); await ctx.close();
+  });
+}
+
+await test('android: drag handle meets 3:1 non-text contrast in light and dark', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await openAndroid({ width: 390, height: 844 }, { colorScheme: scheme });
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    const ratio = await page.evaluate(() => {
+      const rgb = c => c.match(/[\d.]+/g).slice(0, 4).map(Number), lum = ([r, g, b]) => [r, g, b].map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+      const h = document.querySelector('.m3-bottomsheet-handle span'), cs = getComputedStyle(h), fg = rgb(cs.backgroundColor), bg = rgb(getComputedStyle(document.querySelector('.m3-bottomsheet')).backgroundColor);
+      const a = (fg[3] ?? 1) * Number(cs.opacity), mix = fg.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a)), [L1, L2] = [lum(mix), lum(bg)].sort((x, y) => y - x);
+      return (L1 + .05) / (L2 + .05);
+    });
+    assert(ratio >= 3, `${scheme}: handle contrast ${ratio.toFixed(2)}:1`);
+    await ctx.close();
+  }
+});
+
+for (const [w, h] of [[390, 844], [844, 390], [320, 568]]) {
+  await test(`android: ${w} × ${h}: large top app bar collapses on scroll with no layout jump; filters stay pinned; focus stays clear`, async () => {
+    const { ctx, page } = await openAndroid({ width: w, height: h });
+    const g = () => page.evaluate(() => { const ov = document.querySelector('[data-appbar-overlay]'), hd = ov.querySelector('.m3-topbar'), m = document.querySelector('main'), sec = ov.querySelector('section'), li = m.querySelector('li');
+      return { st: m.scrollTop, hd: hd.getBoundingClientRect().height, row: hd.querySelector('.m3-topbar-row').offsetHeight, big: hd.querySelector('.m3-topbar-big').offsetHeight, secTop: sec.getBoundingClientRect().top, secBot: sec.getBoundingClientRect().bottom, li: li.getBoundingClientRect().top, small: +getComputedStyle(document.querySelector('[data-appbar-small]')).opacity }; });
+    const g0 = await g(); assert(g0.small === 0 && Math.abs(g0.hd - g0.row - g0.big) < 1, 'expanded at rest: ' + JSON.stringify(g0));
+    for (const st of [10, 30, 60, 90, 140]) {
+      await page.evaluate(v => { document.querySelector('main').scrollTop = v; }, st); await page.waitForTimeout(80);
+      const s = await g(), c = Math.min(s.st, s.big);
+      assert(Math.abs((g0.li - s.li) - s.st) < 1, `list moved ${g0.li - s.li} for a ${s.st}px scroll (layout jump)`);
+      assert(Math.abs(s.hd - (s.row + s.big - c)) < 1 && Math.abs(s.secTop - (s.row + s.big - c)) < 1, 'header/filters out of step: ' + JSON.stringify(s));
+    }
+    const s = await g(); assert(s.secTop === s.row && s.small === 1, 'collapsed: filters pinned under the row, small title shown ' + JSON.stringify(s));
+    assert(await page.getByRole('heading', { name: 'Today', level: 1 }).count() === 1, 'one Today heading');
+    await axe(page, `android ${w}x${h} app bar collapsed`);
+    await page.evaluate(() => { document.querySelector('main').scrollTop = 0; }); await page.waitForTimeout(80);
+    const back = await g(); assert(Math.abs(back.hd - g0.hd) < 1 && back.small === 0, 'expands again at the top');
+    // Tab through the list from the top: every focused control must be at least partly visible.
+    await page.locator('.m3-chip').last().focus(); const hidden = [];
+    for (let i = 0; i < 30; i++) {
+      await page.keyboard.press('Tab'); await page.waitForTimeout(50);
+      const r = await page.evaluate(() => { const el = document.activeElement; if (!el || !el.closest('main')) return null; const b = el.getBoundingClientRect();
+        const seen = [.2, .5, .8].some(fy => [.1, .5, .9].some(fx => { const x = b.left + b.width * fx, y = b.top + b.height * fy; if (y < 0 || y > innerHeight) return false; const t = document.elementFromPoint(x, y); return t && (t === el || el.contains(t) || t.contains(el)); }));
+        return { name: (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 30), seen }; });
+      if (r && !r.seen) hidden.push(r.name);
+    }
+    assert(!hidden.length, 'focus hidden under the pinned bar: ' + hidden.join(', '));
+    noProblems(page); await ctx.close();
+  });
+}
+
 console.log('\nVISUAL REGRESSIONS');
 for (const plat of ['ios', 'android']) {
   await test(`${plat}: full-screen layouts keep top controls at least 8 px from the screen edge`, async () => {

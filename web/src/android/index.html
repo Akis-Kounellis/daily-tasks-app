@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="Daily Tasks for Android: an interactive Material 3 prototype by Akis Kounellis.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <script src="vendor/react.production.min.js"></script>
@@ -83,6 +83,16 @@
     [data-dt-screen] .m3-dialog-actions{flex-wrap:wrap}
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
     [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+    /* Bottom sheet drag handle: the 48px strip is the drag area (the form below never starts a drag). Handle drawn in
+       on-surface-variant at full strength, as in the current M3 sheet tokens (the DS used 40%, 2.0:1). */
+    [data-dt-screen] [data-layer="sheet"] .m3-bottomsheet-handle{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+    [data-dt-screen] [data-layer="sheet"][data-dragging] .m3-bottomsheet-handle{cursor:grabbing}
+    [data-dt-screen] [data-layer="sheet"] .m3-bottomsheet-handle span{opacity:1}
+    /* Collapsing large top app bar: the header and filters overlay the list; as the list scrolls, the large title slides
+       under the row (layoutAppBar sets the height) and the small title fades in as it disappears (25% to 50% collapsed). */
+    [data-appbar-overlay] .m3-topbar{min-height:0;overflow:hidden}
+    [data-appbar-overlay] .m3-topbar-row{position:relative;z-index:1;background:inherit;transition:background-color 200ms linear}
+    [data-appbar-small]{position:absolute;top:0;left:16px;right:112px;height:56px;z-index:2;margin:0;display:flex;align-items:center;pointer-events:none;color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;opacity:clamp(0, calc((var(--dt-collapse, 0) - 0.25) * 4), 1)}
   </style>
 </helmet>
 <div data-reduce-motion="{{ rmAttr }}" style="min-height:100vh;box-sizing:border-box;padding:{{ sh.pad }};display:flex;flex-direction:column;align-items:center;gap:16px;background:{{ sh.bg }};font-family:var(--md-ref-typeface-plain)">
@@ -114,7 +124,9 @@
         <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column">
           <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
             <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+              <div data-appbar-overlay="true" style="position:absolute;top:0;left:0;right:0;z-index:2">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.TopAppBar" size="large" title="Today" subtitle="{{ todaySubtitle }}" leading-icon="{{ noIcon }}" actions="{{ todayActions }}" scrolled="{{ scrolledToday }}" hint-size="100%,148px"></x-import>
+              <p data-appbar-small="true" aria-hidden="true" class="md-typescale-title-large">Today</p>
               <section aria-label="Progress and filters" style="flex:none;display:flex;flex-direction:column">
               <sc-if value="{{ isReady }}" hint-placeholder-val="{{ true }}">
                 <div data-progress="true" style="flex:none;display:flex;align-items:center;gap:12px;padding:0 16px 8px;background:{{ chipRowBg }}">
@@ -131,6 +143,7 @@
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.Chip" type="filter" label="Completed" selected="{{ fCompleted }}" disabled="{{ notReady }}" on-click="{{ setCompleted }}" hint-size="auto,32px"></x-import>
               </div>
               </section>
+              </div>
 
               <main aria-label="Tasks" onScroll="{{ onScrollToday }}" style="flex:1;min-height:0;overflow-y:auto;scroll-padding-bottom:160px;padding-bottom:104px;box-sizing:border-box">
                 <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
@@ -266,7 +279,7 @@
             <div style="animation:dt-fade 200ms linear">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.Scrim" on-click="{{ requestCloseSheet }}" hint-size="100%,100%"></x-import>
             </div>
-            <div style="position:relative;z-index:21;display:flex;flex-direction:column;max-height:calc(100% - 32px);animation:dt-up 400ms var(--md-sys-motion-easing-emphasized-decelerate)">
+            <div data-sheet-panel="true" onPointerDown="{{ onSheetDragStart }}" style="position:relative;z-index:21;display:flex;flex-direction:column;max-height:calc(100% - 32px);animation:dt-up 400ms var(--md-sys-motion-easing-emphasized-decelerate)">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.BottomSheet" dc-props="{{ sheetProps }}" hint-size="100%,420px">
                 <form novalidate="" onSubmit="{{ onSubmitCreate }}" style="display:flex;flex-direction:column;gap:16px">
                   <h2 id="sheet-title" class="md-typescale-title-large" style="margin:0 0 4px;color:var(--md-sys-color-on-surface)">New task</h2>
@@ -491,7 +504,8 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     this.syncOnboardAttr();
     if (this.sim() !== 'None') this.load(); else this.afterLoad();
-    this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } })); };
+    // Resize also covers the on-screen keyboard (interactive-widget=resizes-content): keep the field being edited in view.
+    this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } }, () => this.keepFieldInView())); };
     window.addEventListener('resize', this.onResize);
     // Keep other open tabs of this prototype in step.
     this.offExternal = this.store.onExternalChange(tasks => { this.lastSaved = tasks; this.setState({ tasks }); });
@@ -506,6 +520,8 @@ class Component extends DCLogic {
     this.applyA11y();
     this.applyTheme();
     this.syncTally();
+    this.layoutAppBar();
+    this.syncBack();
   }
   // Tally motion (tally-motion.js): one controller per visible stage. Created when a stage appears, destroyed when it
   // leaves the DOM; controllers pause off-screen / in background tabs and never start under reduced motion.
@@ -565,6 +581,9 @@ class Component extends DCLogic {
     clearTimeout(this.ft);
     this.offExternal && this.offExternal();
     window.removeEventListener('resize', this.onResize);
+    this.barRO && this.barRO.disconnect();
+    clearTimeout(this.kft);
+    if (this.cw) { const w = this.cw; this.cw = null; w.onclose = null; w.destroy(); }
   }
   componentDidUpdate(pp, ps) {
     // Save every change to the task list (not in review states, which use throwaway data).
@@ -579,7 +598,95 @@ class Component extends DCLogic {
     this.applyA11y();
     this.applyTheme();
     this.syncTally();
+    this.layoutAppBar();
+    this.syncBack();
   }
+  // Collapsing large top app bar (M3 large app bars collapse to the small bar on scroll). The header and filters overlay
+  // the list; the list's top padding equals their expanded height, so the list scrolls normally with no layout jump.
+  // As it scrolls, the header shrinks by the same distance (up to the large title's height) and the title slides under
+  // the row; the filters stay pinned below the row. scroll-padding-top keeps keyboard focus clear of the pinned area.
+  layoutAppBar() {
+    const r = this.screenRef.current, ov = r && r.querySelector('[data-appbar-overlay]'), m = ov && ov.parentElement.querySelector('main');
+    const hd = ov && ov.querySelector('.m3-topbar'), row = hd && hd.querySelector('.m3-topbar-row'), big = hd && hd.querySelector('.m3-topbar-big'), sec = ov && ov.querySelector('section');
+    if (!m || !row || !big) return;
+    if (this.barBig !== big || this.barSec !== sec) {
+      this.barRO = this.barRO || new ResizeObserver(() => this.layoutAppBar());
+      this.barRO.disconnect(); this.barRO.observe(big); sec && this.barRO.observe(sec);
+      this.barBig = big; this.barSec = sec;
+    }
+    const rowH = row.offsetHeight, bigH = big.offsetHeight, secH = sec ? sec.offsetHeight : 0;
+    const c = Math.min(Math.max(m.scrollTop, 0), bigH);
+    hd.style.height = (rowH + bigH - c) + 'px';
+    big.style.transform = c ? 'translateY(' + (-c) + 'px)' : '';
+    ov.style.setProperty('--dt-collapse', bigH ? (c / bigH).toFixed(3) : '0');
+    const pad = (rowH + bigH + secH) + 'px', spt = (rowH + secH + 8) + 'px';
+    if (m.style.paddingTop !== pad) m.style.paddingTop = pad;
+    if (m.style.scrollPaddingTop !== spt) m.style.scrollPaddingTop = spt;
+  }
+  // Runs again once layout settles: under reduced motion every property gets a 1 ms transition, sizes included.
+  keepFieldInView() {
+    const go = () => { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest('[data-layer="sheet"],[data-layer="edit"]')) a.scrollIntoView({ block: 'nearest' }); };
+    go(); clearTimeout(this.kft); this.kft = setTimeout(go, 80);
+  }
+  // Android Back (and Esc where the app's own key handling doesn't run) arrive as close requests. One CloseWatcher
+  // stands for the topmost layer: dialog, menu, date picker, edit, new-task sheet, then task details. It adds no history
+  // entries; with nothing open, Back is left to the browser. Browsers without CloseWatcher keep their normal Back.
+  backTarget() {
+    const s = this.state; if (!s.onboarded) return null;
+    return s.dialog ? 'dialog' : s.menu ? 'menu' : s.picker ? 'picker' : s.edit ? 'edit' : s.sheet ? 'sheet' : s.view === 'details' ? 'details' : null;
+  }
+  syncBack() {
+    const W = window.CloseWatcher; if (typeof W !== 'function') return;
+    const t = this.backTarget(); if (t === this.cwFor && (this.cw || !t)) return;
+    if (this.cw) { const o = this.cw; this.cw = null; o.onclose = null; o.destroy(); }
+    this.cwFor = t; if (!t) return;
+    try {
+      const w = new W();
+      w.onclose = () => { if (this.cw !== w) return; this.cw = null; this.cwFor = null; this.handleBack(t); setTimeout(() => this.syncBack(), 0); };
+      this.cw = w;
+    } catch (e) { this.cwFor = null; }
+  }
+  // Same outcome as Esc: unsaved changes still ask before discarding.
+  handleBack(t) {
+    if (t === 'dialog') this.closeDialog(); else if (t === 'menu') this.closeMenu(); else if (t === 'picker') this.closePicker();
+    else if (t === 'edit') this.requestCloseEdit(); else if (t === 'sheet') this.requestCloseSheet(); else if (t === 'details') this.back();
+  }
+  // Drag handle: dragging the 48px handle strip down moves the sheet with the pointer. Releasing past 30% of the sheet's
+  // height (or a quick downward flick) dismisses it; anything less settles back. Unsaved text asks first, as Cancel does.
+  onSheetDragStart = e => {
+    const handle = e.target.closest && e.target.closest('.m3-bottomsheet-handle');
+    if (!handle || (e.pointerType === 'mouse' && e.button !== 0) || this.state.form.saving) return;
+    e.preventDefault();
+    const panel = e.currentTarget, layer = panel.closest('[data-layer="sheet"]'), scrim = layer && layer.querySelector('.m3-scrim');
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!panel.closest('[data-reduce-motion="true"]');
+    const sy = e.clientY, H = panel.offsetHeight, trail = [{ y: sy, t: performance.now() }]; let dy = 0;
+    try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+    panel.style.animation = 'none'; layer.dataset.dragging = '';
+    const move = ev => {
+      const t = performance.now(); trail.push({ y: ev.clientY, t }); while (trail.length > 2 && t - trail[0].t > 100) trail.shift();
+      dy = Math.max(0, ev.clientY - sy);
+      panel.style.transition = 'none'; panel.style.transform = dy ? 'translateY(' + dy + 'px)' : '';
+      if (scrim) { scrim.style.transition = 'none'; scrim.style.opacity = String(1 - Math.min(1, dy / H)); }
+    };
+    const end = ev => {
+      handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', end); handle.removeEventListener('pointercancel', end);
+      delete layer.dataset.dragging;
+      // Flick speed over the last 100 ms of movement; none if the pointer paused before release.
+      const now = performance.now(), a = trail[0], z = trail[trail.length - 1];
+      const v = now - z.t > 80 || z.t - a.t < 16 ? 0 : (z.y - a.y) / (z.t - a.t);
+      const dismiss = ev.type === 'pointerup' && (dy >= H * 0.3 || (v > 0.5 && dy >= 24));
+      if (dismiss && !this.formDirty()) {
+        panel.style.transition = rm ? 'none' : 'transform 200ms var(--md-sys-motion-easing-emphasized-accelerate)'; panel.style.transform = 'translateY(' + H + 'px)';
+        if (scrim) { scrim.style.transition = rm ? 'none' : 'opacity 200ms linear'; scrim.style.opacity = '0'; }
+        setTimeout(() => { if (this.state.sheet) this.closeSheet(); }, rm ? 0 : 200);
+        return;
+      }
+      panel.style.transition = rm || !dy ? 'none' : 'transform 250ms var(--md-sys-motion-easing-emphasized-decelerate)'; panel.style.transform = '';
+      if (scrim) { scrim.style.transition = rm ? 'none' : 'opacity 250ms linear'; scrim.style.opacity = ''; }
+      if (dismiss) this.requestCloseSheet();
+    };
+    handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+  };
   ensureObserver() {
     const r = this.screenRef.current;
     if (!r || this.observed === r) return;
@@ -1113,7 +1220,8 @@ class Component extends DCLogic {
       ],
       setThemePref: this.setThemePref,
       scrolledToday: s.scrolledToday, scrolledDetail: s.scrolledDetail,
-      onScrollToday: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onScrollToday: e => { this.layoutAppBar(); const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onSheetDragStart: this.onSheetDragStart,
       onScrollDetail: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledDetail) this.setState({ scrolledDetail: v }); },
       isReady, notReady: !isReady, isLoading: s.loadState === 'loading',
       progress: total ? completed.length / total : 0,

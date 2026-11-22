@@ -32,7 +32,7 @@ They have **not** been tested with a screen reader on a real device, on real pho
 - Today at 320 × 568, 390 × 844, 844 × 390 (phone landscape) and 640 × 400 (a 1280 × 800 window at 200% zoom)
 - The landing page in light and dark
 
-**Result: 0 violations** (final run, 22 November: 56 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
+**Result: 0 violations** (final run, 22 November: 65 tests passed, 0 failed). axe also reported 15 items it could not decide on its own ("needs review": 13 contrast, 2 bypass). All of them were checked by hand; see section 2. An earlier run reported 40, mostly the hidden iOS swipe Delete buttons; those buttons are now hidden until a row is swiped, and their contrast was measured by hand anyway.
 
 While a modal dialog or menu is open, three best-practice rules are switched off for that run: `landmark-one-main`, `page-has-heading-one` and `region`. In that state the page behind is intentionally inert, so those rules can't apply. All WCAG rules still run.
 
@@ -157,6 +157,46 @@ The values marked "Implementation decision" were chosen for this web prototype. 
 | Delete on the details page as the accessible alternative | Implementation decision. Native iOS exposes swipe actions to VoiceOver through the actions rotor, which a web page can't replicate |
 | Circular, separated action buttons (reported for iOS 26) | Not adopted. Only an unconfirmed forum report describes it, and Apple's documentation doesn't show it |
 
+### Android Material 3 refinements (22 November)
+
+A comparison with Material 3 and Android guidance led to four targeted changes. Each has regression tests, and each was checked at 320, 360, 390 and 430 px and in phone landscape, in light, dark and reduced motion. The new tests fail on the previous build and pass on this one.
+
+| # | Change | Before | Now |
+| --- | --- | --- | --- |
+| 19 | Keyboard and the New task sheet | Chrome on Android, by default, doesn't resize the page when the keyboard opens, so the keyboard could cover the lower part of the sheet, including Create | The page opts in to resizing with the keyboard (`interactive-widget=resizes-content`). The sheet then fits above it and scrolls inside; the field being typed in is kept in view |
+| 20 | Android Back | Back left the prototype from any screen | Back closes the top layer first (dialog, menu, date picker, edit, New task sheet), then returns from a task's details to Today. Unsaved text still asks before discarding. On Today, Back works as usual |
+| 21 | Bottom sheet drag handle | The handle could not be dragged, and was drawn at 40% (2.0:1 light, 2.7:1 dark) | Dragging the handle down moves the sheet; a long drag or a quick flick closes it, a short drag settles back. Only the handle strip starts a drag, so scrolling the form never closes the sheet. Drawn at full strength (8.4:1 light, 10.0:1 dark) |
+| 22 | Large top app bar | The large title never collapsed; in phone landscape the list had 162 of 390 px | As the list scrolls, the large title slides under the top bar and a small "Today" fades in; progress and filters stay pinned. In landscape the list gets 246 px. Scrolling back to the top restores it |
+
+How Back is implemented: with the CloseWatcher web API, which browsers use for Android Back and, on desktop, Esc. It adds no browser history entries, so it can't trap a visitor or disturb normal forward and back navigation. CloseWatcher is supported in current Chrome, Chrome for Android, Samsung Internet and Firefox. In older browsers Back behaves as before. A custom History API approach was considered and not used, because it adds history entries and is fragile inside an embed.
+
+Accessibility checks for these changes:
+
+- **2.4.11 Focus not obscured:** the list reserves space under the pinned bar and filters, so keyboard focus scrolls clear of them. Tested by tabbing through the list at 320 × 568, 390 × 844 and 844 × 390.
+- **2.5.1 / 2.5.7:** dragging is optional. Cancel, a tap on the scrim, Esc and Back all close the sheet without a drag.
+- **1.4.11 Non-text contrast:** the handle now passes in light and dark.
+- **Focus:** dragging the handle doesn't take focus from the field being typed in; after the sheet closes, focus returns to the New task button.
+- **Reduced motion:** the sheet follows the pointer as before, but settling and closing happen without animation.
+- axe reports 0 violations with the bar collapsed and with the sheet open, in light and dark, at every width tested.
+
+Evidence: `docs/screens/qa/9-android-app-bar.png` and `docs/screens/qa/10-android-sheet.png`, rendered with the fixed date (21 November 2026). The keyboard image shows a window shrunk to keyboard height, which is what the setting produces; it is not a real keyboard.
+
+#### Which Android behaviours follow Material 3, and which are implementation decisions
+
+| Behaviour | Basis |
+| --- | --- |
+| The sheet moves above the keyboard | Documented: Compose's modal bottom sheet applies keyboard (IME) padding by default |
+| Back closes a sheet, then a dialog, then returns to the previous screen | Documented: Android Back navigates back through recent screens, and Compose modal sheets close on Back by default |
+| A modal sheet can be dragged down to close; the handle marks where to drag | Documented in Material Components and Compose |
+| Handle colour: on-surface-variant, 32 × 4 | Documented M3 token values |
+| The large top app bar collapses into the small bar as content scrolls | Documented scroll behaviour of Compose's large app bars |
+| Close the sheet after 30% of its height, or a quick downward flick | Implementation decision, not an M3 specification |
+| Only the 48 px handle strip starts a drag | Implementation decision, to avoid closing the form while scrolling it. Native sheets also respond to drags on their content |
+| Back uses CloseWatcher; no history entries | Implementation decision for the web |
+| Back on Today leaves the prototype | Browser behaviour, kept deliberately so a visitor is never trapped |
+| The collapsed bar keeps its 56 px row (Compose collapses to 64 dp) and does not snap to fully open or closed | Implementation decision, to keep the approved layout unchanged at rest |
+| The drag handle is not focusable | Implementation decision. Native Android makes it actionable only when an accessibility service is on, which a web page can't detect; Cancel, Esc and Back cover the same need |
+
 ### Earlier, during the design prototype work (recorded in the repository history)
 
 - Accessible names, roles and states added where the Material 3 design-system components didn't expose them: text-field labels, descriptions and invalid state; dialog labels; the top app bar heading; list semantics.
@@ -208,7 +248,7 @@ These are known gaps. Each needs a person, a real device, or both.
 
 1. **No screen-reader testing.** VoiceOver (iOS Safari, macOS Safari), TalkBack (Android Chrome) and NVDA or JAWS (Windows) have not been used. Announcements were checked in the accessibility tree, not heard.
 2. **Chromium only.** Safari and Firefox were not tested. Safari matters most for the iOS prototype.
-3. **No real devices.** Touch behaviour, safe areas, the on-screen keyboard and the swipe gesture were tested only in emulation.
+3. **No real devices.** Touch behaviour, safe areas, the on-screen keyboard, the iOS swipe, the Android sheet drag and the Android Back gesture were tested only in emulation. On a real Android phone, confirm that the sheet sits above the keyboard and that the Back gesture closes layers, both standalone and inside the Framer embed (an embedding page controls its own keyboard behaviour, so inside an iframe the keyboard may still cover the sheet).
 4. **Operating-system text size.** iOS Dynamic Type and Android font scale don't apply to web pages the way they do to native apps. Browser zoom and text spacing were tested; large system font settings in mobile browsers were not.
 5. **Windows High Contrast / forced colours** was not tested.
 6. **Dates only.** Tasks have a due date but no due time, so there is no time picker to test.
