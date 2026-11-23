@@ -47,7 +47,7 @@
       --ios-red:#D70015;--ios-red-soft:rgba(215,0,21,.1);--ios-red-deep:#B0000E;
       --ios-glass:rgba(255,255,255,.72);--ios-glass-strong:rgba(250,250,252,.94);--ios-glass-edge:rgba(255,255,255,.8);
       --ios-glass-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.10);
-      --ios-dim:rgba(0,0,0,.22);--ios-seg-on:#FFFFFF;--ios-progress-track:rgba(120,120,128,.2);
+      --ios-dim:rgba(0,0,0,.22);--ios-seg-on:#FFFFFF;--ios-seg-edge:#6C6C70;--ios-progress-track:rgba(120,120,128,.2);
       --ios-ease:cubic-bezier(.32,.72,0,1);
       color-scheme:light;
       --md-sys-color-primary:#994A2F;--md-sys-color-on-primary:#FFFFFF;--md-sys-color-primary-container:#FFDBCE;--md-sys-color-on-primary-container:#7A3319;--md-sys-color-secondary:#76574B;--md-sys-color-tertiary:#3D5B6B;--md-sys-color-on-surface:#211A17;--md-sys-color-surface-container-lowest:#FFFFFF}
@@ -60,7 +60,7 @@
       --ios-red:#FF6961;--ios-red-soft:rgba(255,105,97,.16);--ios-red-deep:#FF8A84;
       --ios-glass:rgba(44,44,46,.72);--ios-glass-strong:rgba(44,44,46,.94);--ios-glass-edge:rgba(255,255,255,.14);
       --ios-glass-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.4);
-      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-progress-track:rgba(120,120,128,.36);
+      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-seg-edge:#8E8E93;--ios-progress-track:rgba(120,120,128,.36);
       color-scheme:dark;
       --md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-surface-container-lowest:#130D0A;
       --dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5}
@@ -73,7 +73,7 @@
       --ios-red:#FF6961;--ios-red-soft:rgba(255,105,97,.16);--ios-red-deep:#FF8A84;
       --ios-glass:rgba(44,44,46,.72);--ios-glass-strong:rgba(44,44,46,.94);--ios-glass-edge:rgba(255,255,255,.14);
       --ios-glass-shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.4);
-      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-progress-track:rgba(120,120,128,.36);
+      --ios-dim:rgba(0,0,0,.5);--ios-seg-on:#636366;--ios-seg-edge:#8E8E93;--ios-progress-track:rgba(120,120,128,.36);
       color-scheme:dark;
       --md-sys-color-primary:#FFB59B;--md-sys-color-on-primary:#5C1A05;--md-sys-color-primary-container:#7A3319;--md-sys-color-on-primary-container:#FFDBCE;--md-sys-color-secondary:#E6BEAF;--md-sys-color-tertiary:#A6CBDE;--md-sys-color-on-surface:#EEE0DA;--md-sys-color-surface-container-lowest:#130D0A;
       --dt-tally-card:var(--md-sys-color-on-primary-container);--dt-tally-fold:var(--md-sys-color-primary);--dt-tally-face:var(--md-sys-color-on-primary);--dt-tally-box:var(--md-sys-color-primary-container);--dt-tally-box-on:var(--md-sys-color-primary-container);--dt-tally-box-off:none;--dt-tally-check:var(--md-sys-color-on-primary-container);--dt-tally-rule:var(--md-sys-color-on-primary);--dt-tally-rule-op:.45;--dt-tally-line-w:3;--dt-tally-limb-w:5.5}}
@@ -135,8 +135,8 @@
 
     /* Segmented control */
     .seg{display:flex;flex-wrap:wrap;gap:2px;padding:2px;border-radius:20px;background:var(--ios-fill)}
-    .seg button{flex:1 1 0;min-width:max-content;min-height:36px;padding:6px 8px;border:none;border-radius:18px;background:none;color:var(--ios-label);font-size:14px;line-height:18px;font-weight:500;letter-spacing:-.15px;cursor:pointer;margin:0;transition:background 200ms var(--ios-ease)}
-    .seg button[aria-pressed="true"]{background:var(--ios-seg-on);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 .5px 1px rgba(0,0,0,.08)}
+    .seg button{flex:1 1 0;min-width:max-content;min-height:36px;padding:5px 7px;border:1px solid transparent;border-radius:18px;background:none;color:var(--ios-label);font-size:14px;line-height:18px;font-weight:500;letter-spacing:-.15px;cursor:pointer;margin:0;transition:background 200ms var(--ios-ease)}
+    .seg button[aria-pressed="true"]{background:var(--ios-seg-on);border-color:var(--ios-seg-edge);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.12),0 .5px 1px rgba(0,0,0,.08)}
     .seg button:disabled{opacity:.45;cursor:default}
 
     /* UIProgressView on a native progress element */
@@ -157,6 +157,14 @@
     [data-ios-screen] .f-input:focus-visible{outline:none}
     .f-wrap:focus-within{--f-ring:var(--ios-tint)}
     .f-wrap[data-invalid="true"]{--f-ring:var(--ios-red)}
+    /* Forced colours drop backgrounds and box-shadows: give fields and the selected segment real borders (UAT D-05, D-06). */
+    @media (forced-colors: active){
+      .f-wrap{border:1px solid CanvasText}
+      .f-wrap:focus-within{outline:2px solid Highlight;outline-offset:1px}
+      .seg button{border-color:Canvas}
+      [data-layer="picker"] > [role="dialog"]{border:1px solid CanvasText}
+      .seg button[aria-pressed="true"]{forced-color-adjust:none;border-color:Highlight;background:Highlight;color:HighlightText}
+    }
     [data-layer="sheet"] .grp,[data-layer="edit"] .grp{background:var(--ios-sheet-cell)}
 
     .cal-day{width:40px;height:40px;border-radius:50%;border:none;margin:0;padding:0;font-size:20px;line-height:24px;letter-spacing:.38px;cursor:pointer;font-variant-numeric:tabular-nums}
@@ -437,7 +445,7 @@
                     <p id="sup-title" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Enter a title for this task</span></p>
                   </sc-if>
                   <sc-if value="{{ v.titleOk }}" hint-placeholder-val="{{ true }}">
-                    <p id="sup-title" class="f-foot t-foot">Required</p>
+                    <p id="sup-title" class="f-foot t-foot" style="display:flex;justify-content:space-between;gap:12px"><span>Required</span><span>{{ v.titleCount }}</span></p>
                   </sc-if>
                 </div>
                 <div class="f-sec">
@@ -498,7 +506,7 @@
                     <p id="sup-title" class="f-foot t-foot" style="display:flex;align-items:center;gap:5px;color:var(--ios-red)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"></circle><path d="M12 7v6" stroke="var(--ios-sheet-bg)" stroke-width="2.4" stroke-linecap="round"></path><circle cx="12" cy="16.6" r="1.4" fill="var(--ios-sheet-bg)"></circle></svg><span>Enter a title for this task</span></p>
                   </sc-if>
                   <sc-if value="{{ v.titleOk }}" hint-placeholder-val="{{ true }}">
-                    <p id="sup-title" class="f-foot t-foot">Required</p>
+                    <p id="sup-title" class="f-foot t-foot" style="display:flex;justify-content:space-between;gap:12px"><span>Required</span><span>{{ v.titleCount }}</span></p>
                   </sc-if>
                 </div>
                 <div class="f-sec">
@@ -683,7 +691,7 @@ class Component extends DCLogic {
   initialLoad() {
     if (this.C.reviewState() !== 'None') return { tasks: [], loadState: 'loading' };
     const r = this.store.load();
-    this.storeStatus = r.status; this.lastSaved = r.tasks;
+    this.storeStatus = r.status; this.storeSkipped = r.skipped || 0; this.lastSaved = r.tasks;
     return { tasks: r.tasks, loadState: 'ready' };
   }
   monthKey(d) { return this.keyOf(new Date(d.getFullYear(), d.getMonth(), 1)); }
@@ -714,6 +722,8 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     this.syncOnboardAttr();
     if (this.sim() !== 'None') this.load(); else this.afterLoad();
+    // Re-render on a new day so the date, groups and due labels stay current (UAT D-07).
+    this.offDay = this.C.onDayChange(day => this.setState({ day }));
     this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } })); };
     window.addEventListener('resize', this.onResize);
     // Keep other open tabs of this prototype in step.
@@ -741,6 +751,7 @@ class Component extends DCLogic {
     clearTimeout(this.slowT);
     Object.values(this.tm || {}).forEach(c => c.destroy()); this.tm = {};
     clearTimeout(this.lt); clearTimeout(this.st); clearTimeout(this.svt); clearTimeout(this.at); clearTimeout(this.ft);
+    this.offDay && this.offDay();
     this.mq && this.mq.removeEventListener('change', this.onMq);
     this.onStorage && window.removeEventListener('storage', this.onStorage);
     this.onDocKey && document.removeEventListener('keydown', this.onDocKey);
@@ -849,6 +860,7 @@ class Component extends DCLogic {
     this.announce(this.state.tasks.length + ' tasks loaded');
     if (this.storeStatus === 'memory') setTimeout(() => this.showSnack('Changes won’t be saved in this browser'), 600);
     if (this.storeStatus === 'recovered') setTimeout(() => this.showSnack('Saved tasks couldn’t be read, so the sample tasks were restored'), 600);
+    if (this.storeStatus === 'partial') setTimeout(() => this.showSnack(this.storeSkipped === 1 ? '1 saved task couldn’t be read and was skipped' : this.storeSkipped + ' saved tasks couldn’t be read and were skipped'), 600);
   }
   announce(msg) { if (!this.state.onboarded) { this.pendingAnnounce = msg; return; } clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: msg }), 60); }
   setFilter(f) {
@@ -1040,7 +1052,9 @@ class Component extends DCLogic {
   // Calendar keys: arrows (crossing months), Home/End (start/end of week), PageUp/PageDown (month), Shift+Page (year).
   moveDay(e) {
     const p = this.state.picker; if (!p) return;
-    const k = e.target.dataset.day; if (!k) return;
+    // Start from the state's focused day: focus moves after the render, so rapid presses would otherwise read a stale target.
+    if (!e.target.dataset.day) return;
+    const k = p.focus || e.target.dataset.day;
     const d = this.fromKey(k);
     let nd = null;
     const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -d.getDay(), End: 6 - d.getDay() }[e.key];
@@ -1053,8 +1067,10 @@ class Component extends DCLogic {
     e.preventDefault();
     const nk = this.keyOf(nd), mk = this.monthKey(nd);
     if (mk !== p.month) this.announce(this.monthLabel(mk));
-    this.setState({ picker: { ...p, month: mk, focus: nk } });
-    this.focusLater('[data-layer="picker"] [data-day="' + nk + '"]');
+    // Focus the new day as soon as it renders (not on a timer): grid cells are reused across months, so a key pressed
+    // before a delayed focus would land on whichever date now fills the old cell (UAT D-04).
+    const sel = '[data-layer="picker"] [data-day="' + nk + '"]';
+    this.setState({ picker: { ...p, month: mk, focus: nk } }, () => { const el = this.q(sel); if (el) el.focus(); else this.focusLater(sel); });
   }
 
   // alerts
@@ -1253,18 +1269,19 @@ class Component extends DCLogic {
     const total = s.tasks.length, completed = s.tasks.filter(t => t.done);
 
     let empty = null;
-    if (s.loadState === 'error') empty = { errTally: true, title: 'Couldn’t Load Your Tasks', body: 'Something went wrong. Please try again.', hasAction: true, actionLabel: 'Try Again', retryIcon: true, addIcon: false, onAction: this.retry };
+    if (s.loadState === 'error') empty = { errTally: true, title: 'Couldn’t Load Your Tasks', body: 'Your saved tasks weren’t changed. Try again.', hasAction: true, actionLabel: 'Try Again', retryIcon: true, addIcon: false, onAction: this.retry };
     else if (isReady && !sections.length) {
       const base = { retryIcon: false, addIcon: true, actionLabel: 'New Task', onAction: this.openSheet };
       if (!total) empty = { ...base, tally: true, title: 'No Tasks Yet', body: 'Add your first task to plan your day.', hasAction: true };
-      else if (s.filter === 'active') empty = { ...base, title: 'All Caught Up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: true };
+      // No button here: the New Task button stays on screen, and this filter state only reports (UAT D-03).
+      else if (s.filter === 'active') empty = { ...base, title: 'All Caught Up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: false };
       else empty = { ...base, title: 'Nothing Completed Yet', body: 'Tasks you check off will appear here.', hasAction: false };
     }
     if (empty) { empty.tally = !!empty.tally; empty.errTally = !!empty.errTally; empty.iconMode = !empty.tally && !empty.errTally; }
     const tSet = this.todaySet(s.tasks);
     const allDone = {
       mount: isReady && s.view === 'today',
-      show: isReady && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
+      show: isReady && !empty && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
       body: this.C.tasks.allDoneMessage(s.tasks)
     };
     allDone.hidden = !allDone.show;
@@ -1297,10 +1314,10 @@ class Component extends DCLogic {
 
     let dlg = { role: 'dialog', headline: '', body: '', cancel: 'Cancel', confirm: '', hasConfirm: true };
     if (s.dialog) {
-      if (s.dialog.kind === 'delete') dlg = { role: 'alertdialog', headline: 'Delete Task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', cancel: 'Cancel', confirm: 'Delete', hasConfirm: true };
+      if (s.dialog.kind === 'delete') dlg = { role: 'alertdialog', headline: 'Delete Task?', body: '“' + (t ? t.title : '') + '” will be deleted.', cancel: 'Cancel', confirm: 'Delete', hasConfirm: true };
       else if (s.dialog.kind === 'discardNew') dlg = { role: 'alertdialog', headline: 'Discard New Task?', body: 'The details you entered won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard', hasConfirm: true };
       else if (s.dialog.kind === 'reset') dlg = { role: 'alertdialog', headline: 'Reset Demo?', body: 'This restores the sample tasks and default settings, and shows the welcome screen again. Your changes in this demo will be lost.', cancel: 'Cancel', confirm: 'Reset', hasConfirm: true };
-      else if (s.dialog.kind === 'about') dlg = { role: 'dialog', headline: 'About This Prototype', body: 'Daily Tasks is an interactive web prototype designed by Akis Kounellis (akiskounellis.com), following Apple’s Human Interface Guidelines. It runs in your browser and is not a native iOS app. Your tasks are saved only in this browser.', cancel: 'OK', confirm: '', hasConfirm: false };
+      else if (s.dialog.kind === 'about') dlg = { role: 'dialog', headline: 'About This Prototype', body: 'Daily Tasks is an interactive web prototype following Apple’s Human Interface Guidelines. Product vision, design direction and evaluation by Akis Kounellis (akiskounellis.com); AI-assisted interface generation and development by Claude. It runs in your browser and is not a native iOS app. Your tasks are saved only in this browser.', cancel: 'OK', confirm: '', hasConfirm: false };
       else dlg = { role: 'alertdialog', headline: 'Discard Changes?', body: 'Your edits to this task won’t be saved.', cancel: 'Keep Editing', confirm: 'Discard', hasConfirm: true };
     }
 
@@ -1351,7 +1368,7 @@ class Component extends DCLogic {
       requestCloseEdit: this.requestCloseEdit, onSubmitEdit: this.onSubmitEdit,
       form: { ...f, savingStr: f.saving ? 'true' : 'false', notSaving: !f.saving },
       createLabel: f.saving ? 'Creating task' : 'Add task',
-      v: { titleInvalid, titleOk: !titleInvalid, titleInvalidStr: titleInvalid ? 'true' : 'false', dateInvalid, dueDesc: dateInvalid ? 'due-error' : undefined },
+      v: { titleInvalid, titleOk: !titleInvalid, titleCount: (f.title || '').length >= 60 ? (f.title || '').length + '/' + this.C.LIMITS.title : '', titleInvalidStr: titleInvalid ? 'true' : 'false', dateInvalid, dueDesc: dateInvalid ? 'due-error' : undefined },
       onTitle: this.onTitle, onNotes: this.onNotes,
       dueOpts,
       cal: this.calVals(tk), closePicker: this.closePicker, confirmPicker: this.confirmPicker,

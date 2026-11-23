@@ -2,7 +2,7 @@
 // Runs against dist/ with Playwright (Chromium) and axe-core. Usage: npm test
 // Writes tests/results.json (used by docs/accessibility-report.md) and exits non-zero on any failure.
 import { chromium } from 'playwright';
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { serve } from '../serve.mjs';
 
@@ -205,7 +205,7 @@ for (const plat of ['ios', 'android']) {
   await test(`${plat}: switching platform goes to the other prototype`, async () => {
     const { ctx, page } = await newPage(); await start(page, plat);
     await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(300);
-    await page.getByRole(plat === 'android' ? 'menuitem' : 'button', { name: plat === 'android' ? /switch to ios/i : /view android version/i }).click();
+    await page.getByRole(plat === 'android' ? 'menuitem' : 'button', { name: plat === 'android' ? /view ios version/i : /view android version/i }).click();
     await page.waitForURL(`**/${L.other}/`);
     noProblems(page); await ctx.close();
   });
@@ -590,6 +590,190 @@ await test('desktop presentation: the Android device frame appears at the same w
     }
     assert(g.ios.framed === g.android.framed && Math.abs(g.ios.h - g.android.h) <= 1 && Math.abs(g.ios.cx - g.android.cx) <= 1, `${w}x${h}: ` + JSON.stringify(g));
   }
+});
+
+// UAT CORRECTIVE CYCLE (23 Nov 2026): one targeted test per confirmed defect, D-01 to D-12.
+console.log('\nUAT DEFECTS');
+const openMenuItem = async (page, plat, name) => { await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(350); await page.locator('[data-layer="menu"]').getByText(name, { exact: true }).click(); await page.waitForTimeout(450); };
+for (const plat of ['ios', 'android']) {
+  await test(`${plat}: D-01 delete confirmation doesn't say "permanently" and Undo still follows`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(600); await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(450);
+    const body = (await page.locator('[data-layer="dialog"]').innerText()).replace(/\s+/g, ' ');
+    assert(!/permanently/i.test(body) && body.includes('“Renew car registration” will be deleted.'), 'dialog: ' + body);
+    await page.locator('[data-layer="dialog"]').getByRole('button', { name: 'Delete', exact: true }).click(); await page.waitForTimeout(700);
+    assert(await page.getByRole('button', { name: 'Undo' }).isVisible(), 'Undo should follow the delete');
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-02 About dialog uses the approved attribution`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat); await openMenuItem(page, plat, plat === 'ios' ? 'About This Prototype' : 'About this prototype');
+    const body = (await page.locator('[data-layer="dialog"]').innerText()).replace(/\s+/g, ' ');
+    assert(!/designed by/i.test(body) && body.includes('Product vision, design direction and evaluation by Akis Kounellis') && body.includes('AI-assisted interface generation and development by Claude'), 'about: ' + body);
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-03 with every task done, the Active filter shows one message, and the floating button is the only add action`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } }); await start(page, plat);
+    // Today's tasks done while others stay open: the All view keeps its "All done for today" card.
+    for (const t of ['Renew car registration', 'Submit Q4 budget draft to Priya', 'Review pull request #482']) { await page.getByRole('checkbox', { name: 'Complete task: ' + t }).click({ force: true }); await page.waitForTimeout(1500); }
+    assert(await page.locator('[data-all-done]').isVisible(), 'All view should still show the all-done card');
+    await page.getByRole('button', { name: 'Active', exact: true }).or(page.getByRole('radio', { name: 'Active' })).first().click(); await page.waitForTimeout(400);
+    for (let i = 0; i < 6; i++) { const cb = page.getByRole('checkbox', { name: /^Complete task:/ }).first(); if (!(await cb.count())) break; await cb.click({ force: true }); await page.waitForTimeout(1500); }
+    await page.waitForTimeout(500);
+    const msgs = await page.locator('main').getByText(/Enjoy the rest of your day/).filter({ visible: true }).count();
+    const adds = await page.locator('main').getByRole('button', { name: /^(New Task|Add task)$/ }).filter({ visible: true }).count();
+    assert(msgs === 1 && !(await page.locator('[data-all-done]').isVisible()), `Active empty state: ${msgs} messages, card visible ${await page.locator('[data-all-done]').isVisible()}`);
+    assert(adds === 0 && await page.locator('[data-fab] button').isVisible(), `add buttons in the list: ${adds}; the floating button stays the one add action`);
+    await page.screenshot({ path: `${SHOTS}${plat}-uat-d03-active-done.png` });
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-06 text fields keep visible borders in forced colours`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, forcedColors: 'active' }); await start(page, plat);
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    const r = await page.evaluate(() => ['#in-title', '#in-notes'].map(sel => { const el = document.querySelector('[data-layer="sheet"] ' + sel); const box = el.closest('.m3-field-box, .f-wrap'); const s = getComputedStyle(box);
+      return { sel, style: s.borderTopStyle, w: parseFloat(s.borderTopWidth), bottom: s.borderBottomStyle }; }));
+    assert(r.every(x => x.style !== 'none' && x.w >= 1 && x.bottom !== 'none'), 'field borders in forced colours: ' + JSON.stringify(r));
+    await page.screenshot({ path: `${SHOTS}${plat}-uat-d06-forced-sheet.png` });
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-07 an open page rolls over to the new day at midnight`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, timezoneId: 'Europe/Athens' });
+    await page.clock.install({ time: new Date('2026-11-23T23:59:00+02:00') }); await start(page, plat);
+    const date = () => page.evaluate(() => document.body.innerText.match(/(Monday|Tuesday), November \d+/)?.[0]);
+    assert(await date() === 'Monday, November 23', 'start date ' + await date());
+    await page.clock.runFor(90000); await page.waitForTimeout(300);
+    assert(await date() === 'Tuesday, November 24', 'after midnight, idle: ' + await date());
+    const sub = (await taskRow(page, 'Renew car registration').innerText()).replace(/\s+/g, ' ');
+    assert(/Due 3 days ago/.test(sub), 'overdue label not refreshed: ' + sub);
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-08 one damaged saved task is skipped; the valid tasks are kept and backed up`, async () => {
+    const key = `dailyTasks.${plat}.tasks`, raw = JSON.stringify({ schema: 1, savedAt: new Date().toISOString(), tasks: [
+      { id: 'a', title: 'Kept task one', notes: '', due: null, done: false, completedAt: null, createdAt: new Date().toISOString() },
+      { id: 'b', title: 'Kept task two', notes: '', due: null, done: true, completedAt: new Date().toISOString(), createdAt: new Date().toISOString() },
+      { id: 'bad', title: 42, due: null } ] });
+    const { ctx, page } = await newPage(); await ctx.addInitScript(([k, v]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); localStorage.setItem('dailyTasks.onboarded', '1'); localStorage.setItem('dailyTasksIOS.onboarded', '1'); sessionStorage.setItem('seeded', '1'); } }, [key, raw]);
+    await start(page, plat); await page.waitForTimeout(600);
+    assert(await page.locator('[data-open]').count() === 2 && await taskRow(page, 'Kept task one').count() === 1, 'rows: ' + await page.locator('[data-open]').count());
+    const msg = (await page.locator('[role=status],[role=alert]').allInnerTexts()).join(' ');
+    assert(/1 saved task couldn’t be read and was skipped/.test(msg), 'message: ' + msg);
+    assert(await page.evaluate(([k, v]) => localStorage.getItem(k + '.unreadable') === v, [key, raw]), 'backup not kept');
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-08 plural count, and a list with nothing readable falls back to the samples`, async () => {
+    const key = `dailyTasks.${plat}.tasks`, ok = { id: 'a', title: 'Kept task', notes: '', due: null, done: false, completedAt: null, createdAt: new Date().toISOString() };
+    for (const [tasks, rows, re] of [[[ok, { id: 7 }, null], 1, /^2 saved tasks couldn’t be read and were skipped$/], [[{ id: 7 }, { title: 'no id' }], 8, /^Saved tasks couldn’t be read, so the sample tasks were restored$/]]) {
+      const raw = JSON.stringify({ schema: 1, savedAt: new Date().toISOString(), tasks });
+      const { ctx, page } = await newPage(); await ctx.addInitScript(([k, v]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem(k, v); localStorage.setItem('dailyTasks.onboarded', '1'); localStorage.setItem('dailyTasksIOS.onboarded', '1'); sessionStorage.setItem('seeded', '1'); } }, [key, raw]);
+      await start(page, plat); await page.waitForTimeout(600);
+      const msgs = (await page.locator('[role=status],[role=alert]').allInnerTexts()).map(t => t.trim()).filter(Boolean);
+      assert(await page.locator('[data-open]').count() === rows && msgs.some(m => re.test(m)), `rows ${await page.locator('[data-open]').count()}, messages ${JSON.stringify(msgs)}`);
+      assert(await page.evaluate(([k, v]) => localStorage.getItem(k + '.unreadable') === v, [key, raw]), 'backup not kept');
+      // The readable tasks were saved back, so a reload shows them without repeating the message.
+      await page.reload(); await page.waitForTimeout(1500);
+      const again = (await page.locator('[role=status],[role=alert]').allInnerTexts()).join(' ');
+      assert(await page.locator('[data-open]').count() === rows && !/couldn’t be read/.test(again), 'after reload: ' + again);
+      noProblems(page); await ctx.close();
+    }
+  });
+  await test(`${plat}: D-12 "weren’t changed" is true: a failed load, and a failed retry, leave saved data untouched`, async () => {
+    for (const q of ['?state=error', '?state=error-retry-fails']) {
+      const { ctx, page } = await newPage(); await start(page, plat); await page.waitForTimeout(400);
+      await taskRow(page, 'Renew car registration').getByRole('checkbox').or(page.getByRole('checkbox', { name: 'Complete task: Renew car registration' })).first().click({ force: true }); await page.waitForTimeout(1500);
+      const snap = () => page.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, k.endsWith('.tasks') ? JSON.parse(localStorage.getItem(k)).tasks : localStorage.getItem(k)])));
+      const before = await snap();
+      await page.goto(page.url().split('?')[0] + q); await page.waitForTimeout(1400);
+      assert(/weren’t changed/.test(await page.locator('main').innerText()), q + ': message missing');
+      if (q.endsWith('fails')) { await page.locator('[data-empty-action] button').click(); await page.waitForTimeout(1400); assert(/weren’t changed/.test(await page.locator('main').innerText()), 'retry: message missing'); }
+      assert(await snap() === before, q + ': saved data changed');
+      noProblems(page); await ctx.close();
+    }
+  });
+  await test(`${plat}: forced colours: the sheet, dialog, menu and date picker each keep a visible edge`, async () => {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, forcedColors: 'active' }); await start(page, plat);
+    const edge = layer => page.evaluate(l => { const root = document.querySelector(`[data-layer="${l}"]`);
+      return [...root.querySelectorAll('*')].some(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 150 && r.height > 120 && r.width < innerWidth + 1 && s.borderTopStyle !== 'none' && parseFloat(s.borderTopWidth) >= 1 && s.borderLeftStyle !== 'none'; }); }, layer);
+    const found = {};
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700); found.sheet = await edge('sheet');
+    await page.locator('[data-layer="sheet"]').getByRole('button', { name: plat === 'ios' ? /Pick a Date/ : /Pick a date/ }).click(); await page.waitForTimeout(600); found.picker = await edge('picker');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+    await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(400); found.menu = await edge('menu');
+    await page.locator('[data-layer="menu"]').getByText(plat === 'ios' ? 'About This Prototype' : 'About this prototype', { exact: true }).click(); await page.waitForTimeout(500); found.dialog = await edge('dialog');
+    // The iOS sheet fills the screen, so it needs no edge of its own.
+    if (plat === 'ios') delete found.sheet;
+    assert(Object.values(found).every(Boolean), 'edges: ' + JSON.stringify(found));
+    noProblems(page); await ctx.close();
+  });
+  await test(`${plat}: D-12 load error explains what happened without repeating the heading`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat, '?state=error'); await page.waitForTimeout(1400);
+    const t = (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+    assert(t.includes('Your saved tasks weren’t changed. Try again.') && !/Something went wrong/.test(t), 'error copy: ' + t.slice(0, 160));
+    noProblems(page); await ctx.close();
+  });
+}
+for (const plat of ['ios', 'android']) await test(`${plat}: D-04 date picker keeps every rapid arrow-key press, with Enter straight after`, async () => {
+  const { ctx, page } = await newPage(); await start(page, plat);
+  const sheet = page.locator('[data-layer="sheet"]');
+  await page.locator('[data-fab] button').click(); await page.waitForTimeout(600); await sheet.locator('#in-title').fill('Rapid keys');
+  await sheet.getByRole('button', { name: plat === 'ios' ? /Pick a Date/ : /Pick a date/ }).click(); await page.waitForTimeout(600);
+  // No waits: key repeat outpaces any delayed focus. Ten days on from Mon 23 Nov crosses into December.
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
+  const got = await page.evaluate(() => document.activeElement.getAttribute('aria-label') || '');
+  assert(/December 3, 2026/.test(got), 'focus straight after the presses: ' + got);
+  await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+  await page.getByRole('button', { name: plat === 'ios' ? 'Done' : 'OK', exact: true }).click(); await page.waitForTimeout(300);
+  await sheet.getByRole('button', { name: plat === 'ios' ? 'Add task' : 'Create', exact: true }).click(); await page.waitForTimeout(1300);
+  const sub = (await taskRow(page, 'Rapid keys').innerText()).replace(/\s+/g, ' ');
+  assert(/Dec 3/.test(sub), 'saved date: ' + sub);
+  noProblems(page); await ctx.close();
+});
+await test('ios: D-05 selected filter segment is marked at 3:1 in light and dark, and in forced colours', async () => {
+  const lum = c => { const [r, g, b] = c.match(/[\d.]+/g).slice(0, 3).map(Number).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, colorScheme: scheme }); await start(page, 'ios');
+    const s = await page.evaluate(() => { const b = document.querySelector('[aria-label="Filter tasks"] [aria-pressed="true"]'), g = b.parentElement, cs = getComputedStyle(b);
+      // Composite the translucent track over the first opaque backdrop behind it.
+      const rgba = c => { const v = c.match(/[\d.]+/g).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+      const layers = []; for (let e = g; e; e = e.parentElement) { const c = rgba(getComputedStyle(e).backgroundColor); if (c[3] > 0) layers.push(c); if (c[3] === 1) break; }
+      let out = layers.length && layers[layers.length - 1][3] === 1 ? layers.pop().slice(0, 3) : [255, 255, 255];
+      for (const c of layers.reverse()) out = out.map((v, i) => c[i] * c[3] + v * (1 - c[3]));
+      return { border: cs.borderTopColor, style: cs.borderTopStyle, w: parseFloat(cs.borderTopWidth), track: 'rgb(' + out.map(Math.round).join(', ') + ')' }; });
+    assert(s.style !== 'none' && s.w >= 1 && cr(s.border, s.track) >= 3, `${scheme}: selected border ${JSON.stringify(s)} ratio ${cr(s.border, s.track).toFixed(2)}`);
+    await page.locator('[aria-label="Filter tasks"]').screenshot({ path: `${SHOTS}ios-uat-d05-segmented-${scheme}.png` });
+    noProblems(page); await ctx.close();
+  }
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 }, forcedColors: 'active' }); await start(page, 'ios');
+  const f = await page.evaluate(() => [...document.querySelectorAll('[aria-label="Filter tasks"] button')].map(b => { const s = getComputedStyle(b); return { p: b.getAttribute('aria-pressed'), style: s.borderTopStyle, w: parseFloat(s.borderTopWidth), c: s.borderTopColor, bg: s.backgroundColor }; }));
+  const on = f.find(x => x.p === 'true'), off = f.filter(x => x.p === 'false');
+  assert(on.style !== 'none' && on.w >= 1 && off.every(x => x.c !== on.c && x.bg !== on.bg), 'forced colours: ' + JSON.stringify(f));
+  await page.locator('[aria-label="Filter tasks"]').screenshot({ path: `${SHOTS}ios-uat-d05-segmented-forced.png` });
+  noProblems(page); await ctx.close();
+});
+await test('ios: D-09 title shows a character count from 60 characters', async () => {
+  const { ctx, page } = await newPage(); await start(page, 'ios');
+  await page.locator('[data-fab] button').click(); await page.waitForTimeout(600);
+  const footer = () => page.locator('[data-layer="sheet"] #sup-title').innerText();
+  await page.locator('#in-title').fill('a'.repeat(59)); assert(!/\/80/.test(await footer()), 'counter too early: ' + await footer());
+  await page.locator('#in-title').fill('a'.repeat(65)); assert(/65\/80/.test(await footer()), 'no counter at 65: ' + await footer());
+  await page.locator('#in-title').fill('a'.repeat(120)); assert(/80\/80/.test(await footer()), 'no counter at the limit: ' + await footer());
+  await page.locator('[data-layer="sheet"]').screenshot({ path: `${SHOTS}ios-uat-d09-counter.png` });
+  noProblems(page); await ctx.close();
+});
+await test('android: D-10 menu names the platform switch "View iOS version", like the page header', async () => {
+  const { ctx, page } = await newPage(); await start(page, 'android');
+  await page.getByRole('button', { name: 'More options' }).click(); await page.waitForTimeout(350);
+  const items = await page.locator('[data-layer="menu"]').innerText();
+  assert(/View iOS version/.test(items) && !/Switch to iOS version/.test(items), 'menu: ' + items.replace(/\s+/g, ' '));
+  noProblems(page); await ctx.close();
+});
+await test('site: D-11 a 404 page exists with links to both prototypes and passes axe', async () => {
+  assert(existsSync(new URL('../dist/404.html', import.meta.url)), 'dist/404.html missing');
+  const { ctx, page } = await newPage({ viewport: { width: 390, height: 844 } }); await page.goto(`${BASE}/404.html`); await page.waitForTimeout(300);
+  assert(await page.getByRole('heading', { level: 1 }).innerText() === 'Page not found', 'heading');
+  assert(await page.getByRole('link', { name: 'Explore iOS Prototype' }).getAttribute('href') === '/ios/' && await page.getByRole('link', { name: 'Explore Android Prototype' }).getAttribute('href') === '/android/', 'links');
+  assert(await page.evaluate(() => document.querySelector('meta[name=robots]')?.content) === 'noindex', 'noindex');
+  await axe(page, '404 page'); await page.screenshot({ path: `${SHOTS}site-404.png` });
+  noProblems(page); await ctx.close();
 });
 
 console.log('\nVISUAL REGRESSIONS');

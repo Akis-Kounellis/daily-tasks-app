@@ -32,7 +32,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | # | Check | Expected | Auto |
 | --- | --- | --- | --- |
 | 3.1 | Open **Pick a date** | The calendar opens on the selected date with focus on it | Yes |
-| 3.2 | Move with arrow keys, Page Up / Page Down, Home / End; confirm with Enter | The focused day moves as expected; the chosen date shows in the sheet | Partly (arrow keys and Enter) |
+| 3.2 | Move with arrow keys, Page Up / Page Down, Home / End; confirm with Enter. Also hold an arrow key down, then press Enter at once | The focused day moves one day per press, none are lost; the chosen date shows in the sheet | Partly (arrow keys, rapid presses and Enter) |
 | 3.3 | Choose a date in the past and confirm | "Choose today or a later date" appears; the task can't be saved | Yes |
 | 3.4 | Edit a task that is already overdue | Its existing past date is allowed; other past dates are not | Manual |
 
@@ -45,7 +45,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 4.3 | Tick a task's checkbox in the list | It moves to Completed after a short pause; an **Undo** appears | Yes |
 | 4.4 | Choose **Undo** | The task is open again in its original place | Yes |
 | 4.5 | **Mark as Complete** / **Reopen Task** on the details page | Status changes and is saved | Manual |
-| 4.6 | Complete every task due today | The "All done for today" message with Tally appears | Manual |
+| 4.6 | Complete every task due today | The "All done for today" message with Tally appears | Yes |
 | 4.7 | Collapse and expand a section header | The section hides and shows; the header announces its state | Manual |
 
 ## 5. Filters
@@ -54,7 +54,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | --- | --- | --- | --- |
 | 5.1 | **Completed** | Only the 2 completed sample tasks | Yes |
 | 5.2 | **Active** | Only the 6 open sample tasks | Yes |
-| 5.3 | A filter with no matching tasks | A short empty message for that filter (not the first-run empty state) | Manual |
+| 5.3 | A filter with no matching tasks | A short empty message for that filter (not the first-run empty state). With every task done, Active shows one message only, without the "All done for today" card or a second add button | Partly (Active) |
 
 ## 6. Delete
 
@@ -97,6 +97,9 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 8.4 | `?state=error-retry-fails` | Try again fails again with a clear message | Manual |
 | 8.5 | `?state=save-error`, create a task | The first save fails with a message and keeps the text; the second succeeds | Manual |
 | 8.6 | Block site data in the browser and open the prototype | It works and says changes won't be saved in this browser | Yes |
+| 8.7 | Saved data with one or more damaged tasks | The other tasks load; a message says how many were skipped ("1 saved task…", "2 saved tasks…") | Yes |
+| 8.8 | Leave the prototype open past midnight | The date, groups and due labels move to the new day without any tap | Yes (emulated clock) |
+| 8.9 | Open an address that doesn't exist, such as `/missing` | A "Page not found" page with links to both prototypes (status 404 once deployed) | Partly (page content; the status needs the deployed site) |
 
 ## 9. Layout and devices
 

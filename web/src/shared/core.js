@@ -197,19 +197,23 @@
     });
   }
 
+  // Throws only when the file itself is unreadable. A task without a text id or title is skipped and counted, so one
+  // damaged entry doesn't cost the others (UAT D-08).
   function revive(raw) {
     var data = JSON.parse(raw);
     if (!data || data.schema !== SCHEMA || !Array.isArray(data.tasks)) throw new Error('Unsupported data');
-    return data.tasks.map(function (t) {
-      if (typeof t.id !== 'string' || typeof t.title !== 'string') throw new Error('Bad task');
-      return { id: t.id, title: t.title, notes: t.notes || '', due: /^\d{4}-\d{2}-\d{2}$/.test(t.due || '') ? t.due : null,
-        done: !!t.done, completedAt: t.completedAt ? new Date(t.completedAt) : null, createdAt: new Date(t.createdAt || Date.now()) };
+    var tasks = [], skipped = 0;
+    data.tasks.forEach(function (t) {
+      if (!t || typeof t.id !== 'string' || typeof t.title !== 'string') { skipped++; return; }
+      tasks.push({ id: t.id, title: t.title, notes: t.notes || '', due: /^\d{4}-\d{2}-\d{2}$/.test(t.due || '') ? t.due : null,
+        done: !!t.done, completedAt: t.completedAt ? new Date(t.completedAt) : null, createdAt: new Date(t.createdAt || Date.now()) });
     });
+    return { tasks: tasks, skipped: skipped };
   }
 
   /**
    * createStore('ios' | 'android')
-   *   load()  -> { tasks, status: 'saved' | 'sample' | 'recovered' | 'memory' }
+   *   load()  -> { tasks, status: 'saved' | 'sample' | 'partial' (with skipped) | 'recovered' | 'memory' }
    *   save(tasks), reset() -> sample tasks, onExternalChange(cb) for other tabs
    * Preference keys are passed in so each page keeps the names its boot script reads.
    */
@@ -223,7 +227,14 @@
         if (!persistent) return { tasks: sampleTasks(), status: 'memory' };
         var raw = localStorage.getItem(key);
         if (!raw) { var fresh = sampleTasks(); this.save(fresh); return { tasks: fresh, status: 'sample' }; }
-        try { return { tasks: revive(raw), status: 'saved' }; } catch (e) {
+        try {
+          var r = revive(raw);
+          if (!r.skipped) return { tasks: r.tasks, status: 'saved' };
+          // Some tasks were damaged: keep the original as a backup, then keep the readable ones.
+          try { localStorage.setItem(key + '.unreadable', raw); } catch (e2) {}
+          if (!r.tasks.length) throw new Error('No readable tasks');
+          this.save(r.tasks); return { tasks: r.tasks, status: 'partial', skipped: r.skipped };
+        } catch (e) {
           try { localStorage.setItem(key + '.unreadable', raw); } catch (e2) {}
           var s = sampleTasks(); this.save(s); return { tasks: s, status: 'recovered' };
         }
@@ -242,7 +253,7 @@
         return s;
       },
       onExternalChange: function (cb) {
-        var h = function (e) { if (e.key === key && e.newValue) { try { cb(revive(e.newValue)); } catch (err) {} } };
+        var h = function (e) { if (e.key === key && e.newValue) { try { cb(revive(e.newValue).tasks); } catch (err) {} } };
         window.addEventListener('storage', h);
         return function () { window.removeEventListener('storage', h); };
       }
@@ -260,6 +271,25 @@
     return { frame: frame, wide: wide, scale: frame ? Math.round(scale * 1000) / 1000 : 1 };
   }
 
+  /**
+   * Calls cb(dayKey) when the calendar day changes while the page stays open (UAT D-07): a timer for just after
+   * local midnight, plus a check whenever the page is shown or focused again, since timers sleep in background tabs.
+   */
+  function onDayChange(cb) {
+    var day = todayKey(), t = null;
+    function check() { var k = todayKey(); if (k !== day) { day = k; cb(k); } }
+    function arm() {
+      clearTimeout(t);
+      var n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 1);
+      t = setTimeout(function () { check(); arm(); }, next - n);
+    }
+    function wake() { if (document.visibilityState !== 'hidden') { check(); arm(); } }
+    arm();
+    document.addEventListener('visibilitychange', wake);
+    window.addEventListener('focus', wake);
+    return function () { clearTimeout(t); document.removeEventListener('visibilitychange', wake); window.removeEventListener('focus', wake); };
+  }
+
   /** ?state=loading|error|error-retry-fails|save-error|empty shows a state for review and screenshots. */
   function reviewState() {
     var s = new URLSearchParams(window.location.search).get('state');
@@ -275,6 +305,7 @@
       allDoneMessage: allDoneMessage, filterAnnouncement: filterAnnouncement },
     form: { blank: blankForm, forTask: formFor, dueKey: dueKey, modeFor: modeFor, validate: validate, dirty: formDirty },
     createStore: createStore,
+    onDayChange: onDayChange,
     shellLayout: shellLayout,
     reviewState: reviewState
   };

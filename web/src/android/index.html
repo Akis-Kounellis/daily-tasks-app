@@ -81,6 +81,13 @@
     [data-dt-screen] [tabindex="-1"]:is([role=heading],h1,h2):focus-visible{outline:var(--md-focus-ring-width) solid var(--md-focus-ring-color);outline-offset:var(--md-focus-ring-offset, 2px);border-radius:var(--md-sys-shape-corner-extra-small, 4px)}
     /* Reflow shim: DS dialog actions don't wrap, which clips them at 200% zoom. */
     [data-dt-screen] .m3-dialog-actions{flex-wrap:wrap}
+    /* Forced colours drop backgrounds, shadows and the scrim: draw real borders on fields (UAT D-06) and on the
+       sheet, dialog, menu and date picker surfaces, so each overlay stays distinct from the screen behind it. */
+    @media (forced-colors: active){
+      [data-dt-screen] .m3-field-box{border:1px solid CanvasText}
+      [data-dt-screen] :is(.m3-bottomsheet,.m3-dialog,.m3-menu,.m3-datepicker){border:1px solid CanvasText}
+      [data-dt-screen] .m3-field[data-focused=true] .m3-field-box{outline:2px solid Highlight;outline-offset:1px}
+    }
     @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
     [data-reduce-motion="true"] *,[data-reduce-motion="true"] *::before,[data-reduce-motion="true"] *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
     /* Bottom sheet drag handle: the 48px strip is the drag area (the form below never starts a drag). Handle drawn in
@@ -368,7 +375,7 @@
             <div data-menu-panel="true" style="position:absolute;top:52px;right:8px;transform-origin:top right;animation:dt-pop 150ms var(--md-sys-motion-easing-emphasized-decelerate)">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.Menu" density="{{ menuDensity }}" hint-size="220px,160px">
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="Reset demo" on-click="{{ menuReset }}" hint-size="220px,48px"></x-import>
-                <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="Switch to iOS version" on-click="{{ menuSwitch }}" hint-size="220px,48px"></x-import>
+                <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="View iOS version" on-click="{{ menuSwitch }}" hint-size="220px,48px"></x-import>
                 <x-import component-from-global-scope="Material3DesignSystem_000db0.MenuItem" label="About this prototype" on-click="{{ menuAbout }}" hint-size="220px,48px"></x-import>
               </x-import>
             </div>
@@ -476,7 +483,7 @@ class Component extends DCLogic {
   initialLoad() {
     if (this.C.reviewState() !== 'None') return { tasks: [], loadState: 'loading' };
     const r = this.store.load();
-    this.storeStatus = r.status; this.lastSaved = r.tasks;
+    this.storeStatus = r.status; this.storeSkipped = r.skipped || 0; this.lastSaved = r.tasks;
     return { tasks: r.tasks, loadState: 'ready' };
   }
   blankForm() { return this.C.form.blank(); }
@@ -505,6 +512,8 @@ class Component extends DCLogic {
     this.mountedAt = Date.now();
     this.syncOnboardAttr();
     if (this.sim() !== 'None') this.load(); else this.afterLoad();
+    // Re-render on a new day so the date, groups and due labels stay current (UAT D-07).
+    this.offDay = this.C.onDayChange(day => this.setState({ day }));
     // Resize also covers the on-screen keyboard (interactive-widget=resizes-content): keep the field being edited in view.
     this.onResize = () => { cancelAnimationFrame(this.rz); this.rz = requestAnimationFrame(() => this.setState({ win: { w: window.innerWidth, h: window.innerHeight } }, () => this.keepFieldInView())); };
     window.addEventListener('resize', this.onResize);
@@ -576,6 +585,7 @@ class Component extends DCLogic {
     clearTimeout(this.slowT);
     Object.values(this.tm || {}).forEach(c => c.destroy()); this.tm = {};
     clearTimeout(this.lt); clearTimeout(this.st); clearTimeout(this.svt); clearTimeout(this.at);
+    this.offDay && this.offDay();
     this.mo && this.mo.disconnect();
     this.mq && this.mq.removeEventListener('change', this.onMq);
     this.onStorage && window.removeEventListener('storage', this.onStorage);
@@ -729,6 +739,7 @@ class Component extends DCLogic {
     this.announce(this.state.tasks.length + ' tasks loaded');
     if (this.storeStatus === 'memory') setTimeout(() => this.showSnack('Changes won’t be saved in this browser'), 600);
     if (this.storeStatus === 'recovered') setTimeout(() => this.showSnack('Saved tasks couldn’t be read, so the sample tasks were restored'), 600);
+    if (this.storeStatus === 'partial') setTimeout(() => this.showSnack(this.storeSkipped === 1 ? '1 saved task couldn’t be read and was skipped' : this.storeSkipped + ' saved tasks couldn’t be read and were skipped'), 600);
   }
   announce(msg) { if (!this.state.onboarded) { this.pendingAnnounce = msg; return; } clearTimeout(this.at); this.setState({ live: '' }); this.at = setTimeout(() => this.setState({ live: msg }), 60); }
   setFilter(f) {
@@ -1158,11 +1169,12 @@ class Component extends DCLogic {
     const total = s.tasks.length, completed = s.tasks.filter(t => t.done);
 
     let empty = null;
-    if (s.loadState === 'error') empty = { errTally: true, icon: 'Error', title: 'Couldn’t load your tasks', body: 'Something went wrong. Please try again.', hasAction: true, actionLabel: 'Try again', actionIcon: 'Refresh', variant: 'filled', onAction: this.retry, bg: 'var(--md-sys-color-error-container)', fg: 'var(--md-sys-color-on-error-container)' };
+    if (s.loadState === 'error') empty = { errTally: true, icon: 'Error', title: 'Couldn’t load your tasks', body: 'Your saved tasks weren’t changed. Try again.', hasAction: true, actionLabel: 'Try again', actionIcon: 'Refresh', variant: 'filled', onAction: this.retry, bg: 'var(--md-sys-color-error-container)', fg: 'var(--md-sys-color-on-error-container)' };
     else if (isReady && !sections.length) {
       const base = { bg: 'var(--md-sys-color-secondary-container)', fg: 'var(--md-sys-color-on-secondary-container)', variant: 'filled', actionIcon: 'Add', actionLabel: 'Add task', onAction: this.openSheet };
       if (!total) empty = { ...base, tally: true, icon: 'CheckBoxOutlineBlank', title: 'No tasks yet', body: 'Add your first task to plan your day.', hasAction: true };
-      else if (s.filter === 'active') empty = { ...base, icon: 'Check', title: 'All caught up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: true };
+      // No button here: the Add task button stays on screen, and this filter state only reports (UAT D-03).
+      else if (s.filter === 'active') empty = { ...base, icon: 'Check', title: 'All caught up', body: 'Every task is done. Enjoy the rest of your day.', hasAction: false };
       else empty = { ...base, icon: 'CheckBox', title: 'Nothing completed yet', body: 'Tasks you check off will appear here.', hasAction: false };
     }
 
@@ -1171,7 +1183,7 @@ class Component extends DCLogic {
     const allDone = {
       // Card + its Tally stay mounted (hidden) on Today so the mascot is ready the instant the card is revealed.
       mount: isReady && s.view === 'today',
-      show: isReady && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
+      show: isReady && !empty && s.view === 'today' && s.filter !== 'completed' && tSet.length > 0 && tSet.every(x => x.done) && !Object.keys(s.settling || {}).length,
       body: this.C.tasks.allDoneMessage(s.tasks)
     };
     allDone.hidden = !allDone.show;
@@ -1199,11 +1211,11 @@ class Component extends DCLogic {
     let dlg = { icon: undefined, headline: '', body: '', actions: null, isTheme: false };
     if (s.dialog) {
       const B = (label, onClick, k) => React.createElement(NS.Button, { key: k, variant: 'text', size: 's', onClick }, label);
-      if (s.dialog.kind === 'delete') dlg = { icon: 'Delete', headline: 'Delete task?', body: '“' + (t ? t.title : '') + '” will be permanently deleted.', actions: [B('Cancel', this.closeDialog, 'c'), B('Delete', this.confirmDialog, 'd')] };
+      if (s.dialog.kind === 'delete') dlg = { icon: 'Delete', headline: 'Delete task?', body: '“' + (t ? t.title : '') + '” will be deleted.', actions: [B('Cancel', this.closeDialog, 'c'), B('Delete', this.confirmDialog, 'd')] };
       else if (s.dialog.kind === 'theme') dlg = { headline: 'Choose theme', body: '', isTheme: true, actions: [B('Done', this.closeDialog, 'd')] };
       else if (s.dialog.kind === 'discardNew') dlg = { headline: 'Discard new task?', body: 'The details you entered won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
       else if (s.dialog.kind === 'reset') dlg = { headline: 'Reset demo?', body: 'This restores the sample tasks and default settings, and shows the welcome screen again. Your changes in this demo will be lost.', actions: [B('Cancel', this.closeDialog, 'c'), B('Reset', this.confirmDialog, 'r')] };
-      else if (s.dialog.kind === 'about') dlg = { headline: 'About this prototype', body: 'Daily Tasks is an interactive web prototype designed by Akis Kounellis (akiskounellis.com), following Material Design 3. It runs in your browser and is not a native Android app. Your tasks are saved only in this browser.', actions: [B('Close', this.closeDialog, 'c')] };
+      else if (s.dialog.kind === 'about') dlg = { headline: 'About this prototype', body: 'Daily Tasks is an interactive web prototype following Material Design 3. Product vision, design direction and evaluation by Akis Kounellis (akiskounellis.com); AI-assisted interface generation and development by Claude. It runs in your browser and is not a native Android app. Your tasks are saved only in this browser.', actions: [B('Close', this.closeDialog, 'c')] };
       else dlg = { headline: 'Discard changes?', body: 'Your edits to this task won’t be saved.', actions: [B('Keep editing', this.closeDialog, 'c'), B('Discard', this.confirmDialog, 'd')] };
     }
 

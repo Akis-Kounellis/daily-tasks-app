@@ -197,6 +197,28 @@ Evidence: `docs/screens/qa/9-android-app-bar.png` and `docs/screens/qa/10-androi
 | The collapsed bar keeps its 56 px row (Compose collapses to 64 dp) and does not snap to fully open or closed | Implementation decision, to keep the approved layout unchanged at rest |
 | The drag handle is not focusable | Implementation decision. Native Android makes it actionable only when an accessibility service is on, which a web page can't detect; Cancel, Esc and Back cover the same need |
 
+### UAT corrective cycle (23 November)
+
+The pre-release user acceptance test found twelve defects (D-01 to D-12, no P0 or P1). Each was reproduced on the previous build with a targeted test before it was fixed, and each test now passes on both platforms where the defect applies.
+
+| ID | Defect | Fix |
+| --- | --- | --- |
+| D-01 | The delete confirmation said "permanently", but Undo follows | The dialog now says the task "will be deleted" |
+| D-02 | The About dialog's attribution differed from the approved credits | The About text uses the approved attribution |
+| D-03 | With every task done, the Active filter showed two messages and two add buttons | The "All done for today" card is hidden while a filter's empty state shows, and that state no longer has its own add button (the floating button remains) |
+| D-04 | iOS date picker: rapid arrow presses were lost, and Enter straight after could pick the wrong date | Each move starts from the picker's focused day, and focus moves as soon as the new day renders |
+| D-05 | iOS filter: the selected segment was 1.28:1 against its track (light), 2.84:1 (dark), and unmarked in forced colours (WCAG 1.4.11) | A 1 px edge in Apple's system grey: 4.09:1 against the track in light, 5.21:1 in dark. In forced colours the selected segment uses Highlight |
+| D-06 | Text field outlines disappeared in forced colours | Fields get a 1 px CanvasText border and a Highlight focus outline in forced colours |
+| D-07 | An open page kept the previous day's date and groups after midnight | The page re-renders at local midnight and when it's shown again |
+| D-08 | One damaged saved task discarded all saved tasks | Damaged tasks are skipped and counted; the rest are kept and the original is backed up |
+| D-09 | iOS title: the 80-character limit was silent | A counter (for example "65/80") appears from 60 characters |
+| D-10 | The platform switch had three different names | The Android menu now says "View iOS version", as the page header does |
+| D-11 | Unknown addresses returned the landing page with status 200 | A 404 page with links to both prototypes (`noindex`) |
+| D-12 | The load error said only "Something went wrong" | It now says the saved tasks weren't changed and to try again |
+| Review | In forced colours, the Android sheet, dialog, menu and date picker, and the iOS date picker card, had no visible edge | A 1 px CanvasText border on those surfaces, in forced colours only |
+
+Forced colours were checked with Chromium's emulation only, not in Windows High Contrast itself.
+
 ### Earlier, during the design prototype work (recorded in the repository history)
 
 - Accessible names, roles and states added where the Material 3 design-system components didn't expose them: text-field labels, descriptions and invalid state; dialog labels; the top app bar heading; list semantics.
@@ -217,7 +239,7 @@ Evidence: `docs/screens/qa/9-android-app-bar.png` and `docs/screens/qa/10-androi
 | 1.3.4 Orientation | Tested (portrait and landscape) |
 | 1.3.5 Identify input purpose | Not applicable (no personal-data fields) |
 | 1.4.1 Use of colour | Tested by manual review (overdue tasks also say "Overdue" or "Due 2 days ago") |
-| 1.4.3 Contrast (minimum), 1.4.11 Non-text contrast | Tested (axe plus the manual measurements above), light and dark |
+| 1.4.3 Contrast (minimum), 1.4.11 Non-text contrast | Tested (axe plus the manual measurements above), light and dark; forced colours emulated in Chromium |
 | 1.4.4 Resize text, 1.4.10 Reflow | Tested at 200% zoom, 320 px and landscape, Chromium only |
 | 1.4.12 Text spacing | Tested |
 | 1.4.13 Content on hover or focus | Not applicable (no tooltips or hover content) |
@@ -250,7 +272,7 @@ These are known gaps. Each needs a person, a real device, or both.
 2. **Chromium only.** Safari and Firefox were not tested. Safari matters most for the iOS prototype.
 3. **No real devices.** Touch behaviour, safe areas, the on-screen keyboard, the iOS swipe, the Android sheet drag and the Android Back gesture were tested only in emulation. On a real Android phone, confirm that the sheet sits above the keyboard and that the Back gesture closes layers, both standalone and inside the Framer embed (an embedding page controls its own keyboard behaviour, so inside an iframe the keyboard may still cover the sheet).
 4. **Operating-system text size.** iOS Dynamic Type and Android font scale don't apply to web pages the way they do to native apps. Browser zoom and text spacing were tested; large system font settings in mobile browsers were not.
-5. **Windows High Contrast / forced colours** was not tested.
+5. **Windows High Contrast** was not tested on Windows. Forced colours were checked only with Chromium's emulation (fields, the iOS filter, focus outlines, overlay edges).
 6. **Dates only.** Tasks have a due date but no due time, so there is no time picker to test.
 7. **The device frame on desktop** includes a decorative status bar and home indicator. They are hidden from assistive technology and are not part of the app.
 8. **No testing with disabled users.** No usability sessions were run.
