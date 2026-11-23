@@ -643,6 +643,8 @@ await test('landing page links to both prototypes and passes axe (light and dark
     await page.goto(`${BASE}/`); await page.waitForTimeout(300);
     assert(await page.getByRole('link', { name: 'Explore iOS Prototype' }).getAttribute('href') === 'ios/', 'iOS link');
     assert(await page.getByRole('link', { name: 'Explore Android Prototype' }).getAttribute('href') === 'android/', 'Android link');
+    const tally = await page.evaluate(() => [...document.querySelectorAll('.brand img')].filter(i => getComputedStyle(i).display !== 'none').map(i => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
+    assert(tally.length === 1 && tally[0].src === `tally-${scheme}.svg` && tally[0].ok, `landing ${scheme}: Tally variant ` + JSON.stringify(tally));
     await axe(page, `landing ${scheme}`);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     assert(over <= 0, 'overflow');
