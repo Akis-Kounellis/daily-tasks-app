@@ -1,142 +1,142 @@
 {
-  "ranAt": "2026-11-24T12:59:07.515Z",
+  "ranAt": "2026-11-24T14:05:36.609Z",
   "passed": 93,
   "failed": 0,
   "results": [
     {
       "name": "ios: first visit shows Welcome, loads with no errors or third-party requests",
       "ok": true,
-      "ms": 2218
+      "ms": 2007
     },
     {
       "name": "ios: create a task (validation, then success, then saved across reload)",
       "ok": true,
-      "ms": 4697
+      "ms": 4700
     },
     {
       "name": "ios: pick a future due date with the keyboard; past dates are refused",
       "ok": true,
-      "ms": 5820
+      "ms": 5924
     },
     {
       "name": "ios: open details, edit the title, saved across reload",
       "ok": true,
-      "ms": 4446
+      "ms": 4363
     },
     {
       "name": "ios: discarding unsaved edits asks first; Escape keeps editing",
       "ok": true,
-      "ms": 2775
+      "ms": 2685
     },
     {
       "name": "ios: complete with Undo; completion saved",
       "ok": true,
-      "ms": 4869
+      "ms": 4874
     },
     {
       "name": "ios: filters show the right tasks",
       "ok": true,
-      "ms": 2032
+      "ms": 1982
     },
     {
       "name": "ios: delete asks first, Undo restores it",
       "ok": true,
-      "ms": 3460
+      "ms": 3420
     },
     {
       "name": "ios: menu works by keyboard; Reset demo restores the first-visit state",
       "ok": true,
-      "ms": 5716
+      "ms": 5664
     },
     {
       "name": "ios: switching platform goes to the other prototype",
       "ok": true,
-      "ms": 1869
+      "ms": 1820
     },
     {
       "name": "ios: dark theme is saved and passes axe",
       "ok": true,
-      "ms": 3550
+      "ms": 3426
     },
     {
       "name": "ios: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1748
+      "ms": 1598
     },
     {
       "name": "ios: phone 390 px: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1734
+      "ms": 1639
     },
     {
       "name": "ios: phone in landscape: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1666
+      "ms": 1651
     },
     {
       "name": "ios: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1659
+      "ms": 1611
     },
     {
       "name": "ios: 390 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
       "ok": true,
-      "ms": 4700
+      "ms": 4640
     },
     {
       "name": "ios: 1440 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
       "ok": true,
-      "ms": 4670
+      "ms": 4665
     },
     {
       "name": "ios: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
       "ok": true,
-      "ms": 1650
+      "ms": 1653
     },
     {
       "name": "ios: reduced motion: Tally animations do not run",
       "ok": true,
-      "ms": 1629
+      "ms": 1618
     },
     {
       "name": "ios: blocked storage: app still works and says changes won’t be saved",
       "ok": true,
-      "ms": 2220
+      "ms": 2240
     },
     {
       "name": "ios: review states (?state=empty, error) render and pass axe",
       "ok": true,
-      "ms": 4236
+      "ms": 4229
     },
     {
       "name": "android: first visit shows Welcome, loads with no errors or third-party requests",
       "ok": true,
-      "ms": 1961
+      "ms": 1932
     },
     {
       "name": "android: create a task (validation, then success, then saved across reload)",
       "ok": true,
-      "ms": 4915
+      "ms": 4896
     },
     {
       "name": "android: pick a future due date with the keyboard; past dates are refused",
       "ok": true,
-      "ms": 6017
+      "ms": 5921
     },
     {
       "name": "android: open details, edit the title, saved across reload",
       "ok": true,
-      "ms": 4582
+      "ms": 4508
     },
     {
       "name": "android: discarding unsaved edits asks first; Escape keeps editing",
       "ok": true,
-      "ms": 2883
+      "ms": 2879
     },
     {
       "name": "android: complete with Undo; completion saved",
       "ok": true,
-      "ms": 4970
+      "ms": 4959
     },
     {
       "name": "android: filters show the right tasks",
@@ -146,327 +146,327 @@
     {
       "name": "android: delete asks first, Undo restores it",
       "ok": true,
-      "ms": 3611
+      "ms": 3537
     },
     {
       "name": "android: menu works by keyboard; Reset demo restores the first-visit state",
       "ok": true,
-      "ms": 5919
+      "ms": 5683
     },
     {
       "name": "android: switching platform goes to the other prototype",
       "ok": true,
-      "ms": 1963
+      "ms": 1825
     },
     {
       "name": "android: dark theme is saved and passes axe",
       "ok": true,
-      "ms": 3909
+      "ms": 3837
     },
     {
       "name": "android: 320 px (400% zoom equivalent): full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1836
+      "ms": 1657
     },
     {
       "name": "android: phone 390 px: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1841
+      "ms": 1801
     },
     {
       "name": "android: phone in landscape: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1877
+      "ms": 1695
     },
     {
       "name": "android: 200% zoom on a 1280 × 800 window: full screen, no horizontal scrolling, passes axe",
       "ok": true,
-      "ms": 1698
+      "ms": 1730
     },
     {
       "name": "android: 390 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
       "ok": true,
-      "ms": 4750
+      "ms": 4700
     },
     {
       "name": "android: 1440 px: focused controls are never fully hidden (WCAG 2.4.11), targets at least 24 px (WCAG 2.5.8)",
       "ok": true,
-      "ms": 4777
+      "ms": 4799
     },
     {
       "name": "android: text spacing override (WCAG 1.4.12) causes no horizontal overflow",
       "ok": true,
-      "ms": 1770
+      "ms": 1748
     },
     {
       "name": "android: reduced motion: Tally animations do not run",
       "ok": true,
-      "ms": 1681
+      "ms": 1644
     },
     {
       "name": "android: blocked storage: app still works and says changes won’t be saved",
       "ok": true,
-      "ms": 2262
+      "ms": 2265
     },
     {
       "name": "android: review states (?state=empty, error) render and pass axe",
       "ok": true,
-      "ms": 4388
+      "ms": 4292
     },
     {
       "name": "ios: swipe left reveals Delete; deleting offers Undo",
       "ok": true,
-      "ms": 2366
+      "ms": 2348
     },
     {
       "name": "ios: swipe regression: stays aligned when re-swiped, Delete grows with an over-drag, Undo restores the row at rest",
       "ok": true,
-      "ms": 5540
+      "ms": 5531
     },
     {
       "name": "ios: swipe shows the Delete label only when the whole word fits",
       "ok": true,
-      "ms": 2501
+      "ms": 2515
     },
     {
       "name": "ios: full swipe snaps the red action across the row and back (reduced motion: no-preference)",
       "ok": true,
-      "ms": 4079
+      "ms": 4088
     },
     {
       "name": "ios: full swipe snaps the red action across the row and back (reduced motion: reduce)",
       "ok": true,
-      "ms": 3640
+      "ms": 3512
     },
     {
       "name": "ios: an open swipe closes on scroll and on taps outside its row, without blocking other controls",
       "ok": true,
-      "ms": 7127
+      "ms": 7155
     },
     {
       "name": "android: keyboard: page resizes with the on-screen keyboard; the sheet fits, the field being typed in stays visible, Create stays reachable",
       "ok": true,
-      "ms": 16616
+      "ms": 16385
     },
     {
       "name": "android: Back closes the topmost layer first, keeps unsaved-change confirmation, adds no history entries",
       "ok": true,
-      "ms": 8808
+      "ms": 8761
     },
     {
       "name": "android: Back inside a cross-origin iframe (as in a Framer embed) closes the prototype layer, not the host page",
       "ok": true,
-      "ms": 3321
+      "ms": 3333
     },
     {
       "name": "android: bottom sheet drag handle: drag down to dismiss, short drags settle back, form drags never dismiss (reduced motion: no-preference)",
       "ok": true,
-      "ms": 7546
+      "ms": 7458
     },
     {
       "name": "android: bottom sheet drag handle: drag down to dismiss, short drags settle back, form drags never dismiss (reduced motion: reduce)",
       "ok": true,
-      "ms": 5870
+      "ms": 5706
     },
     {
       "name": "android: drag handle meets 3:1 non-text contrast in light and dark",
       "ok": true,
-      "ms": 4385
+      "ms": 4253
     },
     {
       "name": "android: 390 × 844: large top app bar collapses on scroll with no layout jump; filters stay pinned; focus stays clear",
       "ok": true,
-      "ms": 4035
+      "ms": 3843
     },
     {
       "name": "android: 844 × 390: large top app bar collapses on scroll with no layout jump; filters stay pinned; focus stays clear",
       "ok": true,
-      "ms": 3952
+      "ms": 3894
     },
     {
       "name": "android: 320 × 568: large top app bar collapses on scroll with no layout jump; filters stay pinned; focus stays clear",
       "ok": true,
-      "ms": 3945
+      "ms": 3864
     },
     {
       "name": "ios: swipe follows the pointer 1:1 in the scaled desktop frame and on phones; thresholds unchanged",
       "ok": true,
-      "ms": 9174
+      "ms": 9050
     },
     {
       "name": "desktop presentation: the Android device frame appears at the same window sizes as the iOS frame, at the same height and centred",
       "ok": true,
-      "ms": 14073
+      "ms": 13599
     },
     {
       "name": "ios: D-01 delete confirmation doesn't say \"permanently\" and Undo still follows",
       "ok": true,
-      "ms": 3188
+      "ms": 3194
     },
     {
       "name": "ios: D-02 About dialog uses the approved attribution",
       "ok": true,
-      "ms": 2274
+      "ms": 2177
     },
     {
       "name": "ios: D-03 with every task done, the Active filter shows one message, and the floating button is the only add action",
       "ok": true,
-      "ms": 11422
+      "ms": 11432
     },
     {
       "name": "ios: D-06 text fields keep visible borders in forced colours",
       "ok": true,
-      "ms": 2108
+      "ms": 2143
     },
     {
       "name": "ios: D-07 an open page rolls over to the new day at midnight",
       "ok": true,
-      "ms": 1674
+      "ms": 1656
     },
     {
       "name": "ios: D-08 one damaged saved task is skipped; the valid tasks are kept and backed up",
       "ok": true,
-      "ms": 1463
+      "ms": 1444
     },
     {
       "name": "ios: D-08 plural count, and a list with nothing readable falls back to the samples",
       "ok": true,
-      "ms": 6201
+      "ms": 6119
     },
     {
       "name": "ios: D-12 \"weren’t changed\" is true: a failed load, and a failed retry, leave saved data untouched",
       "ok": true,
-      "ms": 10986
+      "ms": 11067
     },
     {
       "name": "ios: forced colours: the sheet, dialog, menu and date picker each keep a visible edge",
       "ok": true,
-      "ms": 4771
+      "ms": 4745
     },
     {
       "name": "ios: D-12 load error explains what happened without repeating the heading",
       "ok": true,
-      "ms": 2716
+      "ms": 2705
     },
     {
       "name": "android: D-01 delete confirmation doesn't say \"permanently\" and Undo still follows",
       "ok": true,
-      "ms": 3294
+      "ms": 3340
     },
     {
       "name": "android: D-02 About dialog uses the approved attribution",
       "ok": true,
-      "ms": 2413
+      "ms": 2342
     },
     {
       "name": "android: D-03 with every task done, the Active filter shows one message, and the floating button is the only add action",
       "ok": true,
-      "ms": 11521
+      "ms": 11574
     },
     {
       "name": "android: D-06 text fields keep visible borders in forced colours",
       "ok": true,
-      "ms": 2273
+      "ms": 2186
     },
     {
       "name": "android: D-07 an open page rolls over to the new day at midnight",
       "ok": true,
-      "ms": 1744
+      "ms": 1747
     },
     {
       "name": "android: D-08 one damaged saved task is skipped; the valid tasks are kept and backed up",
       "ok": true,
-      "ms": 1567
+      "ms": 1517
     },
     {
       "name": "android: D-08 plural count, and a list with nothing readable falls back to the samples",
       "ok": true,
-      "ms": 6430
+      "ms": 6336
     },
     {
       "name": "android: D-12 \"weren’t changed\" is true: a failed load, and a failed retry, leave saved data untouched",
       "ok": true,
-      "ms": 11245
+      "ms": 11270
     },
     {
       "name": "android: forced colours: the sheet, dialog, menu and date picker each keep a visible edge",
       "ok": true,
-      "ms": 4874
+      "ms": 4842
     },
     {
       "name": "android: D-12 load error explains what happened without repeating the heading",
       "ok": true,
-      "ms": 2853
+      "ms": 2774
     },
     {
       "name": "ios: D-04 date picker keeps every rapid arrow-key press, with Enter straight after",
       "ok": true,
-      "ms": 4681
+      "ms": 4578
     },
     {
       "name": "android: D-04 date picker keeps every rapid arrow-key press, with Enter straight after",
       "ok": true,
-      "ms": 4634
+      "ms": 4638
     },
     {
       "name": "ios: D-05 selected filter segment is marked at 3:1 in light and dark, and in forced colours",
       "ok": true,
-      "ms": 4258
+      "ms": 4096
     },
     {
       "name": "ios: D-09 title shows a character count from 60 characters",
       "ok": true,
-      "ms": 2165
+      "ms": 2106
     },
     {
       "name": "android: D-10 menu names the platform switch \"View iOS version\", like the page header",
       "ok": true,
-      "ms": 1854
+      "ms": 1928
     },
     {
       "name": "site: D-11 a 404 page exists with links to both prototypes and passes axe",
       "ok": true,
-      "ms": 605
+      "ms": 603
     },
     {
       "name": "ios: full-screen layouts keep top controls at least 8 px from the screen edge",
       "ok": true,
-      "ms": 5988
+      "ms": 5887
     },
     {
       "name": "ios: page header is centred over the device frame when it wraps (tablet)",
       "ok": true,
-      "ms": 1317
+      "ms": 1295
     },
     {
       "name": "ios: task titles balance their last line (text-wrap: pretty)",
       "ok": true,
-      "ms": 1301
+      "ms": 1283
     },
     {
       "name": "android: full-screen layouts keep top controls at least 8 px from the screen edge",
       "ok": true,
-      "ms": 6317
+      "ms": 6294
     },
     {
       "name": "android: page header is centred over the device frame when it wraps (tablet)",
       "ok": true,
-      "ms": 1424
+      "ms": 1414
     },
     {
       "name": "android: task titles balance their last line (text-wrap: pretty)",
       "ok": true,
-      "ms": 1427
+      "ms": 1462
     },
     {
       "name": "ios: the labelled New Task button uses the opaque glass material",
       "ok": true,
-      "ms": 2597
+      "ms": 2632
     },
     {
       "name": "landing page links to both prototypes and passes axe (light and dark)",
       "ok": true,
-      "ms": 1312
+      "ms": 1184
     }
   ],
   "axe": [

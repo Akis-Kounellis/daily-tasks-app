@@ -418,11 +418,7 @@
 
         <sc-if value="{{ showWelcome }}" hint-placeholder-val="{{ true }}">
           <div data-layer="welcome" style="position:absolute;inset:0;z-index:65;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface)">
-            <header style="flex:none;display:flex;align-items:center;gap:8px;min-height:64px;padding:0 24px;box-sizing:border-box">
-              <dc-import name="Mascot" kind="note" mood="idle" size="{{ 28 }}" palette="auto" hint-size="28px,28px"></dc-import>
-              <p class="md-typescale-title-medium" style="margin:0;min-width:0;overflow-wrap:anywhere">Daily Tasks</p>
-            </header>
-            <main aria-labelledby="welcome-h" style="flex:1 0 auto;display:flex;flex-direction:column">
+            <main aria-labelledby="welcome-h" style="flex:1 0 auto;display:flex;flex-direction:column;padding-top:64px">
               <div style="flex:1 0 auto;display:flex;align-items:center;justify-content:center;padding:8px 24px">
                 <div style="position:relative;width:min(264px,100%);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center">
                   <div aria-hidden="true" style="position:absolute;inset:0;background:var(--dt-stage, var(--md-sys-color-secondary-container));-webkit-mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat;mask:url(assets/shapes/12-sided-cookie.svg) center/contain no-repeat"></div>
@@ -432,8 +428,9 @@
                   </div>
                 </div>
               </div>
-              <div style="flex:none;display:flex;flex-direction:column;gap:12px;padding:0 24px 32px;text-align:center">
-                <h1 id="welcome-h" class="md-typescale-display-small" style="margin:0;color:var(--md-sys-color-on-surface);text-wrap:balance;overflow-wrap:anywhere">Make room for what matters.</h1>
+              <div style="flex:none;display:flex;flex-direction:column;padding:0 24px 32px;text-align:center">
+                <p class="md-typescale-title-small-emphasized" style="margin:0 0 8px;color:var(--md-sys-color-primary)">Daily Tasks</p>
+                <h1 id="welcome-h" class="md-typescale-display-small-emphasized" style="margin:0 0 12px;color:var(--md-sys-color-on-surface);text-wrap:balance;overflow-wrap:anywhere">Make room for what matters.</h1>
                 <p class="md-typescale-body-large" style="margin:0;color:var(--md-sys-color-on-surface-variant);text-wrap:pretty">A little more clarity, one task at a time.</p>
               </div>
               <div style="flex:none;padding:0 24px 32px">
