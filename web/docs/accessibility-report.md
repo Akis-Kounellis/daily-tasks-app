@@ -276,6 +276,7 @@ These are known gaps. Each needs a person, a real device, or both.
 6. **Dates only.** Tasks have a due date but no due time, so there is no time picker to test.
 7. **The device frame on desktop** includes a decorative status bar and home indicator. They are hidden from assistive technology and are not part of the app.
 8. **No testing with disabled users.** No usability sessions were run.
+9. **Small desktop overflow (known, not changed).** At many desktop window sizes both prototype pages are 2 to 4 px taller than the window, because the frame-fit allowance in the shared layout is slightly smaller than the real header and padding. Browsers with classic scrollbars then show a vertical scrollbar, which moves both phones 7.5 px left of the window centre (they stay centred in the usable width). It affects iOS and Android equally and was left for a separate change to the shared layout.
 
 ## How to reproduce
 

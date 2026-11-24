@@ -715,15 +715,16 @@ for (const plat of ['ios', 'android']) await test(`${plat}: D-04 date picker kee
   const sheet = page.locator('[data-layer="sheet"]');
   await page.locator('[data-fab] button').click(); await page.waitForTimeout(600); await sheet.locator('#in-title').fill('Rapid keys');
   await sheet.getByRole('button', { name: plat === 'ios' ? /Pick a Date/ : /Pick a date/ }).click(); await page.waitForTimeout(600);
-  // No waits: key repeat outpaces any delayed focus. Ten days on from Mon 23 Nov crosses into December.
+  // No waits: key repeat outpaces any delayed focus. The target is ten days from today (computed, not hardcoded, so the test holds on any date).
+  const want = await page.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 10); return { long: d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }), short: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) }; });
   for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
   const got = await page.evaluate(() => document.activeElement.getAttribute('aria-label') || '');
-  assert(/December 3, 2026/.test(got), 'focus straight after the presses: ' + got);
+  assert(got.includes(want.long), `focus straight after the presses: ${got}, expected ${want.long}`);
   await page.keyboard.press('Enter'); await page.waitForTimeout(150);
   await page.getByRole('button', { name: plat === 'ios' ? 'Done' : 'OK', exact: true }).click(); await page.waitForTimeout(300);
   await sheet.getByRole('button', { name: plat === 'ios' ? 'Add task' : 'Create', exact: true }).click(); await page.waitForTimeout(1300);
   const sub = (await taskRow(page, 'Rapid keys').innerText()).replace(/\s+/g, ' ');
-  assert(/Dec 3/.test(sub), 'saved date: ' + sub);
+  assert(sub.includes(want.short), `saved date: ${sub}, expected ${want.short}`);
   noProblems(page); await ctx.close();
 });
 await test('ios: D-05 selected filter segment is marked at 3:1 in light and dark, and in forced colours', async () => {
