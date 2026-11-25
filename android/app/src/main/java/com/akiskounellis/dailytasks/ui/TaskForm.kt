@@ -1,6 +1,7 @@
 package com.akiskounellis.dailytasks.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -314,16 +315,19 @@ fun EditTaskDialog(task: TaskItem, onDismiss: () -> Unit, onSave: (String, Strin
                 )
             },
         ) { padding ->
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .imePadding()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                TaskFields(state, titleFocus, onDone = ::save)
+            BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+                val side = sideGutter(maxWidth)
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .imePadding()
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = side)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    TaskFields(state, titleFocus, onDone = ::save)
+                }
             }
         }
     }

@@ -61,15 +61,17 @@ struct ToastView: View {
             Button {
                 model.dismissToast()
             } label: {
+                // 44 × 44 pt touch target (HIG minimum); the glyph stays small.
                 Image(systemName: "xmark")
                     .font(.footnote.weight(.bold))
-                    .frame(width: 32, height: 32)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .foregroundStyle(Palette.secondaryText)
             .accessibilityLabel("Dismiss")
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 4)
         .padding(.horizontal, 10)
         .frame(minHeight: 52)
         .background(.regularMaterial, in: Capsule())

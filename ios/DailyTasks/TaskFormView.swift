@@ -25,6 +25,7 @@ struct TaskFormView: View {
     @FocusState private var titleFocused: Bool
 
     private static let titleLimit = 80
+    private static let counterFrom = 60
     private static let notesLimit = 500
 
     init(mode: Mode) {
@@ -97,8 +98,17 @@ struct TaskFormView: View {
                         Label("Enter a title for this task", systemImage: "exclamationmark.circle.fill")
                             .foregroundStyle(Palette.destructive)
                     } else {
-                        Text("Required")
-                            .foregroundStyle(Palette.secondaryText)
+                        // The count appears from 60 characters, so the 80 limit isn't silent (UAT D-09).
+                        HStack {
+                            Text("Required")
+                            Spacer()
+                            if title.count >= Self.counterFrom {
+                                Text("\(title.count)/\(Self.titleLimit)")
+                                    .monospacedDigit()
+                                    .accessibilityLabel("\(title.count) of \(Self.titleLimit) characters")
+                            }
+                        }
+                        .foregroundStyle(Palette.secondaryText)
                     }
                 }
 

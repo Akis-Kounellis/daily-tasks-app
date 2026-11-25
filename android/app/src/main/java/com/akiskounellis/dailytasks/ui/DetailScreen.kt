@@ -2,6 +2,7 @@ package com.akiskounellis.dailytasks.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -58,7 +60,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.akiskounellis.dailytasks.data.TaskLogic
 import kotlinx.coroutines.CoroutineScope
-import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,7 +75,7 @@ fun DetailScreen(
     val task = tasks.firstOrNull { it.id == taskId }
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val headingFocus = remember { FocusRequester() }
-    val today = LocalDate.now()
+    val today = rememberToday()
 
     LaunchedEffect(taskId) { runCatching { headingFocus.requestFocus() } }
 
@@ -96,15 +97,18 @@ fun DetailScreen(
         bottomBar = {
             if (task != null) {
                 Surface(color = MaterialTheme.colorScheme.surface) {
-                    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp)) {
+                    Box(
+                        Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         val toggle = { scope.showUndo(snackbar, vm.toggle(task.id, onToday = false)) }
                         if (task.done) {
-                            FilledTonalButton(onClick = toggle, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                            FilledTonalButton(onClick = toggle, modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().heightIn(min = 56.dp)) {
                                 Icon(Icons.AutoMirrored.Filled.Undo, null, modifier = Modifier.size(ButtonDefaults.IconSize))
                                 Text("Reopen task", modifier = Modifier.padding(start = 8.dp))
                             }
                         } else {
-                            Button(onClick = toggle, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                            Button(onClick = toggle, modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().heightIn(min = 56.dp)) {
                                 Icon(Icons.Filled.Check, null, modifier = Modifier.size(ButtonDefaults.IconSize))
                                 Text("Mark as complete", modifier = Modifier.padding(start = 8.dp))
                             }
@@ -122,7 +126,9 @@ fun DetailScreen(
         } else {
         val n = task.due?.let { TaskLogic.diff(it, today) }
         val overdue = TaskLogic.isOverdue(task, today)
-        Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
+        val side = sideGutter(maxWidth)
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = side)) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (overdue) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -175,6 +181,7 @@ fun DetailScreen(
             )
         }
         }
+        }
     }
 
     if (confirmDelete && task != null) {
@@ -182,7 +189,8 @@ fun DetailScreen(
             onDismissRequest = { confirmDelete = false },
             icon = { Icon(Icons.Filled.Delete, null) },
             title = { Text("Delete task?") },
-            text = { Text("“${task.title}” will be permanently deleted.") },
+            // Not "permanently": Undo follows (UAT D-01).
+            text = { Text("“${task.title}” will be deleted.") },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = false

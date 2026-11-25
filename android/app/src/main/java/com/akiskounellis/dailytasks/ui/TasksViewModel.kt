@@ -5,22 +5,32 @@ import android.content.Context
 import androidx.core.content.edit
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.akiskounellis.dailytasks.data.SaveQueue
 import com.akiskounellis.dailytasks.data.TaskItem
 import com.akiskounellis.dailytasks.data.TaskLogic
 import com.akiskounellis.dailytasks.data.TaskRepository
 import com.akiskounellis.dailytasks.data.ThemePref
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Result of an action the UI can offer to undo in a snackbar. */
 data class UndoableResult(val message: String, val undo: () -> Unit, val undoneMessage: String)
+
+/** ERROR: the saved file exists but couldn't be read. Nothing is saved until it loads (UAT D-12). */
+enum class LoadState { LOADING, READY, ERROR }
 
 class TasksViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = TaskRepository(application)
@@ -29,8 +39,27 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
     private val _tasks = MutableStateFlow<List<TaskItem>>(emptyList())
     val tasks: StateFlow<List<TaskItem>> = _tasks.asStateFlow()
 
-    private val _loaded = MutableStateFlow(false)
-    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+    private val _loadState = MutableStateFlow(LoadState.LOADING)
+    val loadState: StateFlow<LoadState> = _loadState.asStateFlow()
+
+    /** One-off snackbar messages: saved tasks that couldn't be read, or a save that failed. */
+    private val _messages = Channel<String>(Channel.BUFFERED)
+    val messages: Flow<String> = _messages.receiveAsFlow()
+
+    /**
+     * Saves run one at a time, always with the latest list, so rapid changes can't overlap or land out of order.
+     * Not tied to viewModelScope, so the last change is still written when the screen closes.
+     */
+    private val saveWarned = AtomicBoolean(false)
+    private val saves = SaveQueue<List<TaskItem>>(
+        scope = CoroutineScope(SupervisorJob()),
+        dispatcher = Dispatchers.IO,
+        write = repository::save,
+        onResult = { ok ->
+            if (ok) saveWarned.set(false)
+            else if (saveWarned.compareAndSet(false, true)) _messages.trySend("Couldn’t save changes")
+        },
+    )
 
     /** Just-completed tasks that stay in place (struck through) before moving to Completed. */
     private val _settling = MutableStateFlow<Set<String>>(emptySet())
@@ -48,34 +77,62 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
     private val _onboarded = MutableStateFlow(prefs.getBoolean(KEY_ONBOARDED, false))
     val onboarded: StateFlow<Boolean> = _onboarded.asStateFlow()
 
+    /** Debug demo mode keeps sample tasks in memory only. */
+    private var demo = false
+
     init {
+        load()
+    }
+
+    private fun load() {
+        _loadState.value = LoadState.LOADING
         viewModelScope.launch {
-            val stored = withContext(Dispatchers.IO) { repository.load() }
-            if (!demo) {
-                _tasks.value = stored
-                _loaded.value = true
+            val result = withContext(Dispatchers.IO) { repository.load() }
+            if (demo) return@launch
+            var notice: String? = null
+            _tasks.value = when (result) {
+                TaskRepository.LoadResult.NoFile, TaskRepository.LoadResult.Failed -> emptyList()
+                is TaskRepository.LoadResult.Loaded -> result.tasks
+                is TaskRepository.LoadResult.Partial -> {
+                    notice = if (result.skipped == 1) "1 saved task couldn’t be read and was skipped"
+                    else "${result.skipped} saved tasks couldn’t be read and were skipped"
+                    result.tasks
+                }
+                TaskRepository.LoadResult.Unreadable -> {
+                    notice = "Saved tasks couldn’t be read, so the list started empty"
+                    emptyList()
+                }
             }
+            _loadState.value = if (result == TaskRepository.LoadResult.Failed) LoadState.ERROR else LoadState.READY
+            notice?.let { _messages.trySend(it) }
         }
     }
 
-    fun task(id: String?): TaskItem? = _tasks.value.firstOrNull { it.id == id }
+    /** Try again on the load error state. */
+    fun retry() {
+        if (_loadState.value == LoadState.ERROR) load()
+    }
 
-    /** Debug demo mode keeps sample tasks in memory only. */
-    private var demo = false
+    override fun onCleared() {
+        saves.close()
+    }
+
+    fun task(id: String?): TaskItem? = _tasks.value.firstOrNull { it.id == id }
 
     fun startDemo(launch: DemoLaunch) {
         if (demo) return
         demo = true
         _tasks.value = DemoLaunch.sampleTasks()
-        _loaded.value = true
+        _loadState.value = LoadState.READY
         _onboarded.value = launch.screen != "welcome"
         launch.theme?.let { _themePref.value = it }
     }
 
     private fun commit(tasks: List<TaskItem>) {
         _tasks.value = tasks
-        if (demo) return
-        viewModelScope.launch(Dispatchers.IO) { repository.save(tasks) }
+        // Never write over a file that couldn't be read.
+        if (demo || _loadState.value != LoadState.READY) return
+        saves.submit(tasks)
     }
 
     fun setThemePref(pref: ThemePref) {

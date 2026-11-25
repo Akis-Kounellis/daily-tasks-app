@@ -10,7 +10,7 @@
 | `store/` | Privacy policy, App Store and Google Play listing text, store graphics and the release checklist. |
 | `prototype/` | The design prototypes (Material 3 and iOS) the apps are built from. |
 
-Every push to `main` builds and checks both apps on GitHub Actions (iOS build, Android tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
+Every push to `main` builds and checks both apps on GitHub Actions (iOS build and unit tests; Android unit tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
 
 ## The prototypes
 
@@ -108,7 +108,24 @@ The notes above cover the design prototypes in `prototype/`. For the web prototy
 | Minimum OS | iOS 17 | Android 8.0 (API 26) |
 | Storage | JSON file in Application Support | JSON file in the app's private files |
 | Network, accounts, tracking | None | None |
-| Design source | `prototype/Daily Tasks iOS.dc.html` | `prototype/Daily Tasks.dc.html` |
+| Design source | The approved web prototype, `web/src/ios/` (first built from `prototype/Daily Tasks iOS.dc.html`) | The approved web prototype, `web/src/android/` (first built from `prototype/Daily Tasks.dc.html`) |
+| Unit tests | `ios/DailyTasksTests/` (XCTest) | `android/app/src/test/` (JUnit) |
+
+### Parity with the web prototypes
+
+Each native app follows its approved web prototype in behaviour and design, in native components: SwiftUI and the HIG on iOS, Jetpack Compose and Material 3 on Android. The 25 November 2026 sync brought in the web refinements made after 8 November:
+
+- Delete confirmation says the task "will be deleted", not "permanently", because Undo follows (UAT D-01).
+- iOS: swipe a task left to delete it, or swipe all the way; the Undo message follows. This uses the system swipe actions, so VoiceOver offers Delete as an action.
+- Android: the Welcome screen has the approved hierarchy: Tally on the cookie stage, then the "Daily Tasks" label, headline and body, centred, in the emphasised M3 type.
+- One damaged saved task is skipped instead of discarding the list. The original file is backed up and a message says how many tasks were skipped (UAT D-08).
+- If the saved file can't be read at all, the app shows the "Couldn’t load your tasks" state with Try again, and never saves over that file (UAT D-12). A failed save shows "Couldn’t save changes".
+- The date and task groups move to the new day at midnight while the app is open (UAT D-07).
+- With a filter's empty state on screen, the "All done for today" card is hidden and that state has no add button (UAT D-03).
+- iOS: a character count appears from 60 of the 80 title characters (UAT D-09), and the toast's Dismiss button has a 44 pt target.
+- Android: saves run one at a time with the latest list, so rapid changes can't overlap. Loading shows "Loading tasks…", with Tally after a second. Content stays at most 640 dp wide on tablets and foldables.
+
+Kept native on purpose: the iOS toast and the Android snackbar each use their platform's timing; on Android, deleting is done from the task details; the date pickers are the system ones. Web-only features (Reset demo, the platform switch, device frames, the 404 page and the browser-specific accessibility fixes D-04 to D-06) are not part of the apps.
 
 Debug builds have a demo mode with the prototype's sample tasks, used for screenshots (`ios/DailyTasks/DemoData.swift`, `android/.../ui/DemoLaunch.kt`). Release builds don't include it.
 

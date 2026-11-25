@@ -27,6 +27,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -76,6 +77,14 @@ private fun MainFlow(vm: TasksViewModel, dark: Boolean, demo: DemoLaunch?) {
     var editId by rememberSaveable { mutableStateOf<String?>(null) }
     var showTheme by rememberSaveable { mutableStateOf(false) }
     val themePref by vm.themePref.collectAsStateWithLifecycle()
+
+    // Saved tasks that couldn't be read, or a save that failed. Replaces any message on screen.
+    LaunchedEffect(vm) {
+        vm.messages.collect { message ->
+            snackbar.currentSnackbarData?.dismiss()
+            snackbar.showSnackbar(message, withDismissAction = true)
+        }
+    }
 
     BackHandler(enabled = openId != null) { openId = null }
 

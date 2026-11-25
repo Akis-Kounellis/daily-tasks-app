@@ -10,6 +10,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.util.Locale
 
 class TaskLogicTest {
@@ -50,6 +51,17 @@ class TaskLogicTest {
         val later = TaskItem(id = "l", title = "l", due = today.plusDays(3), createdAt = 2)
         val soon = TaskItem(id = "s", title = "s", due = today.plusDays(1), createdAt = 3)
         assertEquals(listOf("s", "l", "n"), TaskLogic.sortActive(listOf(noDate, later, soon)).map { it.id })
+    }
+
+    @Test fun nextDayStartsJustAfterMidnight() {
+        val athens = ZoneId.of("Europe/Athens")
+        val evening = ZonedDateTime.of(2026, 11, 25, 23, 59, 0, 0, athens)
+        assertEquals(61_000L, TaskLogic.millisUntilNextDay(evening))
+        // The night clocks go back (25 Oct 2026 in Athens) is 25 hours long.
+        val beforeChange = ZonedDateTime.of(2026, 10, 24, 23, 0, 0, 0, athens)
+        assertEquals(3_601_000L, TaskLogic.millisUntilNextDay(beforeChange))
+        val dayBefore = ZonedDateTime.of(2026, 10, 25, 0, 0, 1, 0, athens)
+        assertEquals(25 * 3_600_000L, TaskLogic.millisUntilNextDay(dayBefore))
     }
 
     @Test fun metaTexts() {

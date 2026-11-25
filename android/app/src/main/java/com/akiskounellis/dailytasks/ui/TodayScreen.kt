@@ -1,10 +1,12 @@
 package com.akiskounellis.dailytasks.ui
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -30,6 +32,7 @@ import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LightMode
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Today
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -51,6 +54,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,7 +62,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -71,15 +77,44 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.akiskounellis.dailytasks.data.SectionKind
 import com.akiskounellis.dailytasks.data.TaskFilter
 import com.akiskounellis.dailytasks.data.TaskItem
 import com.akiskounellis.dailytasks.data.TaskLogic
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import java.time.LocalDate
+import java.time.ZonedDateTime
+
+/** Readable width on tablets and foldables; matches the bottom sheet's maximum width. */
+val MaxContentWidth = 640.dp
+
+/** Side padding that centres content of at most [MaxContentWidth] in [width]. */
+fun sideGutter(width: Dp): Dp = ((width - MaxContentWidth) / 2).coerceAtLeast(0.dp)
+
+/**
+ * The current day, updated just after midnight while the screen is shown and whenever it resumes (UAT D-07).
+ */
+@Composable
+fun rememberToday(): LocalDate {
+    var today by remember { mutableStateOf(LocalDate.now()) }
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(owner) {
+        owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                today = LocalDate.now()
+                delay(TaskLogic.millisUntilNextDay(ZonedDateTime.now()))
+            }
+        }
+    }
+    return today
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -93,22 +128,34 @@ fun TodayScreen(
     onTheme: () -> Unit,
 ) {
     val tasks by vm.tasks.collectAsStateWithLifecycle()
-    val loaded by vm.loaded.collectAsStateWithLifecycle()
+    val loadState by vm.loadState.collectAsStateWithLifecycle()
+    val ready = loadState == LoadState.READY
     val settling by vm.settling.collectAsStateWithLifecycle()
     val celebrate by vm.celebrate.collectAsStateWithLifecycle()
     var filterStatus by remember { mutableStateOf("") }
 
     var filter by rememberSaveable { mutableStateOf(TaskFilter.ALL) }
     var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
-    var today by remember { mutableStateOf(LocalDate.now()) }
-    LifecycleResumeEffect(Unit) {
-        today = LocalDate.now()
-        onPauseOrDispose { }
-    }
+    val today = rememberToday()
 
     val groups = TaskLogic.groups(tasks, filter, settling, today)
     val doneCount = tasks.count { it.done }
-    val showAllDone = loaded && filter != TaskFilter.COMPLETED && settling.isEmpty() && TaskLogic.allDone(tasks, today)
+    val empty: EmptyContent? = when {
+        loadState == LoadState.ERROR -> EmptyContent(
+            mood = TallyMood.ERROR, icon = null, title = "Couldn’t load your tasks", body = "Your saved tasks weren’t changed. Try again.",
+            actionLabel = "Try again", actionIcon = Icons.Filled.Refresh, onAction = vm::retry,
+        )
+        !ready || groups.isNotEmpty() -> null
+        tasks.isEmpty() -> EmptyContent(
+            mood = TallyMood.EMPTY, icon = null, title = "No tasks yet", body = "Add your first task to plan your day.",
+            actionLabel = "Add task", actionIcon = Icons.Filled.Add, onAction = onNew,
+        )
+        // No button in the filter states: the Add task button stays on screen (UAT D-03).
+        filter == TaskFilter.ACTIVE -> EmptyContent(icon = Icons.Filled.Check, title = "All caught up", body = "Every task is done. Enjoy the rest of your day.")
+        else -> EmptyContent(icon = Icons.Filled.CheckBox, title = "Nothing completed yet", body = "Tasks you check off will appear here.")
+    }
+    // Hidden while an empty state shows, so the screen never has two messages (UAT D-03).
+    val showAllDone = ready && empty == null && filter != TaskFilter.COMPLETED && settling.isEmpty() && TaskLogic.allDone(tasks, today)
     val laterOpen = TaskLogic.laterOpen(tasks, today)
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -129,7 +176,8 @@ fun TodayScreen(
             )
         },
         floatingActionButton = {
-            if (loaded) {
+            // Only once tasks have loaded, so a new task can't replace saved ones that couldn't be read.
+            if (ready) {
                 FloatingActionButton(
                     onClick = onNew,
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -141,106 +189,132 @@ fun TodayScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        if (!loaded) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(modifier = Modifier.semantics { contentDescription = "Loading tasks" })
-            }
-        } else LazyColumn(
-            contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 104.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            item(key = "header") {
-                Column(Modifier.padding(horizontal = 16.dp)) {
-                    Text(
-                        TaskLogic.long(today),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (tasks.isNotEmpty()) {
-                        Row(
-                            Modifier.fillMaxWidth().padding(top = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            val label = "$doneCount of ${tasks.size} done"
-                            LinearProgressIndicator(
-                                progress = { doneCount.toFloat() / tasks.size },
-                                modifier = Modifier.weight(1f).semantics { contentDescription = "Progress, $label" },
-                                drawStopIndicator = {},
-                            )
-                            Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.clearAndSetSemantics { })
-                        }
-                    }
-                    FlowRow(
-                        Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).semantics {
-                            contentDescription = "Filter tasks"
-                            if (filterStatus.isNotEmpty()) {
-                                stateDescription = filterStatus
-                                liveRegion = LiveRegionMode.Polite
-                            }
-                        },
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        TaskFilter.entries.forEach { f ->
-                            FilterChip(
-                                selected = filter == f,
-                                onClick = {
-                                    if (filter != f) {
-                                        filter = f
-                                        val n = when (f) {
-                                            TaskFilter.ALL -> tasks.size
-                                            TaskFilter.ACTIVE -> tasks.count { !it.done }
-                                            TaskFilter.COMPLETED -> tasks.count { it.done }
-                                        }
-                                        val noun = if (n == 1) "task" else "tasks"
-                                        filterStatus = if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
-                                    }
-                                },
-                                label = { Text(f.label) },
-                                leadingIcon = if (filter == f) {
-                                    { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                                } else null,
-                                modifier = Modifier.heightIn(min = 48.dp),
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (showAllDone) {
-                item(key = "allDone") { AllDoneCard(laterOpen, celebrate) }
-            }
-
-            groups.forEach { group ->
-                val expanded = group.kind.name !in collapsed
-                item(key = "h-${group.kind.name}") {
-                    SectionHeader(group.kind, group.items.size, expanded) {
-                        collapsed = if (expanded) collapsed + group.kind.name else collapsed - group.kind.name
-                    }
-                }
-                if (expanded) {
-                    items(group.items, key = { it.id }) { task ->
-                        TaskRow(
-                            task = task,
-                            today = today,
-                            onToggle = { scope.showUndo(snackbar, vm.toggle(task.id, onToday = true)) },
-                            onOpen = { onOpen(task.id) },
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val side = sideGutter(maxWidth)
+            LazyColumn(
+                contentPadding = PaddingValues(
+                    start = side, end = side,
+                    top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 104.dp,
+                ),
+                modifier = Modifier.fillMaxSize(),
+            ) {
+                item(key = "header") {
+                    Column(Modifier.padding(horizontal = 16.dp)) {
+                        Text(
+                            TaskLogic.long(today),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        if (tasks.isNotEmpty()) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(top = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                val label = "$doneCount of ${tasks.size} done"
+                                LinearProgressIndicator(
+                                    progress = { doneCount.toFloat() / tasks.size },
+                                    modifier = Modifier.weight(1f).semantics { contentDescription = "Progress, $label" },
+                                    drawStopIndicator = {},
+                                )
+                                Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.clearAndSetSemantics { })
+                            }
+                        }
+                        FlowRow(
+                            Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).semantics {
+                                contentDescription = "Filter tasks"
+                                if (filterStatus.isNotEmpty()) {
+                                    stateDescription = filterStatus
+                                    liveRegion = LiveRegionMode.Polite
+                                }
+                            },
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            TaskFilter.entries.forEach { f ->
+                                FilterChip(
+                                    selected = filter == f,
+                                    enabled = ready,
+                                    onClick = {
+                                        if (filter != f) {
+                                            filter = f
+                                            val n = when (f) {
+                                                TaskFilter.ALL -> tasks.size
+                                                TaskFilter.ACTIVE -> tasks.count { !it.done }
+                                                TaskFilter.COMPLETED -> tasks.count { it.done }
+                                            }
+                                            val noun = if (n == 1) "task" else "tasks"
+                                            filterStatus = if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
+                                        }
+                                    },
+                                    label = { Text(f.label) },
+                                    leadingIcon = if (filter == f) {
+                                        { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
+                                    } else null,
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                )
+                            }
+                        }
                     }
                 }
-            }
 
-            if (groups.isEmpty() && !showAllDone) {
-                item(key = "empty") {
-                    when {
-                        tasks.isEmpty() -> EmptyState(tally = true, title = "No tasks yet", body = "Add your first task to plan your day.", onAdd = onNew)
-                        filter == TaskFilter.ACTIVE -> EmptyState(tally = false, title = "All caught up", body = "Every task is done. Enjoy the rest of your day.", onAdd = onNew)
-                        else -> EmptyState(tally = false, title = "Nothing completed yet", body = "Tasks you check off will appear here.", onAdd = null)
+                if (loadState == LoadState.LOADING) {
+                    item(key = "loading") { LoadingState() }
+                }
+
+                if (showAllDone) {
+                    item(key = "allDone") { AllDoneCard(laterOpen, celebrate) }
+                }
+
+                groups.forEach { group ->
+                    val expanded = group.kind.name !in collapsed
+                    item(key = "h-${group.kind.name}") {
+                        SectionHeader(group.kind, group.items.size, expanded) {
+                            collapsed = if (expanded) collapsed + group.kind.name else collapsed - group.kind.name
+                        }
                     }
+                    if (expanded) {
+                        items(group.items, key = { it.id }) { task ->
+                            TaskRow(
+                                task = task,
+                                today = today,
+                                onToggle = { scope.showUndo(snackbar, vm.toggle(task.id, onToday = true)) },
+                                onOpen = { onOpen(task.id) },
+                            )
+                        }
+                    }
+                }
+
+                if (empty != null) {
+                    item(key = "empty") { EmptyState(empty) }
                 }
             }
         }
+    }
+}
+
+/** "Loading tasks…" with an indicator; Tally fades in only if loading takes longer than a second. */
+@Composable
+private fun LoadingState() {
+    val tally = remember { androidx.compose.animation.core.Animatable(0f) }
+    LaunchedEffect(Unit) {
+        delay(1000)
+        tally.animateTo(1f, tween(200))
+    }
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 24.dp, end = 24.dp, top = 32.dp, bottom = 72.dp)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(Modifier.size(120.dp).alpha(tally.value), contentAlignment = Alignment.Center) {
+            Tally(mood = TallyMood.LOADING, size = 104.dp)
+        }
+        // The text below is the spoken status; the indicator itself is decorative.
+        CircularProgressIndicator(modifier = Modifier.clearAndSetSemantics { })
+        Text("Loading tasks…", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -355,31 +429,51 @@ private fun AllDoneCard(laterOpen: Int, celebrate: Int) {
     }
 }
 
+/** An empty or error state: Tally ([mood]) or an [icon], a title, a body and an optional action. */
+private class EmptyContent(
+    val mood: TallyMood? = null,
+    val icon: ImageVector?,
+    val title: String,
+    val body: String,
+    val actionLabel: String? = null,
+    val actionIcon: ImageVector? = null,
+    val onAction: () -> Unit = {},
+)
+
 @Composable
-private fun EmptyState(tally: Boolean, title: String, body: String, onAdd: (() -> Unit)?) {
+private fun EmptyState(content: EmptyContent) {
     Column(
         Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (tally) {
-            Tally(mood = TallyMood.EMPTY, size = 120.dp, celebrate = 1)
-        } else {
-            Box(
-                Modifier.size(80.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Filled.CheckBox, null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(40.dp))
+        // The error state is announced when it appears, including again after a failed retry.
+        Column(
+            Modifier.semantics(mergeDescendants = true) {
+                if (content.mood == TallyMood.ERROR) liveRegion = LiveRegionMode.Polite
+            },
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            if (content.mood != null) {
+                Tally(mood = content.mood, size = 120.dp, celebrate = 1)
+            } else if (content.icon != null) {
+                Box(
+                    Modifier.size(80.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(content.icon, null, tint = MaterialTheme.colorScheme.onSecondaryContainer, modifier = Modifier.size(40.dp))
+                }
             }
+            Text(content.title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+            Text(content.body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
-        Text(body, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-        if (onAdd != null) {
+        if (content.actionLabel != null) {
             Spacer(Modifier.height(4.dp))
-            Button(onClick = onAdd, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
-                Icon(Icons.Filled.Add, null, modifier = Modifier.size(ButtonDefaults.IconSize))
+            Button(onClick = content.onAction, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
+                content.actionIcon?.let { Icon(it, null, modifier = Modifier.size(ButtonDefaults.IconSize)) }
                 Spacer(Modifier.width(ButtonDefaults.IconSpacing))
-                Text("Add task")
+                Text(content.actionLabel)
             }
         }
     }

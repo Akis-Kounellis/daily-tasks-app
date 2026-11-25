@@ -14,7 +14,13 @@ struct Toast: Identifiable {
 @MainActor
 @Observable
 final class AppModel {
+    enum LoadState { case ready, failed }
+
     private(set) var tasks: [TaskItem] = []
+    /// `.failed` when the saved file exists but couldn't be read. Nothing is saved until it loads (UAT D-12).
+    private(set) var loadState: LoadState = .ready
+    /// The current calendar day. Updated at midnight and when the app becomes active (UAT D-07).
+    private(set) var today = Day.today()
     var path: [UUID] = []
     private(set) var toast: Toast?
     /// Tasks just completed on Today that stay in place (struck through) before moving to Completed.
@@ -23,20 +29,30 @@ final class AppModel {
     var celebrateToken: UUID?
 
     @ObservationIgnored private var toastTask: Task<Void, Never>?
-    @ObservationIgnored private let fileURL: URL
+    @ObservationIgnored private let store: TaskStore
+    @ObservationIgnored private var saveWarned = false
+    @ObservationIgnored private var dayObservers: [Task<Void, Never>] = []
 
     init(fileURL: URL? = nil) {
         if let fileURL {
-            self.fileURL = fileURL
+            store = TaskStore(fileURL: fileURL)
         } else {
             let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            self.fileURL = dir.appendingPathComponent("tasks.json")
+            store = TaskStore(fileURL: dir.appendingPathComponent("tasks.json"))
         }
-        load()
+        let notice = apply(store.load())
         #if DEBUG
-        if DemoLaunch.demo { tasks = DemoLaunch.sampleTasks(); isDemo = true }
+        if DemoLaunch.demo { tasks = DemoLaunch.sampleTasks(); loadState = .ready; isDemo = true }
         #endif
+        if let notice, !isDemo {
+            // After the first frame, say that some saved tasks couldn't be read.
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .milliseconds(600))
+                self?.showToast(notice)
+            }
+        }
+        observeDayChanges()
     }
 
     /// Debug demo mode keeps sample tasks in memory only.
@@ -44,26 +60,70 @@ final class AppModel {
 
     // MARK: Storage
 
-    private func load() {
-        guard let data = try? Data(contentsOf: fileURL) else { return }
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        if let decoded = try? decoder.decode([TaskItem].self, from: data) {
-            tasks = decoded
-        } else {
-            // Keep the unreadable file so nothing is lost, then start fresh.
-            let backup = fileURL.deletingLastPathComponent()
-                .appendingPathComponent("tasks-unreadable-\(Int(Date().timeIntervalSince1970)).json")
-            try? FileManager.default.moveItem(at: fileURL, to: backup)
+    /// Applies a load result and returns the message to show, if any.
+    private func apply(_ result: TaskStore.LoadResult) -> String? {
+        loadState = .ready
+        switch result {
+        case .noFile:
+            tasks = []
+        case .loaded(let loaded):
+            tasks = loaded
+        case .partial(let loaded, let skipped):
+            tasks = loaded
+            return skipped == 1
+                ? "1 saved task couldn’t be read and was skipped"
+                : "\(skipped) saved tasks couldn’t be read and were skipped"
+        case .unreadable:
+            tasks = []
+            return "Saved tasks couldn’t be read, so the list started empty"
+        case .failed:
+            tasks = []
+            loadState = .failed
         }
+        return nil
+    }
+
+    /// Try Again on the load error state.
+    func retryLoad() {
+        let notice = apply(store.load())
+        if loadState == .failed {
+            announce("Still couldn’t load your tasks. Try again.")
+            return
+        }
+        announce(tasks.count == 1 ? "1 task loaded" : "\(tasks.count) tasks loaded")
+        if let notice { showToast(notice) }
     }
 
     private func save() {
-        guard !isDemo else { return }
-        let encoder = JSONEncoder()
-        encoder.dateEncodingStrategy = .iso8601
-        guard let data = try? encoder.encode(tasks) else { return }
-        try? data.write(to: fileURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        // Never write over a file that couldn't be read.
+        guard !isDemo, loadState == .ready else { return }
+        do {
+            try store.save(tasks)
+            saveWarned = false
+        } catch {
+            guard !saveWarned else { return }
+            saveWarned = true
+            // After the action's own message, so the warning is the one that stays on screen.
+            Task { @MainActor [weak self] in self?.showToast("Couldn’t save changes") }
+        }
+    }
+
+    // MARK: Day changes
+
+    /// Midnight while the app is open, and time zone or clock changes.
+    private func observeDayChanges() {
+        for name in [Notification.Name.NSCalendarDayChanged, UIApplication.significantTimeChangeNotification] {
+            dayObservers.append(Task { @MainActor [weak self] in
+                for await _ in NotificationCenter.default.notifications(named: name) {
+                    self?.refreshToday()
+                }
+            })
+        }
+    }
+
+    func refreshToday() {
+        let now = Day.today()
+        if now != today { today = now }
     }
 
     // MARK: Queries

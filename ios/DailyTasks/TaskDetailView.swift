@@ -17,7 +17,7 @@ struct TaskDetailView: View {
     }
 
     private func content(_ task: TaskItem) -> some View {
-        let today = Day.today()
+        let today = model.today
         let overdue = task.isOverdue(today: today)
         return List {
             Section {
@@ -98,7 +98,8 @@ struct TaskDetailView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("“\(task.title)” will be permanently deleted.")
+            // Not "permanently": Undo follows (UAT D-01).
+            Text("“\(task.title)” will be deleted.")
         }
     }
 

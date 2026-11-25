@@ -1,8 +1,10 @@
 package com.akiskounellis.dailytasks.data
 
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -13,6 +15,12 @@ object TaskLogic {
         Instant.ofEpochMilli(millis).atZone(zone).toLocalDate()
 
     fun diff(date: LocalDate, today: LocalDate): Long = ChronoUnit.DAYS.between(today, date)
+
+    /** Time until just after the next local midnight (00:00:01), when the screens move to the new day (UAT D-07). */
+    fun millisUntilNextDay(now: ZonedDateTime): Long {
+        val next = now.toLocalDate().plusDays(1).atStartOfDay(now.zone).plusSeconds(1)
+        return Duration.between(now, next).toMillis().coerceAtLeast(1)
+    }
 
     /** "Sat, Nov 7", with the year when it is not the current year. */
     fun short(date: LocalDate, today: LocalDate, locale: Locale = Locale.getDefault()): String {

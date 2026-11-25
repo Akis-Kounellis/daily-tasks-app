@@ -8,7 +8,9 @@ struct TodayView: View {
     @State private var filter: TaskFilter = .all
     @State private var collapsed: Set<SectionKind> = []
     @State private var showingNewTask = false
-    @State private var today = Day.today()
+
+    private var today: Date { model.today }
+    private var loadFailed: Bool { model.loadState == .failed }
 
     var body: some View {
         @Bindable var model = model
@@ -44,18 +46,21 @@ struct TodayView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                HStack {
-                    Spacer()
-                    Button {
-                        showingNewTask = true
-                    } label: {
-                        Label("New Task", systemImage: "plus.circle.fill")
+                // Hidden while saved tasks can't be read, so a new task can't replace them.
+                if !loadFailed {
+                    HStack {
+                        Spacer()
+                        Button {
+                            showingNewTask = true
+                        } label: {
+                            Label("New Task", systemImage: "plus.circle.fill")
+                        }
+                        .buttonStyle(ProminentButtonStyle(fullWidth: false))
+                        .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
                     }
-                    .buttonStyle(ProminentButtonStyle(fullWidth: false))
-                    .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
                 }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 8)
             }
             .navigationDestination(for: UUID.self) { id in
                 TaskDetailView(taskID: id)
@@ -65,7 +70,7 @@ struct TodayView: View {
             }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { today = Day.today() }
+            if phase == .active { model.refreshToday() }
         }
         #if DEBUG
         .task {
@@ -104,6 +109,7 @@ struct TodayView: View {
                     }
                 }
                 .pickerStyle(.segmented)
+                .disabled(loadFailed)
                 .onChange(of: filter) { _, f in announceFilter(f) }
             }
             .textCase(nil)
@@ -163,6 +169,13 @@ struct TodayView: View {
                     TaskRow(task: task, today: today, settling: model.settling.contains(task.id)) {
                         model.toggle(task.id, onToday: true)
                     }
+                    // Swipe left for Delete; a full swipe deletes. No confirmation: the Undo toast follows,
+                    // and Delete in the task details is the non-gesture alternative.
+                    .swipeActions(edge: .trailing, allowsFullSwipe: true) {
+                        Button("Delete", role: .destructive) {
+                            model.delete(task.id)
+                        }
+                    }
                 }
             }
         } header: {
@@ -200,7 +213,9 @@ struct TodayView: View {
 
     private var doneCount: Int { model.tasks.filter(\.isDone).count }
 
+    /// Hidden while an empty state shows, so the screen never has two messages (UAT D-03).
     private var showAllDone: Bool {
+        guard emptyState == nil else { return false }
         let set = model.tasks.filter { $0.isInTodaySet(today: today) }
         return filter != .completed && !set.isEmpty && set.allSatisfy(\.isDone) && model.settling.isEmpty
     }
@@ -214,14 +229,21 @@ struct TodayView: View {
     }
 
     private var emptyState: EmptyStateView? {
-        guard groups.isEmpty, !showAllDone else { return nil }
+        if loadFailed {
+            return EmptyStateView(mood: .error, title: "Couldn’t Load Your Tasks",
+                                  message: "Your saved tasks weren’t changed. Try again.",
+                                  actionTitle: "Try Again", actionIcon: "arrow.clockwise") { model.retryLoad() }
+        }
+        guard groups.isEmpty else { return nil }
         if model.tasks.isEmpty {
-            return EmptyStateView(tally: true, title: "No Tasks Yet", message: "Add your first task to plan your day.", showAction: true) { showingNewTask = true }
+            return EmptyStateView(mood: .empty, title: "No Tasks Yet", message: "Add your first task to plan your day.",
+                                  actionTitle: "New Task", actionIcon: "plus") { showingNewTask = true }
         }
+        // No button in the filter states: the New Task button stays on screen (UAT D-03).
         if filter == .active {
-            return EmptyStateView(tally: false, title: "All Caught Up", message: "Every task is done. Enjoy the rest of your day.", showAction: true) { showingNewTask = true }
+            return EmptyStateView(title: "All Caught Up", message: "Every task is done. Enjoy the rest of your day.")
         }
-        return EmptyStateView(tally: false, title: "Nothing Completed Yet", message: "Tasks you check off will appear here.", showAction: false) {}
+        return EmptyStateView(title: "Nothing Completed Yet", message: "Tasks you check off will appear here.")
     }
 
     private func announceFilter(_ f: TaskFilter) {
@@ -340,17 +362,19 @@ struct AllDoneCard: View {
 }
 
 struct EmptyStateView: View {
-    let tally: Bool
+    /// Tally's mood, or nil for the plain check icon.
+    var mood: TallyMood? = nil
     let title: String
     let message: String
-    let showAction: Bool
-    let action: () -> Void
+    var actionTitle: String? = nil
+    var actionIcon = "plus"
+    var action: () -> Void = {}
 
     var body: some View {
         ContentUnavailableView {
             VStack(spacing: 12) {
-                if tally {
-                    TallyView(mood: .empty, size: 120)
+                if let mood {
+                    TallyView(mood: mood, size: 120)
                 } else {
                     Image(systemName: "checkmark.circle")
                         .font(.system(size: 52))
@@ -364,11 +388,11 @@ struct EmptyStateView: View {
             Text(message)
                 .foregroundStyle(Palette.secondaryText)
         } actions: {
-            if showAction {
+            if let actionTitle {
                 Button {
                     action()
                 } label: {
-                    Label("New Task", systemImage: "plus")
+                    Label(actionTitle, systemImage: actionIcon)
                 }
                 .buttonStyle(ProminentButtonStyle(fullWidth: false))
             }
