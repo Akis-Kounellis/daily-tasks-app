@@ -48,9 +48,9 @@ struct ToastView: View {
 
     var body: some View {
         HStack(spacing: 8) {
+            // Sized to its content, centred above the bottom controls.
             Text(toast.message)
                 .font(.subheadline.weight(.medium))
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 6)
             if let title = toast.actionTitle {
                 Button(title) { model.performToastAction() }
@@ -76,6 +76,23 @@ struct ToastView: View {
         .frame(minHeight: 52)
         .background(.regularMaterial, in: Capsule())
         .shadow(color: .black.opacity(0.12), radius: 12, y: 4)
+    }
+}
+
+/// The floating New Task button: an opaque material capsule with tinted text, so it stays legible over the list
+/// (#994A2F on the light material, #FFB59B on the dark one).
+struct FloatingButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .padding(.vertical, 15)
+            .padding(.horizontal, 20)
+            .frame(minHeight: 52)
+            .foregroundStyle(Palette.accent)
+            .background(.regularMaterial, in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .contentShape(Capsule())
     }
 }
 

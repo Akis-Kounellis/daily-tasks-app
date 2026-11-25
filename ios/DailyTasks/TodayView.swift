@@ -55,7 +55,7 @@ struct TodayView: View {
                         } label: {
                             Label("New Task", systemImage: "plus.circle.fill")
                         }
-                        .buttonStyle(ProminentButtonStyle(fullWidth: false))
+                        .buttonStyle(FloatingButtonStyle())
                         .shadow(color: .black.opacity(0.15), radius: 10, y: 4)
                     }
                     .padding(.horizontal, 16)

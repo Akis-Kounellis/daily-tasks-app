@@ -156,14 +156,23 @@ struct TaskFormView: View {
             .navigationTitle(isNew ? "New Task" : "Edit Task")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // iOS 26 sheets use the system close and confirm glyphs; earlier versions use text buttons.
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        if isDirty { confirmingDiscard = true } else { dismiss() }
+                    if #available(iOS 26.0, *) {
+                        Button(role: .close, action: cancel)
+                            .accessibilityLabel("Cancel")
+                    } else {
+                        Button("Cancel", action: cancel)
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(isNew ? "Add" : "Save", action: save)
-                        .fontWeight(.semibold)
+                    if #available(iOS 26.0, *) {
+                        Button(role: .confirm, action: save)
+                            .accessibilityLabel(isNew ? "Add" : "Save")
+                    } else {
+                        Button(isNew ? "Add" : "Save", action: save)
+                            .fontWeight(.semibold)
+                    }
                 }
             }
             .confirmationDialog(isNew ? "Discard New Task?" : "Discard Changes?",
@@ -196,6 +205,10 @@ struct TaskFormView: View {
         case .custom: return choice == .custom ? Day.short(customDate) : ""
         case .none: return ""
         }
+    }
+
+    private func cancel() {
+        if isDirty { confirmingDiscard = true } else { dismiss() }
     }
 
     private func save() {
