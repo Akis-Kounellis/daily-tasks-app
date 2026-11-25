@@ -23,12 +23,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
@@ -42,7 +46,12 @@ private const val COOKIE = "M 136.697 9.846 C 137.238 9.316 137.508 9.051 137.74
 @Composable
 fun WelcomeScreen(onStart: () -> Unit) {
     val cookie = remember { PathParser().parsePathString(COOKIE).toPath() }
-    val stage = MaterialTheme.colorScheme.secondaryContainer
+    val cs = MaterialTheme.colorScheme
+    // Approved stage: light, Tally on a secondary-container cookie; dark (2d "paper card on a quiet stage"),
+    // a surface-container-high cookie with a soft primary glow behind the card.
+    val dark = cs.surface.luminance() < 0.5f
+    val stage = if (dark) cs.surfaceContainerHigh else cs.secondaryContainer
+    val glow = cs.primary.copy(alpha = 0.16f)
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val minHeight = maxHeight
         Column(
@@ -71,6 +80,11 @@ fun WelcomeScreen(onStart: () -> Unit) {
                         scale(size.width / 320f, pivot = androidx.compose.ui.geometry.Offset.Zero) {
                             drawPath(cookie, stage)
                         }
+                        if (dark) {
+                            // Inset 13.6% on each side, fading from 16% primary at the centre to transparent.
+                            val radius = size.minDimension * (1f - 2 * 0.136f) / 2f
+                            drawCircle(Brush.radialGradient(listOf(glow, Color.Transparent), center = center, radius = radius), radius = radius)
+                        }
                     }
                     Tally(mood = TallyMood.WELCOME, size = 184.dp, celebrate = 1)
                 }
@@ -94,7 +108,8 @@ fun WelcomeScreen(onStart: () -> Unit) {
                     Text(
                         "Make room for what matters.",
                         // display-small emphasised
-                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Medium),
+                        // Balanced lines, like text-wrap: balance on the web.
+                        style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Medium, lineBreak = LineBreak.Heading),
                         color = MaterialTheme.colorScheme.onSurface,
                         textAlign = TextAlign.Center,
                         modifier = Modifier.padding(bottom = 12.dp).semantics { heading() },

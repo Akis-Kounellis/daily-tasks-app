@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -124,13 +123,15 @@ private fun TaskFields(state: TaskFormState, titleFocus: FocusRequester, onDone:
         label = { Text("Title") },
         singleLine = true,
         isError = state.titleInvalid,
+        trailingIcon = if (state.titleInvalid) {
+            { Icon(Icons.Filled.Error, null) }
+        } else null,
+        // Message on the left, character count on the right, as in the approved prototype.
         supportingText = {
-            if (state.titleInvalid) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Error, null, modifier = Modifier.size(16.dp))
-                    Text("Enter a title for this task", modifier = Modifier.padding(start = 4.dp))
-                }
-            } else Text("Required")
+            Row(Modifier.fillMaxWidth()) {
+                Text(if (state.titleInvalid) "Enter a title for this task" else "Required", Modifier.weight(1f))
+                Text("${state.title.length}/$TITLE_LIMIT")
+            }
         },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }),
@@ -141,7 +142,12 @@ private fun TaskFields(state: TaskFormState, titleFocus: FocusRequester, onDone:
         onValueChange = { state.notes = it.take(NOTES_LIMIT) },
         label = { Text("Notes") },
         minLines = 3,
-        supportingText = { Text("Optional") },
+        supportingText = {
+            Row(Modifier.fillMaxWidth()) {
+                Text("Optional", Modifier.weight(1f))
+                Text("${state.notes.length}/$NOTES_LIMIT")
+            }
+        },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         modifier = Modifier.fillMaxWidth(),
     )
@@ -207,7 +213,6 @@ private fun DueChip(selected: Boolean, label: String, calendarIcon: Boolean, onC
         onClick = onClick,
         label = { Text(label) },
         leadingIcon = leading,
-        modifier = Modifier.heightIn(min = 48.dp),
     )
 }
 

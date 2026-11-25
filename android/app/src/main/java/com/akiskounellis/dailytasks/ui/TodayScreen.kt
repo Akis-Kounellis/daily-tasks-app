@@ -32,7 +32,6 @@ import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Today
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -65,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -145,7 +145,7 @@ fun TodayScreen(
     val empty: EmptyContent? = when {
         loadState == LoadState.ERROR -> EmptyContent(
             mood = TallyMood.ERROR, icon = null, title = "Couldn’t load your tasks", body = "Your saved tasks weren’t changed. Try again.",
-            actionLabel = "Try again", actionIcon = Icons.Filled.Refresh,
+            actionLabel = "Try again",
             onAction = { retrying = true; vm.retry() },
         )
         !ready || groups.isNotEmpty() -> null
@@ -168,12 +168,14 @@ fun TodayScreen(
     val showAllDone = ready && empty == null && filter != TaskFilter.COMPLETED && settling.isEmpty() && TaskLogic.allDone(tasks, today)
     val laterOpen = TaskLogic.laterOpen(tasks, today)
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val titleInset = sideGutter(LocalConfiguration.current.screenWidthDp.dp)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeTopAppBar(
-                title = { Text("Today", modifier = Modifier.semantics { heading() }) },
+                // On wide screens the title lines up with the centred content.
+                title = { Text("Today", modifier = Modifier.padding(start = titleInset).semantics { heading() }) },
                 actions = {
                     IconButton(onClick = onTheme) {
                         Icon(
@@ -261,7 +263,7 @@ fun TodayScreen(
                                     leadingIcon = if (filter == f) {
                                         { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
                                     } else null,
-                                    modifier = Modifier.heightIn(min = 48.dp),
+                                    // 32 dp chip; Material keeps the touch target at 48 dp.
                                 )
                             }
                         }
@@ -480,9 +482,15 @@ private fun EmptyState(content: EmptyContent) {
         }
         if (content.actionLabel != null) {
             Spacer(Modifier.height(4.dp))
-            Button(onClick = content.onAction, contentPadding = ButtonDefaults.ButtonWithIconContentPadding) {
-                content.actionIcon?.let { Icon(it, null, modifier = Modifier.size(ButtonDefaults.IconSize)) }
-                Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+            val icon = content.actionIcon
+            Button(
+                onClick = content.onAction,
+                contentPadding = if (icon != null) ButtonDefaults.ButtonWithIconContentPadding else ButtonDefaults.ContentPadding,
+            ) {
+                if (icon != null) {
+                    Icon(icon, null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                    Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+                }
                 Text(content.actionLabel)
             }
         }
