@@ -10,7 +10,7 @@
 | `store/` | Privacy policy, App Store and Google Play listing text, store graphics and the release checklist. |
 | `prototype/` | The design prototypes (Material 3 and iOS) the apps are built from. |
 
-Every push to `main` builds and checks both apps on GitHub Actions (iOS build and unit tests; Android unit tests, lint and build) and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
+Every push to `main` builds and checks both apps on GitHub Actions (iOS build and unit tests; Android unit tests, lint and build), runs the UI tests on an iOS Simulator and an Android emulator, and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Run on any other branch, the Screenshots workflow publishes to `screenshots-ios-review` and `screenshots-android-review` instead, so the approved captures stay until the new ones are reviewed. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
 
 ## The prototypes
 
@@ -110,6 +110,7 @@ The notes above cover the design prototypes in `prototype/`. For the web prototy
 | Network, accounts, tracking | None | None |
 | Design source | The approved web prototype, `web/src/ios/` (first built from `prototype/Daily Tasks iOS.dc.html`) | The approved web prototype, `web/src/android/` (first built from `prototype/Daily Tasks.dc.html`) |
 | Unit tests | `ios/DailyTasksTests/` (XCTest) | `android/app/src/test/` (JUnit) |
+| UI tests | `ios/DailyTasksUITests/` (XCUITest, Simulator) | `android/app/src/androidTest/` (Compose UI tests, emulator) |
 
 ### Parity with the web prototypes
 
@@ -124,6 +125,10 @@ Each native app follows its approved web prototype in behaviour and design, in n
 - With a filter's empty state on screen, the "All done for today" card is hidden and that state has no add button (UAT D-03).
 - iOS: a character count appears from 60 of the 80 title characters (UAT D-09), and the toast's Dismiss button has a 44 pt target.
 - Android: saves run one at a time with the latest list, so rapid changes can't overlap. Loading shows "Loading tasks…", with Tally after a second. Content stays at most 640 dp wide on tablets and foldables.
+- Android: the title and notes show their character counts, as in the prototype; chips are the standard 32 dp high (touch targets stay 48 dp); the bottom sheet's drag handle is full-strength on-surface-variant (8.4:1 light, 10.0:1 dark, up from 2.0:1 and 2.7:1); after Try again, TalkBack hears how many tasks loaded; the dark Welcome stage has the approved glow.
+- iOS: the Welcome stage is two translucent tint circles; New Task floats as an opaque material capsule with tinted text; iOS 26 sheets use the system close and confirm glyphs (text buttons on iOS 17 to 25).
+
+**Testing.** Unit tests cover storage (damaged and unreadable files), the save queue, day changes and the task rules. UI tests drive the real apps through create and edit, complete and Undo, delete and Undo (iOS also swipe and full swipe), recovery from an unreadable file and persistence across launches, and capture the screens reviewed against the web prototypes. **Not yet tested:** VoiceOver and TalkBack on a device, physical devices in general, landscape, and leaving an app open across a real midnight (the day change is covered by unit tests and the system notification, not by a UI test).
 
 Kept native on purpose: the iOS toast and the Android snackbar each use their platform's timing; on Android, deleting is done from the task details; the date pickers are the system ones. Web-only features (Reset demo, the platform switch, device frames, the 404 page and the browser-specific accessibility fixes D-04 to D-06) are not part of the apps.
 
