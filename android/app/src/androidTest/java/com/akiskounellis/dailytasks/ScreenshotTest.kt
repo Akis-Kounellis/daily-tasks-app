@@ -25,7 +25,12 @@ import com.akiskounellis.dailytasks.TestSupport.screenshot
 import com.akiskounellis.dailytasks.TestSupport.tasksFile
 import com.akiskounellis.dailytasks.ui.LoadingState
 import com.akiskounellis.dailytasks.ui.theme.DailyTasksTheme
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -49,8 +54,8 @@ class ScreenshotTest {
     }
 
     /** Debug demo launch with the prototype's sample tasks (in memory only). */
-    private fun demo(screen: String = "today", theme: String = "light") {
-        TestSupport.shell("cmd uimode night " + if (theme == "dark") "yes" else "no")
+    private fun demo(screen: String = "today", theme: String = "light", systemDark: Boolean = theme == "dark") {
+        TestSupport.shell("cmd uimode night " + if (systemDark) "yes" else "no")
         scenario?.close()
         val intent = Intent(context, MainActivity::class.java)
             .putExtra("demo", true).putExtra("screen", screen).putExtra("theme", theme)
@@ -139,6 +144,45 @@ class ScreenshotTest {
         compose.onNode(chip("Active")).performClick()
         compose.waitForText("All caught up")
         screenshot(compose, "android-52-all-caught-up")
+    }
+
+    /** Status bar icons must contrast with the app in both themes, also when the app's theme differs from the system's. */
+    @Test fun systemBars() {
+        demo(screen = "detail")
+        compose.waitForDescription("Edit task")
+        compose.onNodeWithContentDescription("Edit task").performClick()
+        compose.waitForText("Save")
+        screenshot(compose, "android-35-edit-light")
+        demo(screen = "detail", theme = "dark")
+        compose.waitForDescription("Edit task")
+        compose.onNodeWithContentDescription("Edit task").performClick()
+        compose.waitForText("Save")
+        screenshot(compose, "android-36-edit-dark")
+        demo(theme = "dark", systemDark = false)
+        compose.waitForText("Renew car registration")
+        screenshot(compose, "android-13-today-dark-app-light-system")
+        demo(theme = "light", systemDark = true)
+        compose.waitForText("Renew car registration")
+        screenshot(compose, "android-14-today-light-app-dark-system")
+    }
+
+    /** At the largest font, the end of the list scrolls clear of the floating Add task button. */
+    @Test fun largeFontEndOfList() {
+        TestSupport.shell("settings put system font_scale 2.0")
+        try {
+            demo()
+            compose.waitForText("Renew car registration")
+            repeat(8) { compose.onNode(hasScrollToNodeAction()).performTouchInput { swipeUp() } }
+            compose.waitForIdle()
+            // The last row (checkbox, title and chevron) ends above the button, so nothing in it is covered.
+            compose.onNodeWithContentDescription("Reopen task: Order replacement water filter").assertIsDisplayed()
+            val row = compose.onNodeWithText("Order replacement water filter").fetchSemanticsNode().boundsInRoot
+            val fab = compose.onNodeWithContentDescription("Add task").fetchSemanticsNode().boundsInRoot
+            assertTrue("last row ends above the Add task button: $row vs $fab", row.bottom <= fab.top)
+            screenshot(compose, "android-15-today-largefont-end")
+        } finally {
+            TestSupport.shell("settings put system font_scale 1.0")
+        }
     }
 
     @Test fun loadError() {

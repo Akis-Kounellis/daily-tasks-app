@@ -91,7 +91,8 @@ struct TodayView: View {
                 Text(Day.long(today))
                     .font(.subheadline)
                     .foregroundStyle(Palette.secondaryText)
-                if !model.tasks.isEmpty {
+                // Shown whenever tasks have loaded, "0 of 0 done" included, as in the approved designs.
+                if !loadFailed {
                     HStack(spacing: 12) {
                         ProgressView(value: Double(doneCount), total: Double(max(model.tasks.count, 1)))
                             .tint(Palette.accent)

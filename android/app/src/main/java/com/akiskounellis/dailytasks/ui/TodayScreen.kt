@@ -217,7 +217,8 @@ fun TodayScreen(
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (tasks.isNotEmpty()) {
+                        // Shown whenever tasks have loaded, "0 of 0 done" included, as in the approved designs.
+                        if (ready) {
                             Row(
                                 Modifier.fillMaxWidth().padding(top = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -225,7 +226,7 @@ fun TodayScreen(
                             ) {
                                 val label = "$doneCount of ${tasks.size} done"
                                 LinearProgressIndicator(
-                                    progress = { doneCount.toFloat() / tasks.size },
+                                    progress = { if (tasks.isEmpty()) 0f else doneCount.toFloat() / tasks.size },
                                     modifier = Modifier.weight(1f).semantics { contentDescription = "Progress, $label" },
                                     drawStopIndicator = {},
                                 )

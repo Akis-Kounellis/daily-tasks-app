@@ -59,6 +59,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.runtime.SideEffect
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.DialogProperties
 import com.akiskounellis.dailytasks.data.TaskItem
 import com.akiskounellis.dailytasks.data.TaskLogic
@@ -319,6 +324,18 @@ fun EditTaskDialog(task: TaskItem, onDismiss: () -> Unit, onSave: (String, Strin
         onDismissRequest = ::requestClose,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
+        // The full-screen dialog has its own window: give its system bars dark icons in light mode and light
+        // icons in dark mode (the window default is light icons, which vanish on the light surface).
+        val view = LocalView.current
+        val lightBars = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+        SideEffect {
+            (view.parent as? DialogWindowProvider)?.window?.let { window ->
+                WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = lightBars
+                    isAppearanceLightNavigationBars = lightBars
+                }
+            }
+        }
         Scaffold(
             topBar = {
                 TopAppBar(

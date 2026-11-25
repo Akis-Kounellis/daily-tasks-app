@@ -68,6 +68,24 @@ final class ScreenshotUITests: XCTestCase {
         snap("ios-13-today-largetext")
     }
 
+    /// At the largest accessibility text size, the end of the list scrolls clear of the floating New Task button.
+    func testLargestTextEndOfList() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-onboarded", "YES", "-themePreference", "light", "-demo",
+                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchEnvironment["DT_STORE_PATH"] = storeFile.path
+        app.launch()
+        wait(app.staticTexts["Renew car registration"], "today at the largest text size")
+        for _ in 0..<12 { app.swipeUp() }
+        let lastRow = app.cells.containing(.staticText, identifier: "Order replacement water filter").firstMatch
+        wait(lastRow, "last task")
+        let button = app.buttons["New Task"].firstMatch
+        XCTAssertTrue(lastRow.isHittable, "last task can be tapped")
+        XCTAssertLessThanOrEqual(lastRow.frame.maxY, button.frame.minY + 0.5,
+                                 "last row ends above the New Task button: \(lastRow.frame) vs \(button.frame)")
+        snap("ios-14-today-xxxl-end")
+    }
+
     func testTaskForm() {
         let app = launch()
         app.buttons["New Task"].firstMatch.tap()
