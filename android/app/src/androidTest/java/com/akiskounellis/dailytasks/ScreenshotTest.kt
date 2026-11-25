@@ -1,0 +1,169 @@
+package com.akiskounellis.dailytasks
+
+import android.content.Intent
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodes
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.akiskounellis.dailytasks.TestSupport.context
+import com.akiskounellis.dailytasks.TestSupport.screenshot
+import com.akiskounellis.dailytasks.TestSupport.tasksFile
+import com.akiskounellis.dailytasks.ui.LoadingState
+import com.akiskounellis.dailytasks.ui.theme.DailyTasksTheme
+import org.junit.After
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/** A filter chip, not the section header with the same name. */
+private fun chip(label: String) = hasText(label) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected)
+
+/** Captures the screens and states compared against the approved web prototype (pulled by android/ci/ui-tests.sh). */
+@RunWith(AndroidJUnit4::class)
+class ScreenshotTest {
+    @get:Rule val compose = createEmptyComposeRule()
+    private var scenario: ActivityScenario<MainActivity>? = null
+
+    @Before fun setUp() = TestSupport.reset()
+
+    @After fun tearDown() {
+        scenario?.close()
+        tasksFile.deleteRecursively()
+        TestSupport.shell("cmd uimode night no")
+    }
+
+    /** Debug demo launch with the prototype's sample tasks (in memory only). */
+    private fun demo(screen: String = "today", theme: String = "light") {
+        TestSupport.shell("cmd uimode night " + if (theme == "dark") "yes" else "no")
+        scenario?.close()
+        val intent = Intent(context, MainActivity::class.java)
+            .putExtra("demo", true).putExtra("screen", screen).putExtra("theme", theme)
+        scenario = ActivityScenario.launch(intent)
+    }
+
+    private fun plain() {
+        scenario?.close()
+        scenario = ActivityScenario.launch(MainActivity::class.java)
+    }
+
+    @Test fun welcome() {
+        demo(screen = "welcome")
+        compose.waitForText("Get started")
+        screenshot(compose, "android-01-welcome", 1500)
+        demo(screen = "welcome", theme = "dark")
+        compose.waitForText("Get started")
+        screenshot(compose, "android-02-welcome-dark", 1500)
+    }
+
+    @Test fun today() {
+        demo()
+        compose.waitForText("Renew car registration")
+        screenshot(compose, "android-10-today")
+        compose.onNode(chip("Completed")).performClick()
+        screenshot(compose, "android-11-today-completed-filter")
+        demo(theme = "dark")
+        compose.waitForText("Renew car registration")
+        screenshot(compose, "android-12-today-dark")
+    }
+
+    @Test fun taskForm() {
+        demo(screen = "new")
+        compose.waitForText("New task")
+        screenshot(compose, "android-20-new-task")
+        compose.onNodeWithText("Create").performClick()
+        compose.waitForText("Enter a title for this task")
+        screenshot(compose, "android-21-new-task-validation")
+        compose.onAllNodes(hasSetTextAction())[0].performTextInput("Plan the quarterly review")
+        compose.onNodeWithText("Pick a date").performClick()
+        compose.waitForText("Select due date")
+        screenshot(compose, "android-22-date-picker")
+        demo(screen = "new", theme = "dark")
+        compose.waitForText("New task")
+        screenshot(compose, "android-23-new-task-dark")
+    }
+
+    @Test fun detailsEditAndDelete() {
+        demo(screen = "detail")
+        compose.waitForDescription("Edit task")
+        screenshot(compose, "android-30-details")
+        compose.onNodeWithContentDescription("Edit task").performClick()
+        compose.waitForText("Save")
+        screenshot(compose, "android-31-edit")
+        compose.onNodeWithContentDescription("Close").performClick()
+        compose.onNodeWithContentDescription("Delete task").performClick()
+        compose.waitForText("Delete task?")
+        screenshot(compose, "android-32-delete-confirmation")
+        compose.onNodeWithText("Delete").performClick()
+        compose.waitForText("Task deleted")
+        screenshot(compose, "android-33-deleted-undo", 500)
+        demo(screen = "detail", theme = "dark")
+        compose.waitForDescription("Edit task")
+        screenshot(compose, "android-34-details-dark")
+    }
+
+    @Test fun allDoneAndEmptyStates() {
+        demo()
+        for (title in listOf("Submit Q4 budget draft to Priya", "Renew car registration", "Review pull request #482")) {
+            compose.onNodeWithContentDescription("Complete task: $title").performClick()
+            Thread.sleep(1300)
+        }
+        compose.waitForText("All done for today")
+        screenshot(compose, "android-50-all-done", 1500)
+
+        TestSupport.shell("cmd uimode night no")
+        plain()
+        compose.waitForText("No tasks yet")
+        screenshot(compose, "android-51-empty")
+
+        // One completed task, Active filter: "All caught up" with no button and no All done card (D-03).
+        scenario?.close()
+        tasksFile.writeText("""[{"id":"t1","title":"Pick up dry cleaning","notes":"","due":null,"done":true,"completedAt":1790000000000,"createdAt":1790000000000}]""")
+        plain()
+        compose.waitForText("Pick up dry cleaning")
+        compose.onNode(chip("Active")).performClick()
+        compose.waitForText("All caught up")
+        screenshot(compose, "android-52-all-caught-up")
+    }
+
+    @Test fun loadError() {
+        tasksFile.mkdirs()
+        plain()
+        compose.waitForText("Couldn’t load your tasks")
+        screenshot(compose, "android-60-load-error")
+    }
+}
+
+/** The loading state is normally gone in a few milliseconds, so it is captured on its own, past the 1 s Tally delay. */
+@RunWith(AndroidJUnit4::class)
+class LoadingStateScreenshotTest {
+    @get:Rule val compose = createComposeRule()
+
+    @Test fun loading() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            DailyTasksTheme(darkTheme = false) {
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { LoadingState() }
+            }
+        }
+        compose.mainClock.advanceTimeBy(1_500)
+        compose.waitForText("Loading tasks…")
+        TestSupport.save("android-61-loading", compose.onRoot().captureToImage().asAndroidBitmap())
+    }
+}

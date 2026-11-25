@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.Today
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -259,6 +260,9 @@ fun NewTaskSheet(onDismiss: () -> Unit, onCreate: (String, String, LocalDate?) -
     ModalBottomSheet(
         onDismissRequest = { if (state.dirty && !closing) confirmDiscard = true else onDismiss() },
         sheetState = sheetState,
+        // Full-strength on-surface-variant: 8.4:1 light, 10.0:1 dark. The 40% default is 2.0:1 and 2.7:1,
+        // below the 3:1 non-text minimum (same fix as the web prototype).
+        dragHandle = { BottomSheetDefaults.DragHandle(color = MaterialTheme.colorScheme.onSurfaceVariant) },
     ) {
         Column(
             Modifier

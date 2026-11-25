@@ -28,4 +28,13 @@ adb shell am start -W -n $CMP >/dev/null; sleep 4
 adb exec-out screencap -p > "$OUT/7-fresh-install.png"
 adb shell settings put system font_scale 2.0
 shot 8-today-largefont no --ez demo true --es screen today --es theme light
+shot 9-welcome-largefont no --ez demo true --es screen welcome --es theme light
 adb shell settings put system font_scale 1.0
+# Tablet-size window (1280 x 800 dp): content stays at most 640 dp wide.
+adb shell wm size 2560x1600
+adb shell wm density 320
+shot 10-today-wide   no --ez demo true --es screen today --es theme light
+shot 11-detail-wide  no --ez demo true --es screen detail --es theme light
+shot 12-welcome-wide no --ez demo true --es screen welcome --es theme light
+adb shell wm size reset
+adb shell wm density reset

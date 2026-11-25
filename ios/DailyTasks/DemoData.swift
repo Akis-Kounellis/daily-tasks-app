@@ -6,8 +6,12 @@ import Foundation
 ///   -openDetail     open the first open task
 ///   -openNew        open the New Task sheet
 /// Standard UserDefaults launch arguments also work: -onboarded YES, -themePreference dark
+/// Environment: DT_STORE_PATH=<file> saves to that file instead of Application Support (UI tests).
 enum DemoLaunch {
     static let arguments = Set(ProcessInfo.processInfo.arguments)
+    static var storeURL: URL? {
+        ProcessInfo.processInfo.environment["DT_STORE_PATH"].map { URL(fileURLWithPath: $0) }
+    }
     static var demo: Bool { arguments.contains("-demo") }
     static var openDetail: Bool { arguments.contains("-openDetail") }
     static var openNew: Bool { arguments.contains("-openNew") }

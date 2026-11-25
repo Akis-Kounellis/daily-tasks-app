@@ -132,7 +132,9 @@ fun TodayScreen(
     val ready = loadState == LoadState.READY
     val settling by vm.settling.collectAsStateWithLifecycle()
     val celebrate by vm.celebrate.collectAsStateWithLifecycle()
-    var filterStatus by remember { mutableStateOf("") }
+    // Spoken through the filter row's live region: filter changes, and tasks loaded after Try again.
+    var liveStatus by remember { mutableStateOf("") }
+    var retrying by remember { mutableStateOf(false) }
 
     var filter by rememberSaveable { mutableStateOf(TaskFilter.ALL) }
     var collapsed by rememberSaveable { mutableStateOf(listOf<String>()) }
@@ -143,7 +145,8 @@ fun TodayScreen(
     val empty: EmptyContent? = when {
         loadState == LoadState.ERROR -> EmptyContent(
             mood = TallyMood.ERROR, icon = null, title = "Couldn’t load your tasks", body = "Your saved tasks weren’t changed. Try again.",
-            actionLabel = "Try again", actionIcon = Icons.Filled.Refresh, onAction = vm::retry,
+            actionLabel = "Try again", actionIcon = Icons.Filled.Refresh,
+            onAction = { retrying = true; vm.retry() },
         )
         !ready || groups.isNotEmpty() -> null
         tasks.isEmpty() -> EmptyContent(
@@ -153,6 +156,13 @@ fun TodayScreen(
         // No button in the filter states: the Add task button stays on screen (UAT D-03).
         filter == TaskFilter.ACTIVE -> EmptyContent(icon = Icons.Filled.Check, title = "All caught up", body = "Every task is done. Enjoy the rest of your day.")
         else -> EmptyContent(icon = Icons.Filled.CheckBox, title = "Nothing completed yet", body = "Tasks you check off will appear here.")
+    }
+    // After Try again: say how many tasks loaded, as the web prototype does. A repeat failure is announced by the
+    // error state's own live region when it reappears.
+    LaunchedEffect(loadState) {
+        if (!retrying || loadState == LoadState.LOADING) return@LaunchedEffect
+        if (loadState == LoadState.READY) liveStatus = if (tasks.size == 1) "1 task loaded" else "${tasks.size} tasks loaded"
+        retrying = false
     }
     // Hidden while an empty state shows, so the screen never has two messages (UAT D-03).
     val showAllDone = ready && empty == null && filter != TaskFilter.COMPLETED && settling.isEmpty() && TaskLogic.allDone(tasks, today)
@@ -224,8 +234,8 @@ fun TodayScreen(
                         FlowRow(
                             Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).semantics {
                                 contentDescription = "Filter tasks"
-                                if (filterStatus.isNotEmpty()) {
-                                    stateDescription = filterStatus
+                                if (liveStatus.isNotEmpty()) {
+                                    stateDescription = liveStatus
                                     liveRegion = LiveRegionMode.Polite
                                 }
                             },
@@ -244,7 +254,7 @@ fun TodayScreen(
                                                 TaskFilter.COMPLETED -> tasks.count { it.done }
                                             }
                                             val noun = if (n == 1) "task" else "tasks"
-                                            filterStatus = if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
+                                            liveStatus = if (f == TaskFilter.ALL) "Showing all $n $noun" else "Showing $n ${f.label.lowercase()} $noun"
                                         }
                                     },
                                     label = { Text(f.label) },
@@ -295,7 +305,7 @@ fun TodayScreen(
 
 /** "Loading tasks…" with an indicator; Tally fades in only if loading takes longer than a second. */
 @Composable
-private fun LoadingState() {
+internal fun LoadingState() {
     val tally = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(Unit) {
         delay(1000)

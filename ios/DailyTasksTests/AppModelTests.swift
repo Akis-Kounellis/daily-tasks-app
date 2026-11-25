@@ -61,4 +61,25 @@ final class AppModelTests: XCTestCase {
         model.refreshToday()
         XCTAssertEqual(model.today, Day.today())
     }
+
+    /// UAT D-07: when the system reports a new day, Today and the groups move to it without relaunching.
+    func testDayChangeNotificationMovesToTheNewDay() async throws {
+        final class Clock { var date = Date(timeIntervalSince1970: 1_790_000_000) }
+        let clock = Clock()
+        let model = AppModel(fileURL: file, now: { clock.date })
+        XCTAssertEqual(model.today, Day.start(clock.date))
+        // A task due "tomorrow" becomes due today once the day changes.
+        let tomorrow = Day.adding(1, to: model.today)
+        model.add(title: "Book dentist", notes: "", due: tomorrow)
+        XCTAssertFalse(model.tasks[0].isInTodaySet(today: model.today))
+
+        try await Task.sleep(for: .milliseconds(200)) // let the observers start listening
+        clock.date = clock.date.addingTimeInterval(86_400)
+        NotificationCenter.default.post(name: .NSCalendarDayChanged, object: nil)
+        for _ in 0..<50 where model.today != Day.start(clock.date) {
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        XCTAssertEqual(model.today, tomorrow)
+        XCTAssertTrue(model.tasks[0].isInTodaySet(today: model.today))
+    }
 }

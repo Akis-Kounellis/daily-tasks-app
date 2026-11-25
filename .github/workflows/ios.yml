@@ -33,7 +33,8 @@ jobs:
           set -o pipefail
           SIM=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro" | tail -1 | sed -E 's/^ *(iPhone [^(]+) \(.*/\1/' | xargs)
           echo "Simulator: $SIM"
-          xcodebuild test -project DailyTasks.xcodeproj -scheme DailyTasks \
+          # Unit tests only; the UI tests run in the Screenshots workflow.
+          xcodebuild test -project DailyTasks.xcodeproj -scheme DailyTasks -only-testing:DailyTasksTests \
             -destination "platform=iOS Simulator,name=$SIM" \
             CODE_SIGNING_ALLOWED=NO | tee test.log | grep -E "error:|Test Case|Executed|TEST (SUCCEEDED|FAILED)" || true
           grep -q "TEST SUCCEEDED" test.log

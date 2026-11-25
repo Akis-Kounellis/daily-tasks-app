@@ -24,6 +24,7 @@ android {
         // CI passes -PversionCode=<run number> so every upload gets a new, higher code.
         versionCode = (project.findProperty("versionCode") as String?)?.toIntOrNull() ?: 1
         versionName = (project.findProperty("versionName") as String?) ?: "1.0.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     signingConfigs {
@@ -87,4 +88,11 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     // The real org.json for JVM unit tests (android.jar only has stubs).
     testImplementation("org.json:json:20240303")
+
+    // Instrumented UI tests on an emulator (android/ci/ui-tests.sh).
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

@@ -32,15 +32,25 @@ final class AppModel {
     @ObservationIgnored private let store: TaskStore
     @ObservationIgnored private var saveWarned = false
     @ObservationIgnored private var dayObservers: [Task<Void, Never>] = []
+    /// The clock; tests pass their own to move to another day.
+    @ObservationIgnored private let now: () -> Date
 
-    init(fileURL: URL? = nil) {
-        if let fileURL {
-            store = TaskStore(fileURL: fileURL)
+    init(fileURL: URL? = nil, now: @escaping () -> Date = Date.init) {
+        self.now = now
+        var customURL = fileURL
+        #if DEBUG
+        // UI tests use their own file (DT_STORE_PATH) instead of the app's saved tasks.
+        if customURL == nil { customURL = DemoLaunch.storeURL }
+        #endif
+        if let customURL {
+            try? FileManager.default.createDirectory(at: customURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+            store = TaskStore(fileURL: customURL)
         } else {
             let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
             store = TaskStore(fileURL: dir.appendingPathComponent("tasks.json"))
         }
+        today = Day.start(now())
         let notice = apply(store.load())
         #if DEBUG
         if DemoLaunch.demo { tasks = DemoLaunch.sampleTasks(); loadState = .ready; isDemo = true }
@@ -122,8 +132,8 @@ final class AppModel {
     }
 
     func refreshToday() {
-        let now = Day.today()
-        if now != today { today = now }
+        let current = Day.start(now())
+        if current != today { today = current }
     }
 
     // MARK: Queries
