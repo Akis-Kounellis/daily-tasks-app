@@ -48,6 +48,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -61,6 +62,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.akiskounellis.dailytasks.data.TaskItem
 import com.akiskounellis.dailytasks.data.TaskLogic
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.LocalDate
@@ -260,7 +262,11 @@ fun NewTaskSheet(onDismiss: () -> Unit, onCreate: (String, String, LocalDate?) -
         onCreate(state.title.trim(), state.notes.trim(), state.due)
     }
 
-    LaunchedEffect(Unit) { runCatching { titleFocus.requestFocus() } }
+    // Focus the title once the sheet is open (a request before that is lost), as the prototype does.
+    LaunchedEffect(Unit) {
+        snapshotFlow { sheetState.currentValue }.first { it == SheetValue.Expanded }
+        runCatching { titleFocus.requestFocus() }
+    }
 
     ModalBottomSheet(
         onDismissRequest = { if (state.dirty && !closing) confirmDiscard = true else onDismiss() },
