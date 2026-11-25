@@ -62,7 +62,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.withFrameNanos
+import kotlinx.coroutines.delay
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.window.DialogProperties
 import com.akiskounellis.dailytasks.data.TaskItem
@@ -326,15 +327,21 @@ fun EditTaskDialog(task: TaskItem, onDismiss: () -> Unit, onSave: (String, Strin
     ) {
         // The full-screen dialog has its own window: give its system bars dark icons in light mode and light
         // icons in dark mode (the window default is light icons, which vanish on the light surface).
+        // Applied once the dialog has drawn (and again shortly after), because showing the window resets it.
         val view = LocalView.current
         val lightBars = MaterialTheme.colorScheme.surface.luminance() > 0.5f
-        SideEffect {
-            (view.parent as? DialogWindowProvider)?.window?.let { window ->
-                WindowCompat.getInsetsController(window, view).apply {
-                    isAppearanceLightStatusBars = lightBars
-                    isAppearanceLightNavigationBars = lightBars
-                }
+        LaunchedEffect(lightBars) {
+            var parent = view.parent
+            while (parent != null && parent !is DialogWindowProvider) parent = parent.parent
+            val window = (parent as? DialogWindowProvider)?.window ?: return@LaunchedEffect
+            fun apply() = WindowCompat.getInsetsController(window, window.decorView).run {
+                isAppearanceLightStatusBars = lightBars
+                isAppearanceLightNavigationBars = lightBars
             }
+            withFrameNanos { }
+            apply()
+            delay(300)
+            apply()
         }
         Scaffold(
             topBar = {

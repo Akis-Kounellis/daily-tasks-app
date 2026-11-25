@@ -172,6 +172,7 @@ class ScreenshotTest {
     /** At the largest font, the end of the list scrolls clear of the floating Add task button. */
     @Test fun largeFontEndOfList() {
         TestSupport.shell("settings put system font_scale 2.0")
+        Thread.sleep(4000) // the system UI restarts for the new font scale
         try {
             demo()
             compose.waitForText("Renew car registration")
