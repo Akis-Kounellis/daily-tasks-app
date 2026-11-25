@@ -115,8 +115,11 @@ class ScreenshotTest {
         compose.waitForText("Delete task?")
         screenshot(compose, "android-32-delete-confirmation")
         compose.onNodeWithText("Delete").performClick()
+        // Back on Today with the snackbar showing (it stays 10 s): wait for both before capturing.
         compose.waitForText("Task deleted")
-        screenshot(compose, "android-33-deleted-undo", 500)
+        compose.waitForText("Review pull request #482")
+        compose.onNodeWithText("Undo").assertIsDisplayed()
+        screenshot(compose, "android-33-deleted-undo", 1200)
         demo(screen = "detail", theme = "dark")
         compose.waitForDescription("Edit task")
         screenshot(compose, "android-34-details-dark")

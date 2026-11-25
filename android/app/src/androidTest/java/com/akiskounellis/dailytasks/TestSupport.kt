@@ -28,15 +28,14 @@ object TestSupport {
 
     /**
      * Full-screen capture (status bar included) to the app's external files, pulled by android/ci/ui-tests.sh.
-     * Animations run on the test clock, so it is advanced to let transitions and snackbars finish appearing
-     * (a real-time wait alone can capture them half-way), then a short real wait lets the frame draw.
+     * A capture that fails makes the test fail, so a missing screenshot can't go unnoticed.
      */
     fun screenshot(compose: ComposeTestRule, name: String, settleMillis: Long = 800) {
         compose.waitForIdle()
-        compose.mainClock.advanceTimeBy(settleMillis)
-        compose.waitForIdle()
-        Thread.sleep(300)
-        val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot() ?: return
+        Thread.sleep(settleMillis)
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val bitmap = automation.takeScreenshot() ?: run { Thread.sleep(500); automation.takeScreenshot() }
+            ?: throw AssertionError("Screenshot $name could not be taken")
         save(name, bitmap)
     }
 

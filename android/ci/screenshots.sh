@@ -3,6 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=../shots/android; mkdir -p "$OUT"
+# The emulator can drop offline briefly after the UI tests; wait until it is back and booted.
+timeout 180 adb wait-for-device
+timeout 180 adb shell 'while [ "$(getprop sys.boot_completed)" != "1" ]; do sleep 1; done'
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell settings put global sysui_demo_allowed 1 || true
 adb shell am broadcast -a com.android.systemui.demo -e command enter >/dev/null || true
