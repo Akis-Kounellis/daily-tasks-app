@@ -43,13 +43,13 @@ class ScreenshotTest {
     @After fun tearDown() {
         scenario?.close()
         tasksFile.deleteRecursively()
-        TestSupport.shell("cmd uimode night no")
+        TestSupport.setSystemDark(false)
     }
 
     /** Debug demo launch with the prototype's sample tasks (in memory only). */
     private fun demo(screen: String = "today", theme: String = "light", systemDark: Boolean = theme == "dark") {
-        TestSupport.shell("cmd uimode night " + if (systemDark) "yes" else "no")
         scenario?.close()
+        TestSupport.setSystemDark(systemDark)
         val intent = Intent(context, MainActivity::class.java)
             .putExtra("demo", true).putExtra("screen", screen).putExtra("theme", theme)
         scenario = ActivityScenario.launch(intent)
@@ -131,7 +131,7 @@ class ScreenshotTest {
         compose.waitForText("All done for today")
         screenshot(compose, "android-50-all-done", 1500)
 
-        TestSupport.shell("cmd uimode night no")
+        TestSupport.setSystemDark(false)
         plain()
         compose.waitForText("No tasks yet")
         screenshot(compose, "android-51-empty")
@@ -148,28 +148,29 @@ class ScreenshotTest {
 
     /** Status bar icons must contrast with the app in both themes, also when the app's theme differs from the system's. */
     @Test fun systemBars() {
+        fun capture(name: String) =
+            TestSupport.assertStatusBarIconsVisible(name, screenshot(compose, name), TestSupport.statusBarBottom(scenario!!))
         demo(screen = "detail")
         compose.waitForDescription("Edit task")
         compose.onNodeWithContentDescription("Edit task").performClick()
         compose.waitForText("Save")
-        screenshot(compose, "android-35-edit-light")
+        capture("android-35-edit-light")
         demo(screen = "detail", theme = "dark")
         compose.waitForDescription("Edit task")
         compose.onNodeWithContentDescription("Edit task").performClick()
         compose.waitForText("Save")
-        screenshot(compose, "android-36-edit-dark")
+        capture("android-36-edit-dark")
         demo(theme = "dark", systemDark = false)
         compose.waitForText("Renew car registration")
-        screenshot(compose, "android-13-today-dark-app-light-system")
+        capture("android-13-today-dark-app-light-system")
         demo(theme = "light", systemDark = true)
         compose.waitForText("Renew car registration")
-        screenshot(compose, "android-14-today-light-app-dark-system")
+        capture("android-14-today-light-app-dark-system")
     }
 
     /** At the largest font, the end of the list scrolls clear of the floating Add task button. */
     @Test fun largeFontEndOfList() {
-        TestSupport.shell("settings put system font_scale 2.0")
-        Thread.sleep(4000) // the system UI restarts for the new font scale
+        TestSupport.setFontScale("2.0")
         try {
             demo()
             compose.waitForText("Renew car registration")
@@ -182,7 +183,7 @@ class ScreenshotTest {
             assertTrue("last row ends above the Add task button: $row vs $fab", row.bottom <= fab.top)
             screenshot(compose, "android-15-today-largefont-end")
         } finally {
-            TestSupport.shell("settings put system font_scale 1.0")
+            TestSupport.setFontScale("1.0")
         }
     }
 
@@ -213,13 +214,12 @@ class ScreenshotTest {
         assertTrue("no Add task button while loading", compose.hasNoDescription("Add task"))
         demo(screen = "loading", theme = "dark")
         capture("android-62-loading-dark")
-        TestSupport.shell("settings put system font_scale 2.0")
-        Thread.sleep(4000) // the system UI restarts for the new font scale
+        TestSupport.setFontScale("2.0")
         try {
             demo(screen = "loading")
             capture("android-63-loading-largefont")
         } finally {
-            TestSupport.shell("settings put system font_scale 1.0")
+            TestSupport.setFontScale("1.0")
         }
     }
 }

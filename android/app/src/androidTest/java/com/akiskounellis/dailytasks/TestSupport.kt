@@ -2,6 +2,7 @@ package com.akiskounellis.dailytasks
 
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.ParcelFileDescriptor
@@ -11,6 +12,9 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import kotlin.math.abs
@@ -27,9 +31,30 @@ object TestSupport {
             .clear().putBoolean("onboarded", onboarded).putString("themePref", theme).commit()
     }
 
-    fun shell(command: String) {
+    fun shell(command: String): String {
         val pfd = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand(command)
-        ParcelFileDescriptor.AutoCloseInputStream(pfd).use { it.readBytes() }
+        return ParcelFileDescriptor.AutoCloseInputStream(pfd).use { String(it.readBytes()) }
+    }
+
+    /**
+     * Sets the system's dark theme. When it actually changes, waits for the change to reach this process and gives the
+     * system UI time to restyle, so the app isn't launched (and captured) in the middle of the switch.
+     */
+    fun setSystemDark(dark: Boolean) {
+        val want = if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        fun current() = context.applicationContext.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (current() == want && shell("cmd uimode night").contains(if (dark) "yes" else "no")) return
+        shell("cmd uimode night " + if (dark) "yes" else "no")
+        val deadline = System.currentTimeMillis() + 5_000
+        while (current() != want && System.currentTimeMillis() < deadline) Thread.sleep(100)
+        Thread.sleep(1_500)
+    }
+
+    /** Sets the system font scale. When it actually changes, waits while the system UI restarts for it. */
+    fun setFontScale(scale: String) {
+        if (shell("settings get system font_scale").trim().toFloatOrNull() == scale.toFloat()) return
+        shell("settings put system font_scale $scale")
+        Thread.sleep(4_000)
     }
 
     /**
@@ -72,6 +97,52 @@ object TestSupport {
     fun luminance(color: Int): Double {
         fun channel(c: Int) = (c / 255.0).let { if (it <= 0.03928) it / 12.92 else Math.pow((it + 0.055) / 1.055, 2.4) }
         return 0.2126 * channel(Color.red(color)) + 0.7152 * channel(Color.green(color)) + 0.0722 * channel(Color.blue(color))
+    }
+
+    /** Contrast ratio of two colours, as in WCAG (1 to 21). */
+    fun contrast(a: Int, b: Int): Double {
+        val (hi, lo) = luminance(a).let { la -> luminance(b).let { lb -> maxOf(la, lb) to minOf(la, lb) } }
+        return (hi + 0.05) / (lo + 0.05)
+    }
+
+    /** Height in pixels of the status bar of the scenario's activity window. */
+    fun statusBarBottom(scenario: ActivityScenario<*>): Int {
+        var bottom = 0
+        scenario.onActivity { activity ->
+            val insets = ViewCompat.getRootWindowInsets(activity.window.decorView)
+            bottom = insets?.getInsets(WindowInsetsCompat.Type.statusBars())?.top ?: 0
+        }
+        return bottom
+    }
+
+    /**
+     * How well the status bar's clock and icons stand out in a full-screen [shot]: the highest contrast between the
+     * bar's background (sampled at its top centre, where nothing is drawn) and any pixel in the bar. Light icons on a
+     * light background, or dark on dark, stay close to 1.
+     */
+    fun statusBarIconContrast(shot: Bitmap, statusBottom: Int): Double {
+        val background = shot.getPixel(shot.width / 2, 2)
+        var best = 1.0
+        for (y in 0 until statusBottom step 2) for (x in 0 until shot.width step 2) {
+            best = maxOf(best, contrast(shot.getPixel(x, y), background))
+        }
+        return best
+    }
+
+    /**
+     * Fails unless the status bar's icons stand out (3:1, the WCAG minimum for graphics). On a failure it captures the
+     * screen again 3 s later ("-after-3s"), so the report shows whether the fault lasts or was a moment in a change.
+     */
+    fun assertStatusBarIconsVisible(name: String, shot: Bitmap, statusBottom: Int) {
+        val ratio = statusBarIconContrast(shot, statusBottom)
+        if (statusBottom > 0 && ratio >= 3.0) return
+        Thread.sleep(3_000)
+        val later = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
+        val laterRatio = later?.let { save("$name-after-3s", it); statusBarIconContrast(it, statusBottom) }
+        throw AssertionError(
+            "$name: status bar icons contrast %.2f:1, %s 3 s later (status bar %d px)"
+                .format(ratio, laterRatio?.let { "%.2f:1".format(it) } ?: "no capture", statusBottom),
+        )
     }
 
     /**

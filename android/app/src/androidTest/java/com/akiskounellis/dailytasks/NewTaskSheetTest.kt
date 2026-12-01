@@ -10,8 +10,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.akiskounellis.dailytasks.TestSupport.context
@@ -45,35 +43,31 @@ class NewTaskSheetTest {
     @After fun tearDown() {
         scenario?.close()
         tasksFile.deleteRecursively()
-        TestSupport.shell("cmd uimode night no")
-        TestSupport.shell("settings put system font_scale 1.0")
+        TestSupport.setSystemDark(false)
+        TestSupport.setFontScale("1.0")
     }
 
     /** Debug demo launch straight into the New task sheet, in the app's [theme] over a light or dark system. */
     private fun openSheet(theme: String = "light", systemDark: Boolean = theme == "dark") {
-        TestSupport.shell("cmd uimode night " + if (systemDark) "yes" else "no")
         scenario?.close()
+        TestSupport.setSystemDark(systemDark)
         val intent = Intent(context, MainActivity::class.java)
             .putExtra("demo", true).putExtra("screen", "new").putExtra("theme", theme)
         scenario = ActivityScenario.launch(intent)
         compose.waitForText("New task")
     }
 
-    private fun statusBarBottom(): Int {
-        var bottom = 0
-        scenario!!.onActivity { activity ->
-            val insets = ViewCompat.getRootWindowInsets(activity.window.decorView)
-            bottom = insets?.getInsets(WindowInsetsCompat.Type.statusBars())?.top ?: 0
-        }
-        return bottom
-    }
+    private fun statusBarBottom() = TestSupport.statusBarBottom(scenario!!)
 
     private fun showKeyboard() {
         title.performClick()
         compose.waitUntil(10_000) { TestSupport.imeShown() }
     }
 
-    /** Captures the settled screen and checks that the sheet's top edge is below the status bar. */
+    /**
+     * Captures the settled screen and checks that the sheet's top edge is below the status bar, and that the status
+     * bar's icons stand out against the dimmed screen behind them.
+     */
     private fun captureSettled(name: String): Pair<Bitmap, Int> {
         val bounds = compose.waitForSettledBounds(form)
         val shot = TestSupport.screenshot(compose, name, settleMillis = 600)
@@ -81,6 +75,7 @@ class NewTaskSheetTest {
         val status = statusBarBottom()
         assertTrue("$name: status bar height measured", status > 0)
         assertTrue("$name: sheet top ($top px) is below the status bar ($status px)", top >= status)
+        TestSupport.assertStatusBarIconsVisible(name, shot, status)
         return shot to top
     }
 
@@ -122,13 +117,17 @@ class NewTaskSheetTest {
         compose.waitForText("Plan the quarterly review")
     }
 
-    @Test fun darkAppOnLightSystemAndLargeTextAlsoStayBelowTheStatusBar() {
+    /** The app's theme differing from the system's, both ways, and large text. */
+    @Test fun otherThemesAndLargeTextAlsoStayBelowTheStatusBar() {
         openSheet(theme = "dark", systemDark = false)
         showKeyboard()
         captureSettled("android-28-new-task-keyboard-dark-app-light-system")
 
-        TestSupport.shell("settings put system font_scale 2.0")
-        Thread.sleep(4000) // the system UI restarts for the new font scale
+        openSheet(theme = "light", systemDark = true)
+        showKeyboard()
+        captureSettled("android-28b-new-task-keyboard-light-app-dark-system")
+
+        TestSupport.setFontScale("2.0")
         openSheet()
         showKeyboard()
         captureSettled("android-29-new-task-keyboard-largefont")
