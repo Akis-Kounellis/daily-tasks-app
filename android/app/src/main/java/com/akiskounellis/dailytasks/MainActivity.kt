@@ -1,6 +1,7 @@
 package com.akiskounellis.dailytasks
 
 import android.os.Bundle
+import android.content.res.Configuration
 import android.graphics.Color
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -26,24 +27,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         // Debug builds only: sample data for screenshots (see DemoLaunch).
         val demo = DemoLaunch.from(this, intent)
         if (demo != null) vm.startDemo(demo)
+        // Status and navigation bar icons follow the app's theme, not only the system's, so they stay visible when
+        // the in-app choice differs from the system setting. Set from the start, not only once the content has
+        // composed: launched with the app's theme differing from the system's, the icons first took the system's
+        // colouring and could be caught that way (invisible against the app) before they changed.
+        val systemDark = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        systemBars(isDark(vm.themePref.value, systemDark))
         setContent {
             val pref by vm.themePref.collectAsStateWithLifecycle()
-            val dark = when (pref) {
-                ThemePref.SYSTEM -> isSystemInDarkTheme()
-                ThemePref.LIGHT -> false
-                ThemePref.DARK -> true
-            }
-            // Status and navigation bar icons follow the app's theme, not only the system's, so they stay
-            // visible when the in-app choice differs from the system setting.
+            val dark = isDark(pref, isSystemInDarkTheme())
             DisposableEffect(dark) {
-                enableEdgeToEdge(
-                    statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
-                    navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
-                )
+                systemBars(dark)
                 onDispose { }
             }
             DailyTasksTheme(darkTheme = dark) {
@@ -51,4 +48,15 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    private fun isDark(pref: ThemePref, systemDark: Boolean) = when (pref) {
+        ThemePref.SYSTEM -> systemDark
+        ThemePref.LIGHT -> false
+        ThemePref.DARK -> true
+    }
+
+    private fun systemBars(dark: Boolean) = enableEdgeToEdge(
+        statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark },
+        navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
+    )
 }
