@@ -146,6 +146,28 @@ object TestSupport {
     }
 
     /**
+     * Captures [name] once the status bar's icons stand out, checking every quarter second for up to 5 s after the
+     * first capture, and fails if they don't. How long that took is added to status-bar-timing.txt beside the
+     * captures, so a delay is recorded rather than hidden.
+     */
+    fun screenshotWithVisibleStatusBar(compose: ComposeTestRule, name: String, statusBottom: Int) {
+        var shot = screenshot(compose, name)
+        val start = System.currentTimeMillis()
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        while (statusBottom > 0 && statusBarIconContrast(shot, statusBottom) < 3.0 && System.currentTimeMillis() - start < 5_000) {
+            Thread.sleep(250)
+            shot = automation.takeScreenshot() ?: shot
+        }
+        val waited = System.currentTimeMillis() - start
+        File(context.getExternalFilesDir(null), "ui-screens/status-bar-timing.txt").appendText(
+            "$name: " + (if (waited < 250) "icons visible in the first capture" else "icons visible after a further $waited ms") +
+                " (%.2f:1)\n".format(statusBarIconContrast(shot, statusBottom)),
+        )
+        assertStatusBarIconsVisible(name, shot, statusBottom)
+        save(name, shot)
+    }
+
+    /**
      * The top edge of a sheet in a full-screen [shot]: from a point [insideY] on the sheet's surface, at a quarter of
      * the width (clear of the drag handle and the rounded corners), scans up while the colour stays the sheet's.
      */

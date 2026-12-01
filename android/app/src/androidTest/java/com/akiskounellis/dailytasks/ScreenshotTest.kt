@@ -148,8 +148,9 @@ class ScreenshotTest {
 
     /** Status bar icons must contrast with the app in both themes, also when the app's theme differs from the system's. */
     @Test fun systemBars() {
+        // Captured once the icons stand out (within 5 s), with any wait recorded in status-bar-timing.txt.
         fun capture(name: String) =
-            TestSupport.assertStatusBarIconsVisible(name, screenshot(compose, name), TestSupport.statusBarBottom(scenario!!))
+            TestSupport.screenshotWithVisibleStatusBar(compose, name, TestSupport.statusBarBottom(scenario!!))
         demo(screen = "detail")
         compose.waitForDescription("Edit task")
         compose.onNodeWithContentDescription("Edit task").performClick()
