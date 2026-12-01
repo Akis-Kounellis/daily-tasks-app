@@ -1,0 +1,10 @@
+
+com.akiskounellis.dailytasks.NewTaskSheetTest:..
+com.akiskounellis.dailytasks.ScreenshotTest:.........
+com.akiskounellis.dailytasks.TaskFlowsTest:.....
+
+Time: 334.819
+
+OK (16 tests)
+
+
