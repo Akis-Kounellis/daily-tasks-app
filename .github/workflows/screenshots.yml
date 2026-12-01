@@ -5,8 +5,17 @@ name: Screenshots
 # "screenshots-android" branches. On any other branch they go to "screenshots-ios-review" and
 # "screenshots-android-review" instead, so the approved captures stay until the new ones are reviewed.
 # Every run also uploads them as artifacts.
+# A manual run can be limited to one app ("platforms"), so a change to one app doesn't spend runner minutes on the
+# other (macOS minutes count ten times). Pushes to main always run both.
 on:
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Apps to run"
+        required: false
+        default: all
+        type: choice
+        options: [all, android, ios]
   push:
     branches: [main]
     paths: ["ios/**", "android/**", ".github/workflows/screenshots.yml"]
@@ -16,6 +25,7 @@ permissions:
 
 jobs:
   ios:
+    if: inputs.platforms != 'android'
     runs-on: macos-15
     timeout-minutes: 60
     steps:
@@ -80,6 +90,7 @@ jobs:
           path: shots/ios
 
   android:
+    if: inputs.platforms != 'ios'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
