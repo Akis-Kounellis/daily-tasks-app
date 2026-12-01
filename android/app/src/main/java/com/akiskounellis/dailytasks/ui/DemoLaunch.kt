@@ -10,7 +10,8 @@ import java.time.ZoneId
 
 /**
  * Debug-only launch hooks for screenshots and UI checks (ignored in release builds, which are not debuggable).
- *   adb shell am start -n com.akiskounellis.dailytasks/.MainActivity --ez demo true --es screen today|detail|new|welcome --es theme light|dark
+ *   adb shell am start -n com.akiskounellis.dailytasks/.MainActivity --ez demo true --es screen today|detail|new|welcome|loading --es theme light|dark
+ * "loading" keeps the Today screen in its loading state (no sample tasks), for screenshots of the real screen.
  */
 data class DemoLaunch(val screen: String, val theme: ThemePref?) {
     companion object {

@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -60,7 +63,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.delay
@@ -76,6 +81,9 @@ import java.time.ZoneOffset
 
 private const val TITLE_LIMIT = 80
 private const val NOTES_LIMIT = 500
+
+/** Test tag of the New task sheet's form, used by the UI tests to check where the sheet settles. */
+const val NEW_TASK_FORM_TAG = "newTaskForm"
 
 enum class DueMode { TODAY, TOMORROW, CUSTOM, NONE }
 
@@ -281,20 +289,29 @@ fun NewTaskSheet(onDismiss: () -> Unit, onCreate: (String, String, LocalDate?) -
         // below the 3:1 non-text minimum (same fix as the web prototype).
         dragHandle = { BottomSheetDefaults.DragHandle(color = MaterialTheme.colorScheme.onSurfaceVariant) },
     ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .imePadding()
-                .navigationBarsPadding()
-                .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Text("New task", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-            TaskFields(state, titleFocus, onDone = ::submit)
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                TextButton(onClick = { if (state.dirty) confirmDiscard = true else close() }) { Text("Cancel") }
-                Button(onClick = ::submit) { Text("Create") }
+        // The sheet grows with its content, keyboard padding included, up to the full window, so with the keyboard
+        // open its top edge reached under the status bar and the time and system icons were drawn over it.
+        // The form's height is capped so the sheet always stops below the status bar (and any display cutout);
+        // the form scrolls inside the sheet instead.
+        val safeTop = with(LocalDensity.current) { WindowInsets.safeDrawing.getTop(this).toDp() }
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = (maxHeight - safeTop).coerceAtLeast(0.dp))
+                    .testTag(NEW_TASK_FORM_TAG)
+                    .verticalScroll(rememberScrollState())
+                    .imePadding()
+                    .navigationBarsPadding()
+                    .padding(start = 24.dp, end = 24.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Text("New task", style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+                TaskFields(state, titleFocus, onDone = ::submit)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                    TextButton(onClick = { if (state.dirty) confirmDiscard = true else close() }) { Text("Cancel") }
+                    Button(onClick = ::submit) { Text("Create") }
+                }
             }
         }
     }

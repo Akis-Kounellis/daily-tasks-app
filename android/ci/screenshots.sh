@@ -39,5 +39,6 @@ adb shell wm density 320
 shot 10-today-wide   no --ez demo true --es screen today --es theme light
 shot 11-detail-wide  no --ez demo true --es screen detail --es theme light
 shot 12-welcome-wide no --ez demo true --es screen welcome --es theme light
+shot 13-new-task-wide no --ez demo true --es screen new --es theme light
 adb shell wm size reset
 adb shell wm density reset

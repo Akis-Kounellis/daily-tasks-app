@@ -122,10 +122,16 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
     fun startDemo(launch: DemoLaunch) {
         if (demo) return
         demo = true
-        _tasks.value = DemoLaunch.sampleTasks()
-        _loadState.value = LoadState.READY
         _onboarded.value = launch.screen != "welcome"
         launch.theme?.let { _themePref.value = it }
+        // "loading" holds the real loading screen, normally gone in milliseconds, so it can be captured in the app.
+        if (launch.screen == "loading") {
+            _tasks.value = emptyList()
+            _loadState.value = LoadState.LOADING
+            return
+        }
+        _tasks.value = DemoLaunch.sampleTasks()
+        _loadState.value = LoadState.READY
     }
 
     private fun commit(tasks: List<TaskItem>) {

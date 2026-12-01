@@ -1,21 +1,15 @@
 package com.akiskounellis.dailytasks
 
 import android.content.Intent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
@@ -23,8 +17,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.akiskounellis.dailytasks.TestSupport.context
 import com.akiskounellis.dailytasks.TestSupport.screenshot
 import com.akiskounellis.dailytasks.TestSupport.tasksFile
-import com.akiskounellis.dailytasks.ui.LoadingState
-import com.akiskounellis.dailytasks.ui.theme.DailyTasksTheme
+import com.akiskounellis.dailytasks.ui.NEW_TASK_FORM_TAG
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.performTouchInput
@@ -90,9 +83,13 @@ class ScreenshotTest {
     @Test fun taskForm() {
         demo(screen = "new")
         compose.waitForText("New task")
+        compose.waitForSettledBounds(hasTestTag(NEW_TASK_FORM_TAG))
         screenshot(compose, "android-20-new-task")
         compose.onNodeWithText("Create").performClick()
         compose.waitForText("Enter a title for this task")
+        // The error moves focus to the title, which can bring up the keyboard: capture once the sheet has settled,
+        // not while it is moving (the earlier capture caught the sheet raised before the keyboard had drawn).
+        compose.waitForSettledBounds(hasTestTag(NEW_TASK_FORM_TAG), stableMillis = 1200)
         screenshot(compose, "android-21-new-task-validation")
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("Plan the quarterly review")
         compose.onNodeWithText("Pick a date").performClick()
@@ -195,22 +192,34 @@ class ScreenshotTest {
         compose.waitForText("Couldn’t load your tasks")
         screenshot(compose, "android-60-load-error")
     }
-}
 
-/** The loading state is normally gone in a few milliseconds, so it is captured on its own, past the 1 s Tally delay. */
-@RunWith(AndroidJUnit4::class)
-class LoadingStateScreenshotTest {
-    @get:Rule val compose = createComposeRule()
-
-    @Test fun loading() {
+    /**
+     * The real loading screen, with its status bar, app bar and filter row, held by the debug "loading" demo.
+     * (It used to be captured as the loading component on its own, which showed it at the top of a blank screen.)
+     * The indicator never stops, so the test clock is advanced by hand, past the 1 s delay before Tally appears.
+     */
+    @Test fun loadingInApp() {
         compose.mainClock.autoAdvance = false
-        compose.setContent {
-            DailyTasksTheme(darkTheme = false) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { LoadingState() }
-            }
+        fun capture(name: String) {
+            compose.waitForText("Loading tasks…")
+            compose.mainClock.advanceTimeBy(1_500)
+            screenshot(compose, name)
         }
-        compose.mainClock.advanceTimeBy(1_500)
-        compose.waitForText("Loading tasks…")
-        TestSupport.save("android-61-loading", compose.onRoot().captureToImage().asAndroidBitmap())
+        demo(screen = "loading")
+        capture("android-61-loading")
+        // Announced through a polite live region; no Add task button until the tasks have loaded.
+        compose.onNode(hasText("Loading tasks…") and SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assertExists()
+        assertTrue("no Add task button while loading", compose.hasNoDescription("Add task"))
+        demo(screen = "loading", theme = "dark")
+        capture("android-62-loading-dark")
+        TestSupport.shell("settings put system font_scale 2.0")
+        Thread.sleep(4000) // the system UI restarts for the new font scale
+        try {
+            demo(screen = "loading")
+            capture("android-63-loading-largefont")
+        } finally {
+            TestSupport.shell("settings put system font_scale 1.0")
+        }
     }
 }
