@@ -70,6 +70,8 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.delay
 import androidx.core.view.WindowCompat
+import android.view.ViewTreeObserver
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.window.DialogProperties
 import com.akiskounellis.dailytasks.data.TaskItem
 import com.akiskounellis.dailytasks.data.TaskLogic
@@ -289,6 +291,25 @@ fun NewTaskSheet(onDismiss: () -> Unit, onCreate: (String, String, LocalDate?) -
         // below the 3:1 non-text minimum (same fix as the web prototype).
         dragHandle = { BottomSheetDefaults.DragHandle(color = MaterialTheme.colorScheme.onSurfaceVariant) },
     ) {
+        // The sheet has its own window, whose system bar icons followed the system's theme rather than the app's:
+        // a dark app on a light system got dark icons on the dark scrim, where they could hardly be seen. Match them
+        // to the app's theme, as in the Edit task dialog, and keep them so whenever the window draws.
+        val view = LocalView.current
+        val lightBars = MaterialTheme.colorScheme.surface.luminance() > 0.5f
+        DisposableEffect(view, lightBars) {
+            var parent = view.parent
+            while (parent != null && parent !is DialogWindowProvider) parent = parent.parent
+            val window = (parent as? DialogWindowProvider)?.window ?: return@DisposableEffect onDispose { }
+            val bars = WindowCompat.getInsetsController(window, window.decorView)
+            val keep = ViewTreeObserver.OnPreDrawListener {
+                if (bars.isAppearanceLightStatusBars != lightBars) bars.isAppearanceLightStatusBars = lightBars
+                if (bars.isAppearanceLightNavigationBars != lightBars) bars.isAppearanceLightNavigationBars = lightBars
+                true
+            }
+            window.decorView.viewTreeObserver.addOnPreDrawListener(keep)
+            onDispose { runCatching { window.decorView.viewTreeObserver.removeOnPreDrawListener(keep) } }
+        }
+
         // The sheet grows with its content, keyboard padding included, up to the full window, so with the keyboard
         // open its top edge reached under the status bar and the time and system icons were drawn over it.
         // The form's height is capped so the sheet always stops below the status bar (and any display cutout);
