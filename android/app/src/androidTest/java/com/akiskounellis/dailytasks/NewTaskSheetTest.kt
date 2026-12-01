@@ -60,6 +60,7 @@ class NewTaskSheetTest {
     private fun statusBarBottom() = TestSupport.statusBarBottom(scenario!!)
 
     private fun showKeyboard() {
+        TestSupport.dismissSystemDialogs()
         title.performClick()
         compose.waitUntil(10_000) { TestSupport.imeShown() }
     }

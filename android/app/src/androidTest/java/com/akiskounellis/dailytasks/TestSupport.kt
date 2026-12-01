@@ -6,6 +6,8 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.os.ParcelFileDescriptor
+import android.app.UiAutomation
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.SemanticsMatcher
@@ -26,6 +28,7 @@ object TestSupport {
 
     /** A clean install state: no saved tasks, onboarding done (or not), light theme. */
     fun reset(onboarded: Boolean = true, theme: String = "LIGHT") {
+        dismissSystemDialogs()
         tasksFile.deleteRecursively()
         context.getSharedPreferences("settings", Context.MODE_PRIVATE).edit()
             .clear().putBoolean("onboarded", onboarded).putString("themePref", theme).commit()
@@ -64,6 +67,7 @@ object TestSupport {
     fun screenshot(compose: ComposeTestRule, name: String, settleMillis: Long = 800): Bitmap {
         compose.waitForIdle()
         Thread.sleep(settleMillis)
+        dismissSystemDialogs()
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         val bitmap = automation.takeScreenshot() ?: run { Thread.sleep(500); automation.takeScreenshot() }
             ?: throw AssertionError("Screenshot $name could not be taken")
@@ -76,15 +80,42 @@ object TestSupport {
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** True while the on-screen keyboard's window is showing. */
-    fun imeShown(): Boolean {
+    /** Test automation that can see every window on screen (system dialogs and the keyboard included). */
+    private fun allWindowsAutomation(): UiAutomation {
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         val info = automation.serviceInfo
         if ((info.flags and AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS) == 0) {
             info.flags = info.flags or AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
             automation.serviceInfo = info
         }
-        return automation.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+        return automation
+    }
+
+    /** True while the on-screen keyboard's window is showing. */
+    fun imeShown(): Boolean = allWindowsAutomation().windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+
+    /**
+     * Closes a system "isn't responding" dialog about another app (on a freshly started CI emulator it can be the
+     * launcher) by choosing Wait, so it can't cover the app, dim the captures or keep the keyboard away. Each one is
+     * noted in system-dialogs.txt beside the captures. Dialogs about this app are left alone.
+     */
+    fun dismissSystemDialogs() {
+        val automation = allWindowsAutomation()
+        repeat(3) {
+            val dialog = automation.windows.mapNotNull { it.root }.firstOrNull { root ->
+                root.packageName?.toString() != context.packageName &&
+                    root.findAccessibilityNodeInfosByText("responding").isNotEmpty() &&
+                    root.findAccessibilityNodeInfosByText("Wait").isNotEmpty()
+            } ?: return
+            val title = dialog.findAccessibilityNodeInfosByText("responding").firstOrNull()?.text
+            if (title?.contains(context.applicationInfo.loadLabel(context.packageManager)) == true) return
+            var wait: AccessibilityNodeInfo? = dialog.findAccessibilityNodeInfosByText("Wait").first()
+            while (wait != null && !wait.isClickable) wait = wait.parent
+            val clicked = wait?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+            File(context.getExternalFilesDir(null), "ui-screens").apply { mkdirs() }.resolve("system-dialogs.txt")
+                .appendText("\"$title\": ${if (clicked) "chose Wait" else "could not choose Wait"}\n")
+            Thread.sleep(1_000)
+        }
     }
 
     /** Whether two colours match within [tolerance] per channel. */
