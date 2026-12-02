@@ -41,6 +41,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -54,6 +55,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.rotate
@@ -168,11 +171,14 @@ fun TodayScreen(
     val showAllDone = ready && empty == null && filter != TaskFilter.COMPLETED && settling.isEmpty() && TaskLogic.allDone(tasks, today)
     val laterOpen = TaskLogic.laterOpen(tasks, today)
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    // UAT finding B: the bar keeps the surface colour when scrolled; a 1 dp divider separates it from the list.
+    val scrolled by remember { derivedStateOf { scrollBehavior.state.collapsedFraction > 0f || scrollBehavior.state.overlappedFraction > 0f } }
     val titleInset = sideGutter(LocalConfiguration.current.screenWidthDp.dp)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
+          Column {
             LargeTopAppBar(
                 // On wide screens the title lines up with the centred content.
                 title = { Text("Today", modifier = Modifier.padding(start = titleInset).semantics { heading() }) },
@@ -185,7 +191,11 @@ fun TodayScreen(
                     }
                 },
                 scrollBehavior = scrollBehavior,
+                colors = TopAppBarDefaults.largeTopAppBarColors(scrolledContainerColor = MaterialTheme.colorScheme.surface),
             )
+            // Always laid out so the list doesn't shift by 1 dp when it appears.
+            HorizontalDivider(color = if (scrolled) MaterialTheme.colorScheme.outlineVariant else Color.Transparent)
+          }
         },
         floatingActionButton = {
             // Only once tasks have loaded, so a new task can't replace saved ones that couldn't be read.

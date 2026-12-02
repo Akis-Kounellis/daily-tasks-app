@@ -27,7 +27,8 @@ import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicBoolean
 
 /** Result of an action the UI can offer to undo in a snackbar. */
-data class UndoableResult(val message: String, val undo: () -> Unit, val undoneMessage: String)
+/** undo returns false when the change it was offered for has since been replaced, so it does nothing (UAT finding C). */
+data class UndoableResult(val message: String, val undo: () -> Boolean, val undoneMessage: String)
 
 /** ERROR: the saved file exists but couldn't be read. Nothing is saved until it loads (UAT D-12). */
 enum class LoadState { LOADING, READY, ERROR }
@@ -194,7 +195,10 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
             done -> "Task completed"
             else -> "Task reopened"
         }
-        return UndoableResult(message, { setDone(id, !done) }, if (done) "Task reopened" else "Task completed")
+        return UndoableResult(message, {
+            // Only reverse the change this Undo was offered for, never a later one.
+            if (task(id)?.done == done) { setDone(id, !done); true } else false
+        }, if (done) "Task reopened" else "Task completed")
     }
 
     fun delete(id: String): UndoableResult? {
@@ -206,6 +210,7 @@ class TasksViewModel(application: Application) : AndroidViewModel(application) {
             val list = _tasks.value.toMutableList()
             list.add(minOf(index, list.size), removed)
             commit(list)
+            true
         }, "Task restored")
     }
 

@@ -30,7 +30,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -54,7 +53,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -101,17 +102,22 @@ fun DetailScreen(
                         Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        val toggle = { scope.showUndo(snackbar, vm.toggle(task.id, onToday = false)) }
-                        if (task.done) {
-                            FilledTonalButton(onClick = toggle, modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().heightIn(min = 56.dp)) {
-                                Icon(Icons.AutoMirrored.Filled.Undo, null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                                Text("Reopen task", modifier = Modifier.padding(start = 8.dp))
-                            }
-                        } else {
-                            Button(onClick = toggle, modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().heightIn(min = 56.dp)) {
-                                Icon(Icons.Filled.Check, null, modifier = Modifier.size(ButtonDefaults.IconSize))
-                                Text("Mark as complete", modifier = Modifier.padding(start = 8.dp))
-                            }
+                        // UAT finding C: the change is confirmed in place by this button's label and the Status row
+                        // (a polite live region), with no Undo snackbar. A pending list Undo is closed so it can't
+                        // reverse this later change. One Button whose colours switch keeps TalkBack and keyboard
+                        // focus on it, where two different buttons would drop focus when the state changes.
+                        val toggle: () -> Unit = {
+                            snackbar.currentSnackbarData?.dismiss()
+                            vm.toggle(task.id, onToday = false)
+                        }
+                        Button(
+                            onClick = toggle,
+                            colors = if (task.done) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(),
+                            elevation = if (task.done) ButtonDefaults.filledTonalButtonElevation() else ButtonDefaults.buttonElevation(),
+                            modifier = Modifier.widthIn(max = MaxContentWidth).fillMaxWidth().heightIn(min = 56.dp),
+                        ) {
+                            Icon(if (task.done) Icons.AutoMirrored.Filled.Undo else Icons.Filled.Check, null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Text(if (task.done) "Reopen task" else "Mark as complete", modifier = Modifier.padding(start = 8.dp))
                         }
                     }
                 }
@@ -159,6 +165,7 @@ fun DetailScreen(
                 leadingContent = { Icon(Icons.Filled.Today, null) },
             )
             ListItem(
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 headlineContent = { Text("Status") },
                 supportingContent = {
                     Text(

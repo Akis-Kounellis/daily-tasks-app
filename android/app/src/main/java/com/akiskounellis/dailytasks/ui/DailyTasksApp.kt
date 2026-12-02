@@ -49,8 +49,7 @@ fun CoroutineScope.showUndo(host: SnackbarHostState, result: UndoableResult?) {
     launch {
         host.currentSnackbarData?.dismiss()
         val r = host.showSnackbar(result.message, actionLabel = "Undo", withDismissAction = true, duration = SnackbarDuration.Long)
-        if (r == SnackbarResult.ActionPerformed) {
-            result.undo()
+        if (r == SnackbarResult.ActionPerformed && result.undo()) {
             host.showSnackbar(result.undoneMessage, withDismissAction = true)
         }
     }

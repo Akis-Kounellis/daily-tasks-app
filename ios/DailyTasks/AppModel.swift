@@ -189,11 +189,20 @@ final class AppModel {
         } else if allDoneNow {
             celebrateToken = UUID()
         }
+        // From Task Details the button's new label and the Status row already show the change, so there is
+        // no Undo toast (UAT finding C). Any pending list Undo is closed so it can't reverse this later change.
+        guard onToday else {
+            dismissToast()
+            announce(done ? "Task completed" : "Task reopened")
+            return
+        }
         let message = allDoneNow ? "All done for today" : done ? "Task completed" : "Task reopened"
         showToast(message, actionTitle: "Undo") { [weak self] in
-            self?.celebrateToken = nil
-            self?.setDone(id, !done)
-            self?.announce(done ? "Task reopened" : "Task completed")
+            // Undo only reverses the change it was offered for.
+            guard let self, self.task(id)?.isDone == done else { return }
+            self.celebrateToken = nil
+            self.setDone(id, !done)
+            self.announce(done ? "Task reopened" : "Task completed")
         }
     }
 

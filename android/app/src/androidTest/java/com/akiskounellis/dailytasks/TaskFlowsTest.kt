@@ -4,8 +4,11 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -69,6 +72,32 @@ class TaskFlowsTest {
         compose.waitForDescription("Reopen task: Submit budget")
         compose.onNodeWithText("Undo").performClick()
         compose.waitForDescription("Complete task: Submit budget")
+    }
+
+    // UAT finding C: Task Details confirms the change in place (button label and a polite Status live region),
+    // with no Undo snackbar, and closes a pending list Undo so it can't reverse the later change.
+    @Test fun completeFromDetailsOffersNoUndo() {
+        launch()
+        createTask("Water plants")
+        compose.onNodeWithContentDescription("Complete task: Water plants").performClick()
+        compose.waitForText("Undo")
+        compose.onNodeWithText("Water plants").performClick()
+        compose.waitForDescription("Delete task")
+        compose.onNodeWithText("Reopen task").performClick()
+        compose.waitForText("Mark as complete")
+        compose.waitForNoText("Undo")
+        compose.onNodeWithText("Mark as complete").performClick()
+        compose.waitForText("Reopen task")
+        compose.waitForText("Completed today")
+        Thread.sleep(1_500) // longer than a snackbar takes to appear
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Undo").assertCountEquals(0)
+        compose.onNode(
+            SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite) and hasAnyDescendant(hasText("Completed today")),
+            useUnmergedTree = true,
+        ).assertExists()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.waitForDescription("Reopen task: Water plants")
     }
 
     @Test fun deleteFromDetailsAsksFirstThenOffersUndo() {

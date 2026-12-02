@@ -80,6 +80,25 @@ final class TaskFlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Complete task: Submit budget"].waitForExistence(timeout: 5), "Undo reopens it")
     }
 
+    // UAT finding C: Task Details confirms the change in place, with no Undo toast, and a pending list Undo
+    // is closed so it can't reverse the later change.
+    func testCompleteFromDetailsOffersNoUndo() {
+        app.launch()
+        createTask("Water plants")
+        app.buttons["Complete task: Water plants"].tap()
+        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 5), "the list still offers Undo")
+        app.staticTexts["Water plants"].tap()
+        XCTAssertTrue(app.navigationBars["Task Details"].waitForExistence(timeout: 5))
+        app.buttons["Reopen Task"].tap()
+        XCTAssertTrue(app.buttons["Mark as Complete"].waitForExistence(timeout: 5), "button shows the new state")
+        XCTAssertTrue(waitForGone(app.buttons["Undo"]), "the earlier list Undo is closed")
+        app.buttons["Mark as Complete"].tap()
+        XCTAssertTrue(app.buttons["Reopen Task"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Undo"].waitForExistence(timeout: 2), "no Undo from Task Details")
+        app.navigationBars["Task Details"].buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["Reopen task: Water plants"].waitForExistence(timeout: 5), "Today shows it completed")
+    }
+
     func testDeleteFromDetailsAsksFirstThenOffersUndo() {
         app.launch()
         createTask("Renew registration")
