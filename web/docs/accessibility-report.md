@@ -219,6 +219,18 @@ The pre-release user acceptance test found twelve defects (D-01 to D-12, no P0 o
 
 Forced colours were checked with Chromium's emulation only, not in Windows High Contrast itself.
 
+### UAT refinements (2 December, branch `uat-refinement`)
+
+Findings A to H from the final senior design review; details and traceability in [`uat-refinement.md`](uat-refinement.md). The accessibility-relevant ones:
+
+| ID | Change | Automated check | Still needs a person |
+| --- | --- | --- | --- |
+| C | Completing or reopening from Task Details confirms in place: the button's label changes, focus stays on it, and the live region announces "Task completed" or "Task reopened" once. No toast, so there is no timed Undo to reach | Focus stays on the button; the live region text changes once; no Undo appears; the change is saved | VoiceOver and TalkBack: that the announcement is heard once, with no duplicate from the button's new label |
+| D, G | Dialogs and sheets dim the status bar with the rest of the screen, so the content behind is consistently de-emphasised | The dim layer's opacity with each dialog and sheet; focus moves to Cancel and back to the opener | Visual check in Safari and on phones |
+| H | The Android large title fades as it collapses, and the bar never rests half collapsed with cut text; with reduced motion it settles instantly | Settling after a 30% and a 70% scroll, also with reduced motion | Touch scrolling on a phone |
+
+These are Chromium results only, and they don't change the summary: no WCAG conformance is claimed.
+
 ### Earlier, during the design prototype work (recorded in the repository history)
 
 - Accessible names, roles and states added where the Material 3 design-system components didn't expose them: text-field labels, descriptions and invalid state; dialog labels; the top app bar heading; list semantics.

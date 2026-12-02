@@ -44,7 +44,7 @@ Before you start, open the app's menu (**More options**) and choose **Reset demo
 | 4.2 | **Edit task**, change the title, **Save** | Details update; the change survives a reload | Yes |
 | 4.3 | Tick a task's checkbox in the list | It moves to Completed after a short pause; an **Undo** appears | Yes |
 | 4.4 | Choose **Undo** | The task is open again in its original place | Yes |
-| 4.5 | **Mark as Complete** / **Reopen Task** on the details page | Status changes and is saved | Manual |
+| 4.5 | **Mark as Complete** / **Reopen Task** on the details page | The button label and Status change, and the change is saved. No Undo toast or snackbar appears, and an Undo still showing from the list closes (UAT C, 2 December 2026) | Yes |
 | 4.6 | Complete every task due today | The "All done for today" message with Tally appears | Yes |
 | 4.7 | Collapse and expand a section header | The section hides and shows; the header announces its state | Manual |
 

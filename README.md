@@ -153,6 +153,10 @@ This records what has been checked on `native-sync`, and how. Passing tests and 
 
 **Test counts at `feccdc2`.** Android: 15 unit tests (the Gradle unit test task passed; per-test reports are in the build's `android-outputs` artifact) and 16 instrumented tests ("OK (16 tests)" on the emulator), lint 0 errors and 10 warnings (dependency versions and one existing API note, unchanged). iOS: 25 (11 unit, 14 UI), last run on 25 November 2026 and not rerun, as nothing in `ios/` changed. Web: 93, not rerun, as nothing in `web/` changed. `SaveQueueTest.writesNeverOverlapAndTheLatestValueWins` submits 200 values and checks that no two writes overlap, that writes keep their order, that the last value is written and that waiting values are merged.
 
+### UAT refinements (2 December 2026, branch `uat-refinement`, not merged)
+
+Findings A to H from the final senior design review, a Screenshot Quality Gate for the Screenshots workflow, and the restoration of the Android review screenshots. See [`web/docs/uat-refinement.md`](web/docs/uat-refinement.md) and [`ci/screenshot-gate/README.md`](ci/screenshot-gate/README.md). The UI test counts become Android 17 and iOS 15 (one new test each, for completing from Task Details). The web suite has 110 tests. Manual UAT has not been run.
+
 Kept native on purpose: the iOS toast and the Android snackbar each use their platform's timing; on Android, deleting is done from the task details; the date pickers are the system ones. Web-only features (Reset demo, the platform switch, device frames, the 404 page and the browser-specific accessibility fixes D-04 to D-06) are not part of the apps.
 
 Debug builds have a demo mode with the prototype's sample tasks, used for screenshots (`ios/DailyTasks/DemoData.swift`, `android/.../ui/DemoLaunch.kt`). Release builds don't include it.
