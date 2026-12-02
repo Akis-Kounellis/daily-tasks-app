@@ -99,6 +99,15 @@
        under the row (layoutAppBar sets the height) and the small title fades in as it disappears (25% to 50% collapsed). */
     [data-appbar-overlay] .m3-topbar{min-height:0;overflow:hidden}
     [data-appbar-overlay] .m3-topbar-row{position:relative;z-index:1;background:inherit;transition:background-color 200ms linear}
+    /* One surface colour at every scroll position (UAT B): the M3 scrolled container colour is not used. Once content
+       scrolls under the pinned header, a 1 dp outline-variant line marks the edge; a shadow, so nothing moves. */
+    [data-dt-screen] .m3-topbar[data-scrolled=true]{background:var(--md-sys-color-surface)}
+    [data-appbar-overlay],[data-layer="app"] .m3-topbar{transition:box-shadow 150ms linear}
+    [data-appbar-overlay][data-scrolled="true"]{box-shadow:0 1px 0 var(--md-sys-color-outline-variant)}
+    [data-layer="app"] .m3-topbar[data-scrolled=true]:not([data-appbar-overlay] .m3-topbar){box-shadow:0 1px 0 var(--md-sys-color-outline-variant)}
+    /* The large title and date fade out by half collapse, and the bar snaps open or closed when scrolling stops, so
+       neither line can rest half hidden under the row (UAT H). */
+    [data-appbar-overlay] .m3-topbar-big{opacity:clamp(0, calc(1 - var(--dt-collapse, 0) * 2), 1)}
     [data-appbar-small]{position:absolute;top:0;left:16px;right:112px;height:56px;z-index:2;margin:0;display:flex;align-items:center;pointer-events:none;color:var(--md-sys-color-on-surface);white-space:nowrap;overflow:hidden;opacity:clamp(0, calc((var(--dt-collapse, 0) - 0.25) * 4), 1)}
   </style>
 </helmet>
@@ -116,15 +125,19 @@
   <div ref="{{ screenRef }}" data-dt-screen="true" onKeyDown="{{ onKeyDown }}" style="position:relative;flex:none;width:{{ sh.w }};height:{{ sh.h }};zoom:{{ sh.scale }};border-radius:{{ sh.radius }};overflow:hidden;background:var(--md-sys-color-surface);color:var(--md-sys-color-on-surface);box-shadow:{{ sh.shadow }}">
     <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
     <div aria-hidden="true" class="md-typescale-label-large" style="position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;box-sizing:border-box;background:{{ statusBg }};color:var(--md-sys-color-on-surface);z-index:1">
-      <span>9:30</span>
+      <span data-status-dim="true" style="position:absolute;inset:0;background:color-mix(in srgb,var(--md-sys-color-scrim) 32%,transparent);opacity:{{ statusDimOp }};transition:opacity 200ms linear;pointer-events:none"></span>
+      <span style="position:relative">9:30</span>
       <span style="position:absolute;top:13px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#000"></span>
-      <span style="display:flex;align-items:center;gap:4px">
+      <span style="position:relative;display:flex;align-items:center;gap:4px">
         <x-import component-from-global-scope="Material3DesignSystem_000db0.Icon" name="Wifi" size="{{ 16 }}" hint-size="16px,16px"></x-import>
         <span style="width:8px;height:14px;border-radius:2px;background:currentColor"></span>
       </span>
     </div>
     </sc-if>
 
+    <sc-if value="{{ topDimStrip }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" data-status-dim="true" style="position:absolute;top:0;left:0;right:0;height:{{ sh.top }};background:color-mix(in srgb,var(--md-sys-color-scrim) 32%,transparent);opacity:{{ statusDimOp }};transition:opacity 200ms linear;z-index:1;pointer-events:none"></div>
+    </sc-if>
     <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
     <div style="position:absolute;top:{{ sh.top }};left:0;right:0;bottom:{{ sh.bottom }}">
       <div style="width:100%;height:100%;position:relative">
@@ -132,7 +145,7 @@
         <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column">
           <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
             <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
-              <div data-appbar-overlay="true" style="position:absolute;top:0;left:0;right:0;z-index:2">
+              <div data-appbar-overlay="true" data-scrolled="{{ scrolledTodayAttr }}" style="position:absolute;top:0;left:0;right:0;z-index:2">
               <x-import component-from-global-scope="Material3DesignSystem_000db0.TopAppBar" size="large" title="Today" subtitle="{{ todaySubtitle }}" leading-icon="{{ noIcon }}" actions="{{ todayActions }}" scrolled="{{ scrolledToday }}" hint-size="100%,148px"></x-import>
               <p data-appbar-small="true" aria-hidden="true" class="md-typescale-title-large">Today</p>
               <section aria-label="Progress and filters" style="flex:none;display:flex;flex-direction:column">
@@ -153,7 +166,7 @@
               </section>
               </div>
 
-              <main aria-label="Tasks" onScroll="{{ onScrollToday }}" style="flex:1;min-height:0;overflow-y:auto;scroll-padding-bottom:160px;padding-bottom:104px;box-sizing:border-box">
+              <main aria-label="Tasks" onScroll="{{ onScrollToday }}" onTouchStart="{{ onTouchToday }}" onTouchEnd="{{ onTouchEndToday }}" onTouchCancel="{{ onTouchEndToday }}" style="flex:1;min-height:0;overflow-y:auto;scroll-padding-bottom:160px;padding-bottom:104px;box-sizing:border-box">
                 <sc-if value="{{ isLoading }}" hint-placeholder-val="{{ false }}">
                   <div role="status" data-loading-status tabindex="-1" style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px 72px;outline:none">
                     <div data-tally-stage="loading" aria-hidden="true" style="width:120px;height:120px;display:flex;align-items:center;justify-content:center;opacity:{{ loadTally.op }};visibility:{{ loadTally.vis }};transition:opacity 200ms var(--md-sys-motion-easing-standard)">
@@ -631,6 +644,22 @@ class Component extends DCLogic {
     if (m.style.paddingTop !== pad) m.style.paddingTop = pad;
     if (m.style.scrollPaddingTop !== spt) m.style.scrollPaddingTop = spt;
   }
+  // When scrolling stops part-way through the collapse, finish it to the nearer end, as a native large app bar does, so
+  // the title and date never rest half hidden (UAT H). Not while a finger is down. The pinned header and the list move
+  // by the same distance, so content keeps its position relative to the header (focused items stay clear of it).
+  snapAppBarLater() {
+    clearTimeout(this.snapT);
+    this.snapT = setTimeout(() => {
+      if (this.touching) return;
+      const r = this.screenRef.current, ov = r && r.querySelector('[data-appbar-overlay]'), m = ov && ov.parentElement.querySelector('main');
+      const big = ov && ov.querySelector('.m3-topbar-big');
+      if (!m || !big) return;
+      const bigH = big.offsetHeight, t = m.scrollTop, max = m.scrollHeight - m.clientHeight;
+      if (t <= 0 || t >= bigH) return;
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!m.closest('[data-reduce-motion="true"]');
+      m.scrollTo({ top: t < bigH / 2 || max < bigH ? 0 : bigH, behavior: rm ? 'auto' : 'smooth' });
+    }, 150);
+  }
   // Runs again once layout settles: under reduced motion every property gets a 1 ms transition, sizes included.
   keepFieldInView() {
     const go = () => { const a = document.activeElement; if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.closest('[data-layer="sheet"],[data-layer="edit"]')) a.scrollIntoView({ block: 'nearest' }); };
@@ -992,7 +1021,20 @@ class Component extends DCLogic {
         if (fromRow && (a === ae || a === document.body)) this.focusLater(target, 4, true);
       }, 900);
     } else if (fromRow) this.focusLater(target, 4, true);
-    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => { this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed'); }, target);
+    // From Task Details the button is both the confirmation and the way back (Mark as Complete / Reopen Task), so there
+    // is no toast and no Undo; one polite announcement confirms the change, and focus stays on the button (UAT C).
+    // A toast still showing from an earlier list action is closed, so its Undo can't act after this change.
+    if (this.state.view !== 'today') {
+      clearTimeout(this.st); this.snackFn = null; this.snackHold = {}; this.setState({ snack: null });
+      this.announce(done ? 'Task completed' : 'Task reopened');
+      return;
+    }
+    // From Today: the toast with Undo. Undo only reverses this change: if the task has changed since, it does nothing.
+    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => {
+      const now = this.state.tasks.find(x => x.id === id);
+      if (!now || now.done !== done) return;
+      this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed');
+    }, target);
   }
   openDetails(id) { this.setState({ view: 'details', currentId: id, scrolledDetail: false, snack: null }); this.focusLater('[data-detail-heading]'); }
   back = () => { const id = this.state.currentId; this.setState({ view: 'today' }); this.focusLater('[data-open="' + id + '"]'); };
@@ -1221,8 +1263,12 @@ class Component extends DCLogic {
       screenRef: this.screenRef, onKeyDown: this.onKeyDown,
       rmAttr: 'false', sh,
       showWelcome: !s.onboarded, getStarted: this.completeOnboarding, welcomeBtnProps: { style: { width: '100%', whiteSpace: 'normal', height: 'auto', minHeight: 56 } },
-      statusBg: isToday && s.scrolledToday || !isToday && s.scrolledDetail ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
-      chipRowBg: s.scrolledToday ? 'var(--md-sys-color-surface-container)' : 'var(--md-sys-color-surface)',
+      // The status bar and pinned header keep the surface colour while scrolling (UAT B); while a scrim shows, the status
+      // bar's background dims with it and its glyphs stay as they are (UAT G).
+      statusBg: 'var(--md-sys-color-surface)',
+      chipRowBg: 'var(--md-sys-color-surface)',
+      scrolledTodayAttr: s.scrolledToday ? 'true' : 'false',
+      statusDimOp: s.sheet || s.picker || s.dialog ? 1 : 0, topDimStrip: !sh.frame,
       isToday, isDetails: !isToday,
       todaySubtitle: LONG, noIcon: null,
       todayActions: [{ icon: dark ? 'LightMode' : 'DarkMode', label: 'Theme: ' + prefName + (s.themePref === 'system' ? ' (' + (dark ? 'dark' : 'light') + ')' : '') + '. Change theme', onClick: this.openThemeDialog }, { icon: 'MoreVert', label: 'More options', onClick: this.openMenu }],
@@ -1234,7 +1280,9 @@ class Component extends DCLogic {
       ],
       setThemePref: this.setThemePref,
       scrolledToday: s.scrolledToday, scrolledDetail: s.scrolledDetail,
-      onScrollToday: e => { this.layoutAppBar(); const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onScrollToday: e => { this.layoutAppBar(); this.snapAppBarLater(); const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledToday) this.setState({ scrolledToday: v }); },
+      onTouchToday: () => { this.touching = true; clearTimeout(this.snapT); },
+      onTouchEndToday: () => { this.touching = false; this.snapAppBarLater(); },
       onSheetDragStart: this.onSheetDragStart,
       onScrollDetail: e => { const v = e.currentTarget.scrollTop > 0; if (v !== this.state.scrolledDetail) this.setState({ scrolledDetail: v }); },
       isReady, notReady: !isReady, isLoading: s.loadState === 'loading',

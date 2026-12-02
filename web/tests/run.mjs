@@ -821,6 +821,175 @@ await test('ios: the labelled New Task button uses the opaque glass material', a
   }
 });
 
+// UAT refinements, 2 December 2026 (findings A to H). Each test names its finding.
+console.log('\nUAT 2 DECEMBER');
+const toggleBtn = page => page.locator('[data-detail-toggle] button');
+const liveText = page => page.evaluate(() => [...document.querySelectorAll('[aria-live]')].map(e => e.textContent.trim()).filter(Boolean).join(' / '));
+const visibleUndo = async page => (await page.getByRole('button', { name: 'Undo' }).count()) > 0 && await page.getByRole('button', { name: 'Undo' }).first().isVisible();
+for (const plat of ['ios', 'android']) {
+  const doneLabel = plat === 'ios' ? 'Mark as Complete' : 'Mark as complete', reopenLabel = plat === 'ios' ? 'Reopen Task' : 'Reopen task';
+
+  await test(`${plat}: C completing and reopening from Task Details: no Undo, the button and status change, one announcement each, saved`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await taskRow(page, 'Book dentist appointment').click(); await page.waitForTimeout(600);
+    await toggleBtn(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+    assert(!(await visibleUndo(page)), 'Undo shown after completing from details');
+    assert(await page.locator('[data-toast], .m3-snackbar').count() === 0, 'a toast or snackbar is shown');
+    assert((await toggleBtn(page).textContent()).includes(reopenLabel), 'button did not become ' + reopenLabel);
+    assert(await liveText(page) === 'Task completed', 'announcement: ' + await liveText(page));
+    assert(await page.evaluate(() => !!document.activeElement.closest('[data-detail-toggle]')), 'focus left the button');
+    await page.keyboard.press('Enter'); await page.waitForTimeout(500);
+    assert(!(await visibleUndo(page)), 'Undo shown after reopening from details');
+    assert((await toggleBtn(page).textContent()).includes(doneLabel), 'button did not return to ' + doneLabel);
+    assert(await liveText(page) === 'Task reopened', 'announcement: ' + await liveText(page));
+    // Rapid repeats end in the right state, which is saved.
+    for (let i = 0; i < 5; i++) { await toggleBtn(page).click(); await page.waitForTimeout(60); }
+    await page.waitForTimeout(400);
+    assert((await toggleBtn(page).textContent()).includes(reopenLabel), 'after five quick presses the task should be completed');
+    await page.reload(); await page.waitForTimeout(900);
+    await taskRow(page, 'Book dentist appointment').waitFor();
+    assert(await page.getByLabel(/task: Book dentist appointment/).isChecked(), 'completion from details not saved');
+    noProblems(page); await ctx.close();
+  });
+
+  await test(`${plat}: C list completion keeps Undo; a pending Undo can't outlive a later change made in Task Details`, async () => {
+    const { ctx, page } = await newPage(); await start(page, plat);
+    await page.getByLabel('Complete task: Review pull request #482').check(); await page.waitForTimeout(400);
+    assert(await visibleUndo(page), 'list completion should still offer Undo');
+    await taskRow(page, 'Review pull request #482').click(); await page.waitForTimeout(600);
+    assert(!(await visibleUndo(page)), 'the list Undo should not follow into details');
+    await toggleBtn(page).click(); await page.waitForTimeout(400);
+    await page.getByRole('button', { name: P[plat].back }).click(); await page.waitForTimeout(700);
+    assert(!(await visibleUndo(page)), 'no Undo after returning');
+    assert(!(await page.getByLabel(/task: Review pull request #482/).isChecked()), 'task should be open again (reopened in details)');
+    // Deletion keeps its confirmation and Undo.
+    await taskRow(page, 'Book dentist appointment').click(); await page.waitForTimeout(500);
+    await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Delete', exact: true }).click(); await page.waitForTimeout(500);
+    assert(await visibleUndo(page), 'delete should still offer Undo');
+    noProblems(page); await ctx.close();
+  });
+}
+
+// iOS device frame (A, D, E, F) at the desktop frame and at phone width, light and dark.
+for (const [vp, label] of [[{ width: 1440, height: 1000 }, 'desktop frame'], [{ width: 390, height: 844 }, 'phone width']]) {
+  for (const scheme of ['light', 'dark']) {
+    await test(`ios: A/E ${label}, ${scheme}: New Task and Edit Task show the presenting card below the status bar, corners visible, toolbar hidden`, async () => {
+      const { ctx, page } = await newPage({ viewport: vp, colorScheme: scheme }); await start(page, 'ios');
+      const geo = () => page.evaluate(() => {
+        const scr = document.querySelector('[data-ios-screen]'), z = parseFloat(getComputedStyle(scr).zoom) || 1, s0 = scr.getBoundingClientRect().top;
+        const app = document.querySelector('[data-layer="app"]'), dlg = document.querySelector('[data-layer="sheet"] [role="dialog"], [data-layer="edit"] [role="dialog"]');
+        const bar = [...scr.children].find(e => e.getAttribute('aria-hidden') === 'true' && e.querySelector('[data-status-dim]'));
+        const rel = e => (e.getBoundingClientRect().top - s0) / z;
+        return { appTop: rel(app), sheetTop: rel(dlg), barBottom: bar ? (bar.getBoundingClientRect().bottom - s0) / z : 0,
+          headerOpacity: getComputedStyle(app.querySelector('header')).opacity, radius: getComputedStyle(app).borderTopLeftRadius };
+      });
+      await page.locator('[data-fab] button').click(); await page.waitForTimeout(900);
+      let g = await geo();
+      assert(g.appTop >= g.barBottom - 0.5, `New Task: card top ${g.appTop} is under the status bar (${g.barBottom})`);
+      assert(g.sheetTop - g.appTop >= 8 && g.sheetTop - g.appTop <= 12, `New Task: ${g.sheetTop - g.appTop}px of card above the sheet`);
+      assert(g.headerOpacity === '0' && g.radius === '28px', 'New Task: toolbar should be hidden and the card rounded ' + JSON.stringify(g));
+      await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+      await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(700);
+      await page.getByRole('button', { name: 'Edit task' }).click(); await page.waitForTimeout(900);
+      g = await geo();
+      assert(g.appTop >= g.barBottom - 0.5 && g.sheetTop - g.appTop >= 8 && g.sheetTop - g.appTop <= 12 && g.headerOpacity === '0', 'Edit Task geometry ' + JSON.stringify(g));
+      await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+      assert(await page.evaluate(() => getComputedStyle(document.querySelector('[data-layer="app"] header')).opacity) === '1', 'toolbar back after closing');
+      noProblems(page); await ctx.close();
+    });
+  }
+}
+
+await test('ios: D a dialog dims the status bar background with the content; F the home indicator follows the appearance in every state', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await newPage({ colorScheme: scheme }); await start(page, 'ios');
+    const st = () => page.evaluate(() => {
+      const dim = document.querySelector('[data-status-dim]'), ind = [...document.querySelectorAll('[data-ios-screen] > [aria-hidden="true"]')].pop();
+      return { dim: getComputedStyle(dim).opacity, ind: getComputedStyle(ind).backgroundColor };
+    });
+    const want = scheme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)';
+    let s = await st(); assert(s.dim === '0' && s.ind === want, `${scheme} Today ` + JSON.stringify(s));
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(800);
+    s = await st(); assert(s.ind === want, `${scheme} New Task indicator ` + s.ind);
+    await page.locator('[data-layer="sheet"] #in-title').fill('Keep');
+    await page.getByRole('button', { name: /Pick a Date/ }).click(); await page.waitForTimeout(500);
+    s = await st(); assert(s.ind === want, `${scheme} date picker indicator ` + s.ind);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    s = await st(); assert(s.ind === want && s.dim === '0', `${scheme} discard over sheet ` + JSON.stringify(s));
+    await page.getByRole('button', { name: 'Discard' }).click(); await page.waitForTimeout(800);
+    await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(600);
+    await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(500);
+    s = await st(); assert(s.dim === '1' && s.ind === want, `${scheme} delete dialog ` + JSON.stringify(s));
+    assert(await page.evaluate(() => document.activeElement.textContent.trim()) === 'Cancel', 'focus on Cancel');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    s = await st(); assert(s.dim === '0', 'dimming removed after closing');
+    assert(await page.evaluate(() => document.activeElement.getAttribute('aria-label')) === 'Delete task', 'focus back on Delete task');
+    noProblems(page); await ctx.close();
+  }
+});
+
+await test('android: G the New Task sheet, date picker and dialogs dim the status bar background with the content', async () => {
+  for (const scheme of ['light', 'dark']) {
+    const { ctx, page } = await newPage({ colorScheme: scheme }); await start(page, 'android');
+    const dim = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-status-dim]')).opacity);
+    assert(await dim() === '0', 'not dimmed at rest');
+    await page.locator('[data-fab] button').click(); await page.waitForTimeout(700);
+    assert(await dim() === '1', `${scheme}: sheet`);
+    await page.getByRole('button', { name: /Pick a date/ }).click(); await page.waitForTimeout(500);
+    assert(await dim() === '1', `${scheme}: date picker`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); await page.waitForTimeout(700);
+    assert(await dim() === '0', `${scheme}: back to rest`);
+    await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(600);
+    await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(500);
+    assert(await dim() === '1', `${scheme}: delete dialog`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(500);
+    assert(await dim() === '0', `${scheme}: after the dialog`);
+    noProblems(page); await ctx.close();
+  }
+});
+
+for (const [vp, extra, label] of [[{ width: 1440, height: 1000 }, {}, 'desktop frame'], [{ width: 390, height: 844 }, {}, 'phone'], [{ width: 720, height: 500 }, { deviceScaleFactor: 2 }, '200% zoom equivalent']]) {
+  for (const scheme of ['light', 'dark']) {
+    await test(`android: B ${label}, ${scheme}: the header keeps the surface colour at every scroll position; a divider shows only when scrolled; H it never rests half collapsed`, async () => {
+      const { ctx, page } = await newPage({ viewport: vp, colorScheme: scheme, ...extra }); await start(page, 'android');
+      const st = () => page.evaluate(() => {
+        const ov = document.querySelector('[data-appbar-overlay]'), m = ov.parentElement.querySelector('main'), scr = document.querySelector('[data-dt-screen]');
+        const surface = getComputedStyle(scr).backgroundColor;
+        const bgs = [ov.querySelector('.m3-topbar'), ...ov.querySelectorAll('[data-progress], [role="group"]')].map(e => getComputedStyle(e).backgroundColor);
+        const bar = [...scr.children].find(e => e.querySelector && e.querySelector('[data-status-dim]'));
+        if (bar) bgs.push(getComputedStyle(bar).backgroundColor);
+        const big = ov.querySelector('.m3-topbar-big');
+        return { st: m.scrollTop, max: m.scrollHeight - m.clientHeight, bigH: big.offsetHeight, bigOp: +getComputedStyle(big).opacity, surface, bgs, shadow: getComputedStyle(ov).boxShadow };
+      });
+      const set = v => page.evaluate(v => { const m = document.querySelector('[data-appbar-overlay]').parentElement.querySelector('main'); m.scrollTop = v === 'end' ? m.scrollHeight : v; }, v);
+      let s = await st();
+      assert(s.bgs.every(b => b === s.surface) && s.shadow === 'none' && s.bigOp === 1, 'at the top ' + JSON.stringify(s));
+      const bigH = s.bigH;
+      // Less than half collapsed: opens again. More than half: closes. Never left in between.
+      await set(Math.round(bigH * 0.3)); await page.waitForTimeout(900); s = await st();
+      assert(s.st === 0, `after stopping at 30% the bar should reopen, scrollTop ${s.st}`);
+      await set(Math.round(bigH * 0.7)); await page.waitForTimeout(900); s = await st();
+      assert(Math.abs(s.st - bigH) <= 1 || s.max < bigH, `after stopping at 70% the bar should collapse, scrollTop ${s.st} of ${bigH}`);
+      assert(s.bgs.every(b => b === s.surface), 'collapsed: header colour changed ' + JSON.stringify(s.bgs) + ' vs ' + s.surface);
+      assert(s.shadow !== 'none' && s.bigOp === 0, 'collapsed: divider and hidden large title expected ' + JSON.stringify(s));
+      await set('end'); await page.waitForTimeout(500); s = await st();
+      assert(s.bgs.every(b => b === s.surface) && s.shadow !== 'none', 'end of list ' + JSON.stringify(s));
+      noProblems(page); await ctx.close();
+    });
+  }
+}
+
+await test('android: H with reduced motion the bar still snaps open or closed (instantly)', async () => {
+  const { ctx, page } = await newPage({ reducedMotion: 'reduce' }); await start(page, 'android');
+  const bigH = await page.evaluate(() => document.querySelector('.m3-topbar-big').offsetHeight);
+  await page.evaluate(v => { document.querySelector('[data-appbar-overlay]').parentElement.querySelector('main').scrollTop = v; }, Math.round(bigH * 0.6));
+  await page.waitForTimeout(400);
+  const t = await page.evaluate(() => document.querySelector('[data-appbar-overlay]').parentElement.querySelector('main').scrollTop);
+  assert(Math.abs(t - bigH) <= 1, `scrollTop ${t}, expected ${bigH}`);
+  noProblems(page); await ctx.close();
+});
+
 console.log('\nLANDING');
 await test('landing page links to both prototypes and passes axe (light and dark)', async () => {
   for (const scheme of ['light', 'dark']) {

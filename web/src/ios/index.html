@@ -97,6 +97,8 @@
     [data-ios-screen] button{font-family:inherit;-webkit-tap-highlight-color:transparent}
     [data-ios-screen] :focus-visible{outline:2px solid var(--ios-tint);outline-offset:2px}
     [data-ios-screen] [tabindex="-1"]:is(h1,h2):focus-visible{outline:2px solid var(--ios-tint);outline-offset:4px;border-radius:6px}
+    [data-layer="app"] header{transition-property:box-shadow,opacity!important}
+    [data-layer="app"][data-presenting="true"] header{opacity:0}
     [data-ios-screen] *{scrollbar-width:none}
     [data-ios-screen] *::-webkit-scrollbar{display:none;width:0;height:0}
 
@@ -188,9 +190,10 @@
     <sc-if value="{{ sh.frame }}" hint-placeholder-val="{{ true }}">
 
     <div aria-hidden="true" style="position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 38px;box-sizing:border-box;background:{{ statusBg }};color:{{ statusFg }};z-index:1;transition:background 350ms var(--ios-ease),color 350ms">
-      <span style="font-size:17px;font-weight:600;letter-spacing:-.4px;padding-top:4px">9:41</span>
+      <span data-status-dim="true" style="position:absolute;inset:0;background:var(--ios-dim);opacity:{{ statusDimOp }};transition:opacity 200ms linear;pointer-events:none"></span>
+      <span style="position:relative;font-size:17px;font-weight:600;letter-spacing:-.4px;padding-top:4px">9:41</span>
       <span style="position:absolute;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000"></span>
-      <span style="display:flex;align-items:center;gap:6px;padding-top:4px">
+      <span style="position:relative;display:flex;align-items:center;gap:6px;padding-top:4px">
         <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"></rect><rect x="5" y="5.5" width="3" height="6.5" rx="1"></rect><rect x="10" y="3" width="3" height="9" rx="1"></rect><rect x="15" y="0" width="3" height="12" rx="1"></rect></svg>
         <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.1-1.2C13.2 1.7 10.7.7 8 .7S2.8 1.7.9 3.5L2 4.7C3.6 3.2 5.7 2.3 8 2.3zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2C11.4 4.6 9.8 4 8 4s-3.4.6-4.7 1.8L4.4 7C5.4 6.1 6.6 5.6 8 5.6zm0 3.3c-.6 0-1.2.2-1.6.6L8 11.3l1.6-1.8c-.4-.4-1-.6-1.6-.6z"></path></svg>
         <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"></rect><rect x="2" y="2" width="20" height="9" rx="2.5" fill="currentColor"></rect><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="currentColor" opacity=".45"></path></svg>
@@ -199,12 +202,16 @@
 
     </sc-if>
 
+    <sc-if value="{{ topDimStrip }}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" data-status-dim="true" style="position:absolute;top:0;left:0;right:0;height:{{ sh.top }};background:var(--ios-dim);opacity:{{ statusDimOp }};transition:opacity 200ms linear;z-index:1;pointer-events:none"></div>
+    </sc-if>
+
     <div role="status" aria-live="polite" aria-atomic="true" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">{{ liveMsg }}</div>
 
     <div style="position:absolute;top:{{ sh.top }};left:0;right:0;bottom:{{ sh.bottom }}">
       <div style="width:100%;height:100%;position:relative">
 
-        <div data-layer="app" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ios-bg);transform-origin:50% 0;transform:{{ appT }};border-radius:{{ appR }}px;transition:transform 450ms var(--ios-ease),border-radius 450ms var(--ios-ease)">
+        <div data-layer="app" data-presenting="{{ presentingAttr }}" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--ios-bg);transform-origin:50% 0;transform:{{ appT }};border-radius:{{ appR }}px;transition:transform 450ms var(--ios-ease),border-radius 450ms var(--ios-ease)">
 
           <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
             <div style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
@@ -418,7 +425,7 @@
         <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
           <div data-layer="sheet" style="position:absolute;inset:0;z-index:20">
             <div aria-hidden="true" style="position:absolute;inset:0;background:var(--ios-dim);animation:ios-fade 300ms linear"></div>
-            <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="position:absolute;left:0;right:0;bottom:0;top:12px;margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
+            <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" style="position:absolute;left:0;right:0;bottom:0;top:{{ sheetTop }};margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
               <form novalidate="" onSubmit="{{ onSubmitCreate }}" style="display:contents">
               <span aria-hidden="true" style="position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--ios-label3);opacity:.5"></span>
               <div style="flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px 16px 8px">
@@ -484,7 +491,7 @@
         <sc-if value="{{ editOpen }}" hint-placeholder-val="{{ false }}">
           <div data-layer="edit" style="position:absolute;inset:0;z-index:30">
             <div aria-hidden="true" style="position:absolute;inset:0;background:var(--ios-dim);animation:ios-fade 300ms linear"></div>
-            <div role="dialog" aria-modal="true" aria-labelledby="edit-title" style="position:absolute;left:0;right:0;bottom:0;top:12px;margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
+            <div role="dialog" aria-modal="true" aria-labelledby="edit-title" style="position:absolute;left:0;right:0;bottom:0;top:{{ sheetTop }};margin:0;display:flex;flex-direction:column;background:var(--ios-sheet-bg);border-radius:34px 34px 0 0;box-shadow:0 -4px 24px rgba(0,0,0,.12);animation:ios-up 480ms var(--ios-ease)">
               <form novalidate="" onSubmit="{{ onSubmitEdit }}" style="display:contents">
               <span aria-hidden="true" style="position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--ios-label3);opacity:.5"></span>
               <div style="flex:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px 16px 8px">
@@ -970,7 +977,20 @@ class Component extends DCLogic {
         if (fromRow && (a === ae || a === document.body)) this.focusLater(target, 4, true);
       }, 900);
     } else if (fromRow) this.focusLater(target, 4, true);
-    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => { this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed'); }, target);
+    // From Task Details the button is both the confirmation and the way back (Mark as Complete / Reopen Task), so there
+    // is no toast and no Undo; one polite announcement confirms the change, and focus stays on the button (UAT C).
+    // A toast still showing from an earlier list action is closed, so its Undo can't act after this change.
+    if (this.state.view !== 'today') {
+      clearTimeout(this.st); this.snackFn = null; this.snackHold = {}; this.setState({ snack: null });
+      this.announce(done ? 'Task completed' : 'Task reopened');
+      return;
+    }
+    // From Today: the toast with Undo. Undo only reverses this change: if the task has changed since, it does nothing.
+    this.showSnack(allDoneNow ? 'All done for today' : done ? 'Task completed' : 'Task reopened', 'Undo', () => {
+      const now = this.state.tasks.find(x => x.id === id);
+      if (!now || now.done !== done) return;
+      this.celebrateAt = 0; this.tm && this.tm.done && this.tm.done.stop(); this.setDone(id, !done); this.announce(done ? 'Task reopened' : 'Task completed');
+    }, target);
   }
   openDetails(id) { this.setState({ view: 'details', currentId: id, scrolledDetail: false, snack: null }); this.focusLater('[data-detail-heading]'); }
   back = () => { const id = this.state.currentId; this.setState({ view: 'today' }); this.focusLater('[data-open="' + id + '"]'); };
@@ -1335,8 +1355,15 @@ class Component extends DCLogic {
         : { frame: false, w: 'min(100%, 600px)', h: '100dvh', scale: 1, radius: '0px', shadow: 'none', top: 'max(env(safe-area-inset-top, 0px), 8px)', bottom: 'env(safe-area-inset-bottom, 0px)', pad: '0px', bg: lay.wide ? 'var(--ios-page)' : (stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)'), screenBg: stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)' },
       statusBg: stacked ? '#000' : !s.onboarded ? 'var(--ios-cell)' : 'var(--ios-bg)',
       statusFg: stacked || dark ? '#FFFFFF' : '#000000',
-      homeBar: dark || stacked ? '#FFFFFF' : '#000000',
-      appT: stacked ? 'scale(.92) translateY(-6px)' : 'none', appR: stacked ? 28 : 0,
+      // The simulated home indicator contrasts with the surface under it, which in every state is light in light mode
+      // (Today, a sheet, or a dimmed light screen) and dark in dark mode (UAT F).
+      homeBar: dark ? '#FFFFFF' : '#000000',
+      // Page-sheet presentation: the presenting screen shrinks into a card that sits below the status bar, its rounded
+      // top edge visible above the sheet (UAT A, E). Its toolbar fades so no cut-off controls show in that strip.
+      appT: stacked ? 'translateY(5px) scale(.92)' : 'none', appR: stacked ? 28 : 0,
+      presentingAttr: stacked ? 'true' : 'false', sheetTop: '15px',
+      // A dialog over the plain screen dims the status bar's background too, as on iOS; its glyphs stay as they are (UAT D).
+      statusDimOp: s.dialog && !stacked ? 1 : 0, topDimStrip: !lay.frame,
       todayEdge: s.scrolledToday ? 'inset 0 -.5px 0 var(--ios-sep)' : 'none',
       detailEdge: s.scrolledDetail ? 'inset 0 -.5px 0 var(--ios-sep)' : 'none',
       todayCompactOp: s.scrolledToday ? 1 : 0, detailCompactOp: s.scrolledDetail ? 1 : 0,
