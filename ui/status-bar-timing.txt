@@ -1,1 +1,4 @@
-android-35-edit-light: icons visible after a further 5074 ms (1.00:1)
+android-35-edit-light: icons visible after a further 383 ms (5.67:1)
+android-36-edit-dark: icons visible in the first capture (18.51:1)
+android-13-today-dark-app-light-system: icons visible after a further 423 ms (18.51:1)
+android-14-today-light-app-dark-system: icons visible in the first capture (5.67:1)
