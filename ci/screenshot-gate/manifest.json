@@ -1,0 +1,62 @@
+{
+  "_comment": "Required captures for the Screenshot Quality Gate. Update this file, in a reviewed commit, whenever a UI test adds, renames or removes a capture or the CI device changes. See README.md.",
+  "android": {
+    "test_log": "ui/instrument.txt",
+    "test_pass_pattern": "^OK \\((\\d+) tests?\\)\\s*$",
+    "test_fail_pattern": "^(FAILURES!!!|Tests run: \\d+,\\s+Failures: [1-9])",
+    "expected_tests": 17,
+    "sizes": { "phone": [1080, 2400], "wide": [2560, 1600] },
+    "required": {
+      "phone": [
+        "1-welcome.png", "2-today.png", "3-detail.png", "4-new-task.png", "5-today-dark.png", "6-detail-dark.png",
+        "7-fresh-install.png", "8-today-largefont.png", "9-welcome-largefont.png",
+        "ui/android-01-welcome.png", "ui/android-02-welcome-dark.png", "ui/android-10-today.png",
+        "ui/android-11-today-completed-filter.png", "ui/android-12-today-dark.png",
+        "ui/android-13-today-dark-app-light-system.png", "ui/android-14-today-light-app-dark-system.png",
+        "ui/android-15-today-largefont-end.png", "ui/android-20-new-task.png", "ui/android-21-new-task-validation.png",
+        "ui/android-22-date-picker.png", "ui/android-23-new-task-dark.png", "ui/android-24-new-task-settled.png",
+        "ui/android-25-new-task-keyboard.png", "ui/android-26-validation-keyboard.png",
+        "ui/android-27-validation-keyboard-hidden.png", "ui/android-28-new-task-keyboard-dark-app-light-system.png",
+        "ui/android-28b-new-task-keyboard-light-app-dark-system.png", "ui/android-29-new-task-keyboard-largefont.png",
+        "ui/android-30-details.png", "ui/android-31-edit.png", "ui/android-32-delete-confirmation.png",
+        "ui/android-33-deleted-undo.png", "ui/android-34-details-dark.png", "ui/android-35-edit-light.png",
+        "ui/android-36-edit-dark.png", "ui/android-50-all-done.png", "ui/android-51-empty.png",
+        "ui/android-52-all-caught-up.png", "ui/android-60-load-error.png", "ui/android-61-loading.png",
+        "ui/android-62-loading-dark.png", "ui/android-63-loading-largefont.png"
+      ],
+      "wide": ["10-today-wide.png", "11-detail-wide.png", "12-welcome-wide.png", "13-new-task-wide.png"]
+    },
+    "allowed_other_files": ["ui/instrument.txt", "ui/status-bar-timing.txt"],
+    "rejected_if_present": ["ui/system-dialogs.txt"]
+  },
+  "ios": {
+    "test_log": "ui/ios-ui-tests.log",
+    "test_pass_pattern": "Executed (\\d+) tests?, with 0 failures",
+    "test_success_marker": "** TEST SUCCEEDED **",
+    "test_fail_pattern": "(\\*\\* TEST FAILED \\*\\*|with [1-9]\\d* failures?)",
+    "expected_tests": 15,
+    "sizes": { "phone": [1320, 2868] },
+    "required": {
+      "phone": [
+        "1-welcome.png", "2-today.png", "3-detail.png", "4-new-task.png", "5-today-dark.png", "6-detail-dark.png",
+        "7-empty.png", "8-today-largetext.png",
+        "ui/ios-01-welcome.png", "ui/ios-02-welcome-dark.png", "ui/ios-03-welcome-largetext.png", "ui/ios-10-today.png",
+        "ui/ios-11-today-completed-filter.png", "ui/ios-12-today-dark.png", "ui/ios-13-today-largetext.png",
+        "ui/ios-14-today-xxxl-end.png", "ui/ios-20-new-task.png", "ui/ios-21-new-task-validation.png",
+        "ui/ios-22-new-task-counter.png", "ui/ios-23-new-task-date-picker.png", "ui/ios-24-new-task-dark.png",
+        "ui/ios-30-details.png", "ui/ios-31-edit.png", "ui/ios-32-delete-confirmation.png",
+        "ui/ios-33-deleted-undo-toast.png", "ui/ios-34-details-dark.png", "ui/ios-40-swipe-revealed.png",
+        "ui/ios-41-swipe-deleted-undo.png", "ui/ios-50-all-done.png", "ui/ios-51-empty.png",
+        "ui/ios-52-all-caught-up.png", "ui/ios-60-load-error.png", "ui/ios-61-load-error-dark.png"
+      ]
+    },
+    "allowed_other_files": ["ui/ios-ui-tests.log"],
+    "rejected_if_present": []
+  },
+  "thresholds": {
+    "_comment": "Calibrated on 2 December 2026: approved captures reach at most 0.903 near-black (iOS dark load error) and a standard deviation of at least 11.6; the black frames of run 46888589486 were 0.998 near-black with a standard deviation of 5.9.",
+    "near_black_level": 8,
+    "black_fraction": 0.97,
+    "blank_stddev": 3.0
+  }
+}

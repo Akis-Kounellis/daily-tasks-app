@@ -1,10 +1,15 @@
 name: Screenshots
 
 # Runs both apps with demo data (debug builds only), takes screenshots and runs the native UI tests, which save
-# screenshots of the interactive states. On main the screenshots go to the "screenshots-ios" and
-# "screenshots-android" branches. On any other branch they go to "screenshots-ios-review" and
-# "screenshots-android-review" instead, so the approved captures stay until the new ones are reviewed.
-# Every run also uploads them as artifacts.
+# screenshots of the interactive states. Every run uploads the captures and the gate report as artifacts.
+#
+# Screenshot Quality Gate (ci/screenshot-gate): nothing is published unless the UI tests passed with the expected
+# number of tests and every required capture is present, readable, the right size, not black or blank, with no
+# system dialog logged. Publishing appends a commit (never a force-push) with PROVENANCE.md:
+#   main          -> screenshots-ios-candidate / screenshots-android-candidate
+#   other branches -> screenshots-ios-review / screenshots-android-review
+# The approved branches (screenshots-ios, screenshots-android) change only through the manual
+# "Promote screenshots" workflow, after a person has reviewed the candidate captures.
 # A manual run can be limited to one app ("platforms"), so a change to one app doesn't spend runner minutes on the
 # other (macOS minutes count ten times). Pushes to main always run both.
 on:
@@ -18,10 +23,15 @@ on:
         options: [all, android, ios]
   push:
     branches: [main]
-    paths: ["ios/**", "android/**", ".github/workflows/screenshots.yml"]
+    paths: ["ios/**", "android/**", "ci/screenshot-gate/**", ".github/workflows/screenshots.yml"]
 
 permissions:
   contents: write
+
+# One run per ref at a time; a queued run waits rather than cancelling one that is publishing.
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   ios:
@@ -35,6 +45,7 @@ jobs:
       - name: Take screenshots
         run: ios/ci/screenshots.sh
       - name: UI tests (with screenshots)
+        id: uitests
         working-directory: ios
         run: |
           set -o pipefail
@@ -71,23 +82,36 @@ jobs:
               print("saved", name)
           PY
           cp shots/ios-ui-tests.log shots/ios/ui/ 2>/dev/null || true
-      - name: Publish to a screenshots branch
+      - name: Screenshot Quality Gate
         if: always()
+        env:
+          PLATFORM: ios
+          TESTS_OK: ${{ steps.uitests.outcome == 'success' }}
         run: |
-          BRANCH=screenshots-ios
-          [ "$GITHUB_REF" = "refs/heads/main" ] || BRANCH=screenshots-ios-review
-          cd shots/ios
-          git init -q -b "$BRANCH"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -q -m "iOS screenshots for ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BRANCH"
-      - name: Upload screenshots
+          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q pillow==11.0.0
+          "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/test_gate.py 2> shots/gate-selftest-$PLATFORM.log \
+            || { cat shots/gate-selftest-$PLATFORM.log; echo "The gate's own tests failed: nothing will be published."; exit 1; }
+          "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/gate.py --platform "$PLATFORM" --dir shots/$PLATFORM \
+            --report-dir shots/gate-$PLATFORM --app-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --ref "$GITHUB_REF" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --tests-exit-code "$([ "$TESTS_OK" = true ] && echo 0 || echo 1)"
+      - name: Upload captures and gate report (kept for diagnosis whatever the result)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ios-screenshots
-          path: shots/ios
+          path: |
+            shots/ios
+            shots/gate-ios
+            shots/gate-selftest-ios.log
+      - name: Publish to a candidate or review branch (only after every step above passed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH=screenshots-ios-review
+          [ "$GITHUB_REF" = "refs/heads/main" ] && BRANCH=screenshots-ios-candidate
+          bash ci/screenshot-gate/publish.sh ios shots/ios shots/gate-ios "$BRANCH"
 
   android:
     if: inputs.platforms != 'ios'
@@ -116,30 +140,44 @@ jobs:
           arch: x86_64
           profile: pixel_6
           disable-animations: true
+          # A UI test failure is recorded, then the launch screenshots are still taken for diagnosis.
           script: |
             bash android/ci/ui-tests.sh || touch ui-tests-failed
             bash android/ci/screenshots.sh
       - name: Collect
+        id: uitests
         if: always()
         run: |
           mkdir -p shots/android/ui
           cp -r shots/android-ui/. shots/android/ui/ 2>/dev/null || true
-      - name: Publish to a screenshots branch
+          test ! -f ui-tests-failed
+      - name: Screenshot Quality Gate
         if: always()
+        env:
+          PLATFORM: android
+          TESTS_OK: ${{ steps.uitests.outcome == 'success' }}
         run: |
-          BRANCH=screenshots-android
-          [ "$GITHUB_REF" = "refs/heads/main" ] || BRANCH=screenshots-android-review
-          cd shots/android
-          git init -q -b "$BRANCH"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add . && git commit -q -m "Android screenshots for ${GITHUB_SHA::7} (${GITHUB_REF_NAME})"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BRANCH"
-      - name: Upload screenshots
+          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q pillow==11.0.0
+          "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/test_gate.py 2> shots/gate-selftest-$PLATFORM.log \
+            || { cat shots/gate-selftest-$PLATFORM.log; echo "The gate's own tests failed: nothing will be published."; exit 1; }
+          "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/gate.py --platform "$PLATFORM" --dir shots/$PLATFORM \
+            --report-dir shots/gate-$PLATFORM --app-commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --ref "$GITHUB_REF" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --tests-exit-code "$([ "$TESTS_OK" = true ] && echo 0 || echo 1)"
+      - name: Upload captures and gate report (kept for diagnosis whatever the result)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: android-screenshots
-          path: shots/android
-      - name: Fail if a UI test failed
-        run: test ! -f ui-tests-failed
+          path: |
+            shots/android
+            shots/gate-android
+            shots/gate-selftest-android.log
+      - name: Publish to a candidate or review branch (only after every step above passed)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH=screenshots-android-review
+          [ "$GITHUB_REF" = "refs/heads/main" ] && BRANCH=screenshots-android-candidate
+          bash ci/screenshot-gate/publish.sh android shots/android shots/gate-android "$BRANCH"

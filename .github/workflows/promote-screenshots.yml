@@ -1,0 +1,57 @@
+name: Promote screenshots
+
+# Manual only. Moves one gated candidate run (from a Screenshots run on main) onto the approved branch,
+# screenshots-ios or screenshots-android, after a person has reviewed every capture in that run.
+# ci/screenshot-gate/promote.sh checks that the run succeeded on main for the stated app commit and that the
+# candidate branch holds a gated commit for exactly that run, then appends a commit (never a force-push).
+# Nothing runs this automatically.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "App"
+        required: true
+        type: choice
+        options: [android, ios]
+      run_id:
+        description: "Screenshots workflow run id (from the run's URL)"
+        required: true
+        type: string
+      app_commit:
+        description: "Full app commit SHA the run tested (from PROVENANCE.md)"
+        required: true
+        type: string
+      approved:
+        description: "I have reviewed every capture of this run and approve it"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: promote-screenshots-${{ inputs.platform }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    # Only the reviewed script on main can promote.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Require the reviewer's approval
+        if: ${{ !inputs.approved }}
+        run: |
+          echo "Not promoted: tick the approval box after reviewing every capture of the run."
+          exit 1
+      - uses: actions/checkout@v5
+      - name: Verify the run and promote
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLATFORM: ${{ inputs.platform }}
+          RUN_ID: ${{ inputs.run_id }}
+          APP_COMMIT: ${{ inputs.app_commit }}
+        run: bash ci/screenshot-gate/promote.sh "$PLATFORM" "$RUN_ID" "$APP_COMMIT"
