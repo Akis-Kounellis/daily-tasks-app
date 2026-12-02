@@ -1,0 +1,25 @@
+
+com.akiskounellis.dailytasks.NewTaskSheetTest:..
+com.akiskounellis.dailytasks.ScreenshotTest:...
+Error in systemBars(com.akiskounellis.dailytasks.ScreenshotTest):
+java.lang.AssertionError: android-35-edit-light: status bar icons contrast 1.00:1, 1.00:1 3 s later (status bar 128 px)
+	at com.akiskounellis.dailytasks.TestSupport.assertStatusBarIconsVisible(TestSupport.kt:173)
+	at com.akiskounellis.dailytasks.TestSupport.screenshotWithVisibleStatusBar(TestSupport.kt:197)
+	at com.akiskounellis.dailytasks.ScreenshotTest.systemBars$capture(ScreenshotTest.kt:153)
+	at com.akiskounellis.dailytasks.ScreenshotTest.systemBars(ScreenshotTest.kt:158)
+.....
+com.akiskounellis.dailytasks.TaskFlowsTest:.....
+
+Time: 264.112
+There was 1 failure:
+1) systemBars(com.akiskounellis.dailytasks.ScreenshotTest)
+java.lang.AssertionError: android-35-edit-light: status bar icons contrast 1.00:1, 1.00:1 3 s later (status bar 128 px)
+	at com.akiskounellis.dailytasks.TestSupport.assertStatusBarIconsVisible(TestSupport.kt:173)
+	at com.akiskounellis.dailytasks.TestSupport.screenshotWithVisibleStatusBar(TestSupport.kt:197)
+	at com.akiskounellis.dailytasks.ScreenshotTest.systemBars$capture(ScreenshotTest.kt:153)
+	at com.akiskounellis.dailytasks.ScreenshotTest.systemBars(ScreenshotTest.kt:158)
+
+FAILURES!!!
+Tests run: 16,  Failures: 1
+
+
