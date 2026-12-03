@@ -302,6 +302,16 @@ class GateTest(unittest.TestCase):
                          self.git("--git-dir", bare, "rev-parse", "screenshots-android-candidate^{tree}"))
         self.assertIn("Promoted by reviewer", self.git("--git-dir", bare, "log", "-1", "--format=%B", "screenshots-android"))
 
+    def test_scripts_run_on_bash_3_2(self):
+        """macOS runners ship Bash 3.2: no arrays (an empty one is 'unbound' under set -u, as in run 46916311023)
+        and no Bash 4 features."""
+        import re
+        for name in ("publish.sh", "promote.sh"):
+            code = "\n".join(l for l in open(os.path.join(HERE, name)).read().splitlines() if not l.lstrip().startswith("#"))
+            for pattern, why in [(r"\[@\]|\[\*\]", "array expansion"), (r"\w+=\(", "array assignment"),
+                                 (r"declare -A|mapfile|readarray|coproc", "Bash 4 builtin"), (r"\$\{\w+(,,|\^\^)", "case conversion")]:
+                self.assertNotRegex(code, pattern, f"{name}: {why} breaks on Bash 3.2")
+
     def test_no_force_push_anywhere(self):
         for name in ("publish.sh", "promote.sh"):
             text = open(os.path.join(HERE, name)).read()

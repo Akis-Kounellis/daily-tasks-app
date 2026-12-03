@@ -82,13 +82,21 @@ jobs:
               print("saved", name)
           PY
           cp shots/ios-ui-tests.log shots/ios/ui/ 2>/dev/null || true
+      # The runner images' own Python changes (3.14 on Ubuntu and 3.15 on macOS in run 46916311023, where Pillow
+      # 11.0.0 had no wheel and failed to build). Pin the gate's Python so the same Pillow wheel installs everywhere.
+      - name: Python for the gate
+        if: always()
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Screenshot Quality Gate
         if: always()
         env:
           PLATFORM: ios
           TESTS_OK: ${{ steps.uitests.outcome == 'success' }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q pillow==11.0.0
+          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q --only-binary=:all: pillow==11.0.0
+          "$RUNNER_TEMP/gate/bin/python" -c "import sys, PIL; print('Gate Python', sys.version.split()[0], 'Pillow', PIL.__version__)"
           "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/test_gate.py 2> shots/gate-selftest-$PLATFORM.log \
             || { cat shots/gate-selftest-$PLATFORM.log; echo "The gate's own tests failed: nothing will be published."; exit 1; }
           "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/gate.py --platform "$PLATFORM" --dir shots/$PLATFORM \
@@ -151,13 +159,21 @@ jobs:
           mkdir -p shots/android/ui
           cp -r shots/android-ui/. shots/android/ui/ 2>/dev/null || true
           test ! -f ui-tests-failed
+      # The runner images' own Python changes (3.14 on Ubuntu and 3.15 on macOS in run 46916311023, where Pillow
+      # 11.0.0 had no wheel and failed to build). Pin the gate's Python so the same Pillow wheel installs everywhere.
+      - name: Python for the gate
+        if: always()
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Screenshot Quality Gate
         if: always()
         env:
           PLATFORM: android
           TESTS_OK: ${{ steps.uitests.outcome == 'success' }}
         run: |
-          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q pillow==11.0.0
+          python3 -m venv "$RUNNER_TEMP/gate" && "$RUNNER_TEMP/gate/bin/pip" install -q --only-binary=:all: pillow==11.0.0
+          "$RUNNER_TEMP/gate/bin/python" -c "import sys, PIL; print('Gate Python', sys.version.split()[0], 'Pillow', PIL.__version__)"
           "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/test_gate.py 2> shots/gate-selftest-$PLATFORM.log \
             || { cat shots/gate-selftest-$PLATFORM.log; echo "The gate's own tests failed: nothing will be published."; exit 1; }
           "$RUNNER_TEMP/gate/bin/python" ci/screenshot-gate/gate.py --platform "$PLATFORM" --dir shots/$PLATFORM \

@@ -26,17 +26,23 @@ export GIT_DIR="$WORK/.git" GIT_INDEX_FILE="$WORK/index"
 git init -q "$WORK"
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-PARENT=()
+# No Bash arrays: macOS runners have Bash 3.2, where an empty array is "unbound" under set -u.
+PARENT=""
 if git fetch -q --depth=1 "$REMOTE" "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH" 2>/dev/null; then
-  PARENT=(-p "$(git rev-parse "refs/remotes/origin/$BRANCH")")
+  PARENT=$(git rev-parse "refs/remotes/origin/$BRANCH")
 fi
 GIT_WORK_TREE="$DIR" git add -A .
 TREE=$(git write-tree)
-COMMIT=$(git commit-tree "$TREE" "${PARENT[@]}" -m "$PLATFORM screenshots for ${GITHUB_SHA::7}, run $GITHUB_RUN_ID (candidate, not approved)
+MESSAGE="$PLATFORM screenshots for ${GITHUB_SHA::7}, run $GITHUB_RUN_ID (candidate, not approved)
 
 App commit: $GITHUB_SHA
 Workflow run: $GITHUB_RUN_ID (attempt ${GITHUB_RUN_ATTEMPT:-1})
-Gate: passed")
+Gate: passed"
+if [ -n "$PARENT" ]; then
+  COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "$MESSAGE")
+else
+  COMMIT=$(git commit-tree "$TREE" -m "$MESSAGE")  # the branch doesn't exist yet
+fi
 # No --force and no "+" refspec: a push that isn't a fast-forward is rejected.
 git push "$REMOTE" "$COMMIT:refs/heads/$BRANCH"
 echo "Published $COMMIT to $BRANCH"

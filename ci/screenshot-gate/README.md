@@ -32,6 +32,12 @@ The gate's own tests (`test_gate.py`, valid and invalid inputs, plus publishing 
 run in the workflow before the gate. If they fail, nothing is published. Run them locally with
 `python3 ci/screenshot-gate/test_gate.py` (needs Pillow).
 
+**Portability (3 December 2026).** The first CI run of the gate (46916311023) failed on both platforms before checking
+any capture: Pillow 11.0.0 had no wheel for the Ubuntu runner's Python 3.14, and `publish.sh` used a Bash array, which
+is "unbound" when empty under `set -u` on the macOS runner's Bash 3.2. The workflow now pins Python 3.12 for the gate
+and installs Pillow from wheels only; `publish.sh` uses no arrays, and a test rejects arrays and Bash 4 features in
+the scripts.
+
 ## Changing what is required
 
 Edit `manifest.json` in a reviewed commit when a UI test adds, renames or removes a capture, when the number of UI tests
