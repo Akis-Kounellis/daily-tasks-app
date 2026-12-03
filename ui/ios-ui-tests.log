@@ -1,0 +1,1439 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test -project DailyTasks.xcodeproj -scheme DailyTasks "-only-testing:DailyTasksUITests" -destination "platform=iOS Simulator,name=iPhone 16 Pro Max" -derivedDataPath build -resultBundlePath ../shots/ios-ui.xcresult CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Writing result bundle at path:
+	/Users/runner/work/daily-tasks-app/daily-tasks-app/shots/ios-ui.xcresult
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'DailyTasksUITests' in project 'DailyTasks'
+        ➜ Explicit dependency on target 'DailyTasks' in project 'DailyTasks'
+    Target 'DailyTasksTests' in project 'DailyTasks'
+        ➜ Explicit dependency on target 'DailyTasks' in project 'DailyTasks'
+    Target 'DailyTasks' in project 'DailyTasks' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasks/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: f47c4221ec908aa3f5aa179f7b20c06d
+Build description path: /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/XCBuildData/f47c4221ec908aa3f5aa179f7b20c06d.xcbuilddata
+ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasks.xcodeproj
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
+
+MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /bin/mkdir -p /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns
+
+MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /bin/mkdir -p /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/empty-DailyTasksUITests.plist (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/empty-DailyTasksUITests.plist
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ProductTypeInfoPlistAdditions.plist (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ProductTypeInfoPlistAdditions.plist
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.LinkFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyStaticMetadataFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-non-framework-target-headers.hmap (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/empty-DailyTasksTests.plist (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/empty-DailyTasksTests.plist
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftConstValuesFileList (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.LinkFileList (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyStaticMetadataFileList (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-non-framework-target-headers.hmap (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /bin/mkdir -p /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest
+
+MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /bin/mkdir -p /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCUnit.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks
+
+ProcessInfoPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Info.plist /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/empty-DailyTasks.plist (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-infoPlistUtility /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/empty-DailyTasks.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/assetcatalog_generated_info.plist -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Info.plist
+
+CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/DailyTasks.debug.dylib --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.iBaptU/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+SwiftDriver DailyTasksUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriver DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+ProcessInfoPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Info.plist /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/empty-DailyTasksTests.plist (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-infoPlistUtility /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/empty-DailyTasksTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-9VPYFGG82WLGRVBKFJ595NHYK.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2CFMNUHUK59RP.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-85VWZ5AP7O47K84ZPARKJ52D9.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-SW00VQAIL4HH.swiftmodule
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DailyTasksUITests (in target 'DailyTasksUITests' from project 'DailyTasks')
+
+EmitSwiftModule normal arm64 (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ DailyTasksTests (in target 'DailyTasksTests' from project 'DailyTasks')
+EmitSwiftModule normal arm64 (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftCompile normal arm64 Compiling\ ScreenshotUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftCompile normal arm64 Compiling\ TaskFlowUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DailyTasksUITests (in target 'DailyTasksUITests' from project 'DailyTasks')
+
+SwiftDriver\ Compilation\ Requirements DailyTasksUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for DailyTasksTests (in target 'DailyTasksTests' from project 'DailyTasks')
+
+SwiftCompile normal arm64 Compiling\ AppModelTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/DailyTasksUITests-Swift.h /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/DailyTasksUITests-Swift.h
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftdoc (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftdoc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.abi.json (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.abi.json /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftsourceinfo (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver\ Compilation\ Requirements DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ TaskStoreTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
+SwiftMergeGeneratedHeaders /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/DailyTasksTests-Swift.h /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/DailyTasksTests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftdoc (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftdoc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.abi.json (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.abi.json /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftsourceinfo (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+
+SwiftDriver\ Compilation DailyTasksUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+
+SwiftDriver\ Compilation DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests normal (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -bundle_loader /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/DailyTasks -Xlinker -object_path_lto -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/DailyTasks.debug.dylib -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests
+
+CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.iBaptU/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.iBaptU/Metal.xctoolchain --module-name DailyTasksTests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.tests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 16:27:40.891 appintentsmetadataprocessor[13780:43052] Starting appintentsmetadataprocessor export
+2026-12-03 16:27:40.894 appintentsmetadataprocessor[13780:43052] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Info.plist --temp-dir-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/ssu --bundle-id com.akiskounellis.dailytasks.tests --product-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest --extracted-metadata-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-03 16:27:40.926 appintentsnltrainingprocessor[13781:43053] Parsing options for appintentsnltrainingprocessor
+2026-12-03 16:27:40.927 appintentsnltrainingprocessor[13781:43053] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest
+
+Touch /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /usr/bin/touch -c /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest
+
+Validate /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app (in target 'DailyTasks' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-validationUtility /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app -shallow-bundle -infoplist-subpath Info.plist
+
+Ld /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests normal (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -O0 -L/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @loader_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -debug_variant -Xlinker -dependency_info -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_dependency_info.dat -fobjc-link-runtime -fprofile-instr-generate -L/Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-linker-args.resp -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests
+
+ProcessInfoPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Info.plist /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/empty-DailyTasksUITests.plist (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-infoPlistUtility /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/empty-DailyTasksUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.iBaptU/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.iBaptU/Metal.xctoolchain --module-name DailyTasksUITests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.uitests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 16:27:41.434 appintentsmetadataprocessor[13789:43090] Starting appintentsmetadataprocessor export
+2026-12-03 16:27:41.436 appintentsmetadataprocessor[13789:43090] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ssu --bundle-id com.akiskounellis.dailytasks.uitests --product-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest --extracted-metadata-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-03 16:27:41.455 appintentsnltrainingprocessor[13790:43091] Parsing options for appintentsnltrainingprocessor
+2026-12-03 16:27:41.456 appintentsnltrainingprocessor[13790:43091] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /bin/mkdir -p /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/DailyTasksUITests-Runner (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/DailyTasksUITests-Runner -extract arm64
+
+CopyPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Info.plist /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME DailyTasksUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER com.akiskounellis.dailytasks.uitests.xctrunner --macro-expansion TESTPRODUCTNAME DailyTasksUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER com.akiskounellis.dailytasks.uitests --copy-value UIDeviceFamily /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Info.plist --outdir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app -- /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PkgInfo /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/Frameworks
+
+RegisterExecutionPolicyException /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest
+
+Touch /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    /usr/bin/touch -c /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest
+
+2026-12-03 16:28:12.850287+0000 DailyTasksUITests-Runner[13975:45731] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-03 16:28:25.661.
+Test Suite 'DailyTasksUITests.xctest' started at 2026-12-03 16:28:25.664.
+Test Suite 'ScreenshotUITests' started at 2026-12-03 16:28:25.664.
+Test Case '-[DailyTasksUITests.ScreenshotUITests testAllDoneAndEmptyStates]' started.
+    t =     0.00s Start Test at 2026-12-03 16:28:25.667
+    t =     1.60s Set Up
+    t =     1.62s Open com.akiskounellis.dailytasks
+    t =     1.62s     Launch com.akiskounellis.dailytasks
+    t =     1.62s         Terminate com.akiskounellis.dailytasks:10574
+    t =    17.31s         Setting up automation session
+    t =    20.86s         Wait for com.akiskounellis.dailytasks to idle
+    t =    24.58s Tap "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    24.58s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.58s     Find the "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    25.06s     Check for interrupting elements affecting "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    25.27s     Synthesize event
+    t =    25.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.07s Tap "Complete task: Renew car registration" Button
+    t =    27.07s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.13s     Find the "Complete task: Renew car registration" Button
+    t =    27.27s     Check for interrupting elements affecting "Complete task: Renew car registration" Button
+    t =    27.37s     Synthesize event
+    t =    27.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.03s Tap "Complete task: Review pull request #482" Button
+    t =    29.03s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.04s     Find the "Complete task: Review pull request #482" Button
+    t =    29.25s     Check for interrupting elements affecting "Complete task: Review pull request #482" Button
+    t =    29.33s     Synthesize event
+    t =    29.65s     Wait for com.akiskounellis.dailytasks to idle
+    t =    30.99s Waiting 8.0s for "All done for today" StaticText to exist
+    t =    32.02s     Checking `Expect predicate `existsNoRetry == 1` for object "All done for today" StaticText`
+    t =    32.02s         Checking existence of `"All done for today" StaticText`
+    t =    39.28s         Capturing element debug description
+    t =    39.28s     Checking existence of `"All done for today" StaticText`
+    t =    57.35s Added attachment named 'ios-50-all-done'
+    t =    57.35s Terminate com.akiskounellis.dailytasks:15787
+    t =    58.43s Open com.akiskounellis.dailytasks
+    t =    58.43s     Launch com.akiskounellis.dailytasks
+    t =    60.38s         Setting up automation session
+    t =    64.50s         Wait for com.akiskounellis.dailytasks to idle
+    t =    67.77s Waiting 8.0s for "No Tasks Yet" StaticText to exist
+    t =    68.80s     Checking `Expect predicate `existsNoRetry == 1` for object "No Tasks Yet" StaticText`
+    t =    68.80s         Checking existence of `"No Tasks Yet" StaticText`
+    t =    70.59s Added attachment named 'ios-51-empty'
+    t =    70.59s Terminate com.akiskounellis.dailytasks:17797
+    t =    71.65s Open com.akiskounellis.dailytasks
+    t =    71.65s     Launch com.akiskounellis.dailytasks
+    t =    72.56s         Setting up automation session
+    t =    74.60s         Wait for com.akiskounellis.dailytasks to idle
+    t =    76.88s Tap "Active" Button
+    t =    76.88s     Wait for com.akiskounellis.dailytasks to idle
+    t =    76.88s     Find the "Active" Button
+    t =    77.12s     Check for interrupting elements affecting "Active" Button
+    t =    77.20s     Synthesize event
+    t =    77.54s     Wait for com.akiskounellis.dailytasks to idle
+    t =    78.90s Waiting 8.0s for "All Caught Up" StaticText to exist
+    t =    79.96s     Checking `Expect predicate `existsNoRetry == 1` for object "All Caught Up" StaticText`
+    t =    79.96s         Checking existence of `"All Caught Up" StaticText`
+    t =    81.43s Added attachment named 'ios-52-all-caught-up'
+    t =    81.43s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testAllDoneAndEmptyStates]' passed (81.923 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testDetailsEditAndDelete]' started.
+    t =     0.00s Start Test at 2026-12-03 16:29:47.590
+    t =     0.07s Set Up
+    t =     0.07s Open com.akiskounellis.dailytasks
+    t =     0.07s     Launch com.akiskounellis.dailytasks
+    t =     0.07s         Terminate com.akiskounellis.dailytasks:18109
+    t =     1.94s         Setting up automation session
+    t =     4.07s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.38s Tap "Renew car registration" StaticText
+    t =     6.38s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.38s     Find the "Renew car registration" StaticText
+    t =     6.60s     Check for interrupting elements affecting "Renew car registration" StaticText
+    t =     6.69s     Synthesize event
+    t =     7.01s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.50s Waiting 8.0s for "Task Details" NavigationBar to exist
+    t =     8.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =     8.54s         Checking existence of `"Task Details" NavigationBar`
+    t =    10.08s Added attachment named 'ios-30-details'
+    t =    10.08s Tap "Edit Task" Button
+    t =    10.08s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.08s     Find the "Edit Task" Button
+    t =    10.14s     Check for interrupting elements affecting "Edit Task" Button
+    t =    10.21s     Synthesize event
+    t =    10.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.52s Waiting 8.0s for "Title" TextField to exist
+    t =    12.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    12.56s         Checking existence of `"Title" TextField`
+    t =    14.44s Added attachment named 'ios-31-edit'
+    t =    14.44s Tap "Cancel" Button
+    t =    14.44s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.45s     Find the "Cancel" Button
+    t =    14.71s     Check for interrupting elements affecting "Cancel" Button
+    t =    14.90s     Synthesize event
+    t =    15.25s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.07s Tap "Delete Task" Button
+    t =    16.07s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.07s     Find the "Delete Task" Button
+    t =    16.14s     Check for interrupting elements affecting "Delete Task" Button
+    t =    16.20s     Synthesize event
+    t =    16.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.25s Waiting 8.0s for "Delete Task?" Alert to exist
+    t =    18.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
+    t =    18.26s         Checking existence of `"Delete Task?" Alert`
+    t =    19.42s Added attachment named 'ios-32-delete-confirmation'
+    t =    19.42s Tap "Delete" Button
+    t =    19.42s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.43s     Find the "Delete" Button
+    t =    19.54s     Check for interrupting elements affecting "Delete" Button
+    t =    19.63s     Synthesize event
+    t =    19.94s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.52s Waiting 8.0s for "Undo" Button to exist
+    t =    22.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    22.59s         Checking existence of `"Undo" Button`
+    t =    23.64s Added attachment named 'ios-33-deleted-undo-toast'
+    t =    23.64s Terminate com.akiskounellis.dailytasks:18425
+    t =    24.67s Open com.akiskounellis.dailytasks
+    t =    24.67s     Launch com.akiskounellis.dailytasks
+    t =    25.78s         Setting up automation session
+    t =    27.67s         Wait for com.akiskounellis.dailytasks to idle
+    t =    29.79s Tap "Renew car registration" StaticText
+    t =    29.79s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.80s     Find the "Renew car registration" StaticText
+    t =    29.98s     Check for interrupting elements affecting "Renew car registration" StaticText
+    t =    30.08s     Synthesize event
+    t =    30.39s     Wait for com.akiskounellis.dailytasks to idle
+    t =    30.48s Waiting 8.0s for "Task Details" NavigationBar to exist
+    t =    31.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    31.52s         Checking existence of `"Task Details" NavigationBar`
+    t =    33.04s Added attachment named 'ios-34-details-dark'
+    t =    33.05s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testDetailsEditAndDelete]' passed (33.343 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' started.
+    t =     0.00s Start Test at 2026-12-03 16:30:20.934
+    t =     0.04s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:19110
+    t =     1.50s         Setting up automation session
+    t =     3.45s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.69s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =     6.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =     6.71s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =     8.25s Added attachment named 'ios-60-load-error'
+    t =     8.25s Terminate com.akiskounellis.dailytasks:19868
+    t =     9.27s Open com.akiskounellis.dailytasks
+    t =     9.27s     Launch com.akiskounellis.dailytasks
+    t =     9.97s         Setting up automation session
+    t =    12.22s         Wait for com.akiskounellis.dailytasks to idle
+    t =    14.42s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =    15.43s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =    15.43s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =    16.98s Added attachment named 'ios-61-load-error-dark'
+    t =    16.98s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' passed (17.231 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' started.
+    t =     0.00s Start Test at 2026-12-03 16:30:38.165
+    t =     0.04s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:20168
+    t =     2.01s         Setting up automation session
+    t =     4.14s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.37s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =     7.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =     7.40s         Checking existence of `"Renew car registration" StaticText`
+    t =     7.64s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =     7.64s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.65s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =     7.79s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =     7.91s     Synthesize event
+    t =     8.40s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.86s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    10.86s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.48s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    11.55s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    11.61s     Synthesize event
+    t =    12.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.25s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    14.25s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.98s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    15.05s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    15.12s     Synthesize event
+    t =    15.58s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.69s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    17.69s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.41s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    19.02s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    19.12s     Synthesize event
+    t =    19.57s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.28s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    22.28s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.29s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    22.45s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    22.54s     Synthesize event
+    t =    22.98s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.59s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    24.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.60s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    24.77s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    24.94s     Synthesize event
+    t =    25.37s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.87s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    25.87s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.87s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    25.92s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    25.98s     Synthesize event
+    t =    26.43s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.24s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    27.24s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.25s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    27.30s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    27.43s     Synthesize event
+    t =    27.87s     Wait for com.akiskounellis.dailytasks to idle
+    t =    28.48s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    28.48s     Wait for com.akiskounellis.dailytasks to idle
+    t =    28.48s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    28.56s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    28.64s     Synthesize event
+    t =    29.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.76s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    29.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.77s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    29.80s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    29.85s     Synthesize event
+    t =    30.27s     Wait for com.akiskounellis.dailytasks to idle
+    t =    31.02s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    31.02s     Wait for com.akiskounellis.dailytasks to idle
+    t =    31.03s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    31.22s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    31.30s     Synthesize event
+    t =    31.73s     Wait for com.akiskounellis.dailytasks to idle
+    t =    32.67s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    32.67s     Wait for com.akiskounellis.dailytasks to idle
+    t =    32.68s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    32.79s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    32.85s     Synthesize event
+    t =    33.29s     Wait for com.akiskounellis.dailytasks to idle
+    t =    34.11s Waiting 8.0s for Cell (First Match) to exist
+    t =    35.16s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    35.16s         Checking existence of `Cell (First Match)`
+    t =    35.29s Find the Cell (First Match)
+    t =    35.56s Find the Cell at {{20.0, 328.7}, {400.0, 464.0}}
+    t =    35.65s Find the "New Task" Button
+    t =    37.16s Added attachment named 'ios-14-today-xxxl-end'
+    t =    37.16s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' passed (37.480 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' started.
+    t =     0.00s Start Test at 2026-12-03 16:31:15.645
+    t =     0.06s Set Up
+    t =     0.06s Open com.akiskounellis.dailytasks
+    t =     0.06s     Launch com.akiskounellis.dailytasks
+    t =     0.06s         Terminate com.akiskounellis.dailytasks:20613
+    t =     4.13s         Setting up automation session
+    t =     6.05s         Wait for com.akiskounellis.dailytasks to idle
+    t =     9.23s Waiting 8.0s for Cell (First Match) to exist
+    t =    10.28s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    10.28s         Checking existence of `Cell (First Match)`
+    t =    11.70s Swipe left Cell (First Match)
+    t =    11.70s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.74s     Find the Cell (First Match)
+    t =    14.00s     Check for interrupting elements affecting Cell
+    t =    14.29s     Synthesize event
+    t =    15.04s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.67s Waiting 8.0s for "Delete" Button to exist
+    t =    16.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    16.75s         Checking existence of `"Delete" Button`
+    t =    18.28s Added attachment named 'ios-40-swipe-revealed'
+    t =    18.28s Tap "Delete" Button
+    t =    18.28s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.29s     Find the "Delete" Button
+    t =    18.44s     Check for interrupting elements affecting "Delete" Button
+    t =    18.55s     Synthesize event
+    t =    18.90s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.94s Waiting 8.0s for "Undo" Button to exist
+    t =    19.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    19.95s         Checking existence of `"Undo" Button`
+    t =    20.90s Added attachment named 'ios-41-swipe-deleted-undo'
+    t =    20.90s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' passed (21.136 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' started.
+    t =     0.00s Start Test at 2026-12-03 16:31:36.782
+    t =     0.04s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:21719
+    t =     2.23s         Setting up automation session
+    t =     4.23s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.55s Tap "New Task" Button
+    t =     6.55s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.55s     Find the "New Task" Button
+    t =     6.71s     Check for interrupting elements affecting "New Task" Button
+    t =     6.85s     Synthesize event
+    t =     7.17s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.84s Waiting 8.0s for "Title" TextField to exist
+    t =     8.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.96s         Checking existence of `"Title" TextField`
+    t =    13.14s Added attachment named 'ios-20-new-task'
+    t =    13.14s Tap "Add" Button
+    t =    13.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.15s     Find the "Add" Button
+    t =    13.93s     Check for interrupting elements affecting "Add" Button
+    t =    14.17s     Synthesize event
+    t =    14.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.43s Waiting 8.0s for "Enter a title for this task" StaticText to exist
+    t =    16.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Enter a title for this task" StaticText`
+    t =    16.49s         Checking existence of `"Enter a title for this task" StaticText`
+    t =    18.29s Added attachment named 'ios-21-new-task-validation'
+    t =    18.29s Tap "Title" TextField
+    t =    18.29s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.30s     Find the "Title" TextField
+    t =    18.59s     Check for interrupting elements affecting "Title" TextField
+    t =    18.78s     Synthesize event
+    t =    19.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.15s Type 'Plan the quarterly...' into "Title" TextField
+    t =    19.16s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.39s     Find the "Title" TextField
+    t =    20.06s     Check for interrupting elements affecting "Title" TextField
+    t =    20.26s     Synthesize event
+    t =    21.79s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.83s Waiting 8.0s for "78 of 80 characters" StaticText to exist
+    t =    22.84s     Checking `Expect predicate `existsNoRetry == 1` for object "78 of 80 characters" StaticText`
+    t =    22.84s         Checking existence of `"78 of 80 characters" StaticText`
+    t =    24.88s Added attachment named 'ios-22-new-task-counter'
+    t =    24.88s Terminate com.akiskounellis.dailytasks:22174
+    t =    25.95s Open com.akiskounellis.dailytasks
+    t =    25.95s     Launch com.akiskounellis.dailytasks
+    t =    27.34s         Setting up automation session
+    t =    29.27s         Wait for com.akiskounellis.dailytasks to idle
+    t =    31.81s Tap "New Task" Button
+    t =    31.81s     Wait for com.akiskounellis.dailytasks to idle
+    t =    31.82s     Find the "New Task" Button
+    t =    32.22s     Check for interrupting elements affecting "New Task" Button
+    t =    32.41s     Synthesize event
+    t =    32.78s     Wait for com.akiskounellis.dailytasks to idle
+    t =    33.33s Waiting 8.0s for "Pick a Date" Button to exist
+    t =    34.39s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick a Date" Button`
+    t =    34.40s         Checking existence of `"Pick a Date" Button`
+    t =    35.06s Tap "Pick a Date" Button
+    t =    35.06s     Wait for com.akiskounellis.dailytasks to idle
+    t =    35.08s     Find the "Pick a Date" Button
+    t =    35.31s     Check for interrupting elements affecting "Pick a Date" Button
+    t =    35.54s     Synthesize event
+    t =    35.86s     Wait for com.akiskounellis.dailytasks to idle
+    t =    36.08s Waiting 8.0s for DatePicker (First Match) to exist
+    t =    37.10s     Checking `Expect predicate `existsNoRetry == 1` for object DatePicker (First Match)`
+    t =    37.10s         Checking existence of `DatePicker (First Match)`
+    t =    39.34s Added attachment named 'ios-23-new-task-date-picker'
+    t =    39.34s Terminate com.akiskounellis.dailytasks:22765
+    t =    40.35s Open com.akiskounellis.dailytasks
+    t =    40.35s     Launch com.akiskounellis.dailytasks
+    t =    40.85s         Setting up automation session
+    t =    43.14s         Wait for com.akiskounellis.dailytasks to idle
+    t =    45.55s Tap "New Task" Button
+    t =    45.55s     Wait for com.akiskounellis.dailytasks to idle
+    t =    45.56s     Find the "New Task" Button
+    t =    45.69s     Check for interrupting elements affecting "New Task" Button
+    t =    45.81s     Synthesize event
+    t =    46.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =    46.42s Waiting 8.0s for "Title" TextField to exist
+    t =    47.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    47.48s         Checking existence of `"Title" TextField`
+    t =    49.65s Added attachment named 'ios-24-new-task-dark'
+    t =    49.65s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' passed (49.970 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testToday]' started.
+    t =     0.00s Start Test at 2026-12-03 16:32:26.752
+    t =     0.04s Set Up
+    t =     0.05s Open com.akiskounellis.dailytasks
+    t =     0.05s     Launch com.akiskounellis.dailytasks
+    t =     0.05s         Terminate com.akiskounellis.dailytasks:23357
+    t =     1.83s         Setting up automation session
+    t =     4.05s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.52s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =     7.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =     7.59s         Checking existence of `"Renew car registration" StaticText`
+    t =     9.38s Added attachment named 'ios-10-today'
+    t =     9.38s Tap "Completed" Button
+    t =     9.38s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.39s     Find the "Completed" Button
+    t =     9.52s     Check for interrupting elements affecting "Completed" Button
+    t =     9.62s     Synthesize event
+    t =    10.08s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.60s Added attachment named 'ios-11-today-completed-filter'
+    t =    12.60s Terminate com.akiskounellis.dailytasks:23980
+    t =    14.64s Open com.akiskounellis.dailytasks
+    t =    14.64s     Launch com.akiskounellis.dailytasks
+    t =    16.67s         Setting up automation session
+    t =    18.44s         Wait for com.akiskounellis.dailytasks to idle
+    t =    21.45s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =    22.48s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =    22.48s         Checking existence of `"Renew car registration" StaticText`
+    t =    25.24s Added attachment named 'ios-12-today-dark'
+    t =    25.24s Terminate com.akiskounellis.dailytasks:24337
+    t =    27.25s Open com.akiskounellis.dailytasks
+    t =    27.25s     Launch com.akiskounellis.dailytasks
+    t =    29.28s         Setting up automation session
+    t =    30.53s         Wait for com.akiskounellis.dailytasks to idle
+    t =    32.95s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =    33.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =    33.97s         Checking existence of `"Renew car registration" StaticText`
+    t =    35.54s Added attachment named 'ios-13-today-largetext'
+    t =    35.55s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testToday]' passed (35.872 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testWelcome]' started.
+    t =     0.00s Start Test at 2026-12-03 16:33:02.625
+    t =     0.14s Set Up
+    t =     0.14s Open com.akiskounellis.dailytasks
+    t =     0.15s     Launch com.akiskounellis.dailytasks
+    t =     0.15s         Terminate com.akiskounellis.dailytasks:24484
+    t =     1.93s         Setting up automation session
+    t =     4.30s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.05s Waiting 8.0s for "Get Started" Button to exist
+    t =     7.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =     7.09s         Checking existence of `"Get Started" Button`
+    t =     9.39s Added attachment named 'ios-01-welcome'
+    t =     9.39s Terminate com.akiskounellis.dailytasks:24953
+    t =    10.42s Open com.akiskounellis.dailytasks
+    t =    10.42s     Launch com.akiskounellis.dailytasks
+    t =    11.48s         Setting up automation session
+    t =    13.23s         Wait for com.akiskounellis.dailytasks to idle
+    t =    14.83s Waiting 8.0s for "Get Started" Button to exist
+    t =    15.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =    15.84s         Checking existence of `"Get Started" Button`
+    t =    18.30s Added attachment named 'ios-02-welcome-dark'
+    t =    18.30s Terminate com.akiskounellis.dailytasks:25013
+    t =    19.33s Open com.akiskounellis.dailytasks
+    t =    19.33s     Launch com.akiskounellis.dailytasks
+    t =    19.79s         Setting up automation session
+    t =    21.60s         Wait for com.akiskounellis.dailytasks to idle
+    t =    23.18s Waiting 8.0s for "Get Started" Button to exist
+    t =    24.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =    24.23s         Checking existence of `"Get Started" Button`
+    t =    26.47s Added attachment named 'ios-03-welcome-largetext'
+    t =    26.48s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testWelcome]' passed (26.758 seconds).
+Test Suite 'ScreenshotUITests' passed at 2026-12-03 16:33:29.384.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 303.712 (303.720) seconds
+Test Suite 'TaskFlowUITests' started at 2026-12-03 16:33:29.385.
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteAndUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 16:33:29.385
+    t =     0.05s Set Up
+    t =     0.06s Open com.akiskounellis.dailytasks
+    t =     0.06s     Launch com.akiskounellis.dailytasks
+    t =     0.06s         Terminate com.akiskounellis.dailytasks:25588
+    t =     1.72s         Setting up automation session
+    t =     3.68s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.21s Tap "New Task" Button
+    t =     6.21s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.21s     Find the "New Task" Button
+    t =     6.40s     Check for interrupting elements affecting "New Task" Button
+    t =     6.60s     Synthesize event
+    t =     6.95s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.55s Waiting 5.0s for "Title" TextField to exist
+    t =     8.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.60s         Checking existence of `"Title" TextField`
+    t =     9.45s Tap "Title" TextField
+    t =     9.45s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.71s     Find the "Title" TextField
+    t =    10.12s     Check for interrupting elements affecting "Title" TextField
+    t =    10.28s     Synthesize event
+    t =    10.58s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.59s Type 'Submit budget' into "Title" TextField
+    t =    10.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.64s     Find the "Title" TextField
+    t =    10.98s     Check for interrupting elements affecting "Title" TextField
+    t =    11.15s     Synthesize event
+    t =    11.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.80s Tap "Add" Button
+    t =    11.80s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.81s     Find the "Add" Button
+    t =    12.05s     Check for interrupting elements affecting "Add" Button
+    t =    12.36s     Synthesize event
+    t =    12.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.85s Waiting 5.0s for "Submit budget" StaticText to exist
+    t =    14.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Submit budget" StaticText`
+    t =    14.87s         Checking existence of `"Submit budget" StaticText`
+    t =    14.93s Tap "Complete task: Submit budget" Button
+    t =    14.94s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.94s     Find the "Complete task: Submit budget" Button
+    t =    14.98s     Check for interrupting elements affecting "Complete task: Submit budget" Button
+    t =    15.05s     Synthesize event
+    t =    15.36s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.37s Waiting 5.0s for "Reopen task: Submit budget" Button to exist
+    t =    16.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen task: Submit budget" Button`
+    t =    16.41s         Checking existence of `"Reopen task: Submit budget" Button`
+    t =    16.47s Waiting 5.0s for "Undo" Button to exist
+    t =    17.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    17.50s         Checking existence of `"Undo" Button`
+    t =    17.55s Tap "Undo" Button
+    t =    17.55s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.55s     Find the "Undo" Button
+    t =    17.63s     Check for interrupting elements affecting "Undo" Button
+    t =    17.70s     Synthesize event
+    t =    18.00s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.00s Waiting 5.0s for "Complete task: Submit budget" Button to exist
+    t =    19.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Complete task: Submit budget" Button`
+    t =    19.05s         Checking existence of `"Complete task: Submit budget" Button`
+    t =    19.10s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteAndUndo]' passed (19.372 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteFromDetailsOffersNoUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 16:33:48.758
+    t =     0.03s Set Up
+    t =     0.03s Open com.akiskounellis.dailytasks
+    t =     0.03s     Launch com.akiskounellis.dailytasks
+    t =     0.03s         Terminate com.akiskounellis.dailytasks:25612
+    t =     2.01s         Setting up automation session
+    t =     3.27s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.25s Tap "New Task" Button
+    t =     5.25s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.25s     Find the "New Task" Button
+    t =     5.33s     Check for interrupting elements affecting "New Task" Button
+    t =     5.38s     Synthesize event
+    t =     5.69s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.92s Waiting 5.0s for "Title" TextField to exist
+    t =     6.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     6.99s         Checking existence of `"Title" TextField`
+    t =     7.62s Tap "Title" TextField
+    t =     7.62s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.63s     Find the "Title" TextField
+    t =     7.73s     Check for interrupting elements affecting "Title" TextField
+    t =     7.82s     Synthesize event
+    t =     8.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.13s Type 'Water plants' into "Title" TextField
+    t =     8.13s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.19s     Find the "Title" TextField
+    t =     8.39s     Check for interrupting elements affecting "Title" TextField
+    t =     8.55s     Synthesize event
+    t =     8.96s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.13s Tap "Add" Button
+    t =     9.13s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.13s     Find the "Add" Button
+    t =     9.26s     Check for interrupting elements affecting "Add" Button
+    t =     9.37s     Synthesize event
+    t =     9.69s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.73s Waiting 5.0s for "Water plants" StaticText to exist
+    t =    11.77s     Checking `Expect predicate `existsNoRetry == 1` for object "Water plants" StaticText`
+    t =    11.77s         Checking existence of `"Water plants" StaticText`
+    t =    11.83s Tap "Complete task: Water plants" Button
+    t =    11.83s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.83s     Find the "Complete task: Water plants" Button
+    t =    11.91s     Check for interrupting elements affecting "Complete task: Water plants" Button
+    t =    11.96s     Synthesize event
+    t =    12.26s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.27s Waiting 5.0s for "Undo" Button to exist
+    t =    13.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    13.31s         Checking existence of `"Undo" Button`
+    t =    13.61s Tap "Water plants" StaticText
+    t =    13.61s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.61s     Find the "Water plants" StaticText
+    t =    13.68s     Check for interrupting elements affecting "Water plants" StaticText
+    t =    13.74s     Synthesize event
+    t =    14.04s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.22s Waiting 5.0s for "Task Details" NavigationBar to exist
+    t =    15.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    15.28s         Checking existence of `"Task Details" NavigationBar`
+    t =    15.55s Tap "Reopen Task" Button
+    t =    15.55s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.57s     Find the "Reopen Task" Button
+    t =    15.68s     Check for interrupting elements affecting "Reopen Task" Button
+    t =    15.74s     Synthesize event
+    t =    16.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.19s Waiting 5.0s for "Mark as Complete" Button to exist
+    t =    18.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Mark as Complete" Button`
+    t =    18.23s         Checking existence of `"Mark as Complete" Button`
+    t =    19.36s Checking `Expect predicate `exists == 0` for object "Undo" Button`
+    t =    19.36s     Checking existence of `"Undo" Button`
+    t =    19.43s Tap "Mark as Complete" Button
+    t =    19.43s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.43s     Find the "Mark as Complete" Button
+    t =    19.47s     Check for interrupting elements affecting "Mark as Complete" Button
+    t =    19.54s     Synthesize event
+    t =    19.84s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.84s Waiting 5.0s for "Reopen Task" Button to exist
+    t =    20.84s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen Task" Button`
+    t =    20.85s         Checking existence of `"Reopen Task" Button`
+    t =    20.92s Waiting 2.0s for "Undo" Button to exist
+    t =    21.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    21.98s         Checking existence of `"Undo" Button`
+    t =    22.04s         Capturing element debug description
+    t =    22.93s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    22.93s         Checking existence of `"Undo" Button`
+    t =    23.00s         Capturing element debug description
+    t =    23.00s     Checking existence of `"Undo" Button`
+    t =    23.04s Collecting debug information to assist test failure triage
+    t =    23.04s     Requesting snapshot of accessibility hierarchy for app with pid 26568
+    t =    23.12s Tap Button (First Match)
+    t =    23.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.13s     Find the Button (First Match)
+    t =    23.16s     Check for interrupting elements affecting "BackButton" Button
+    t =    23.21s     Synthesize event
+    t =    23.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.33s Waiting 5.0s for "Reopen task: Water plants" Button to exist
+    t =    25.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen task: Water plants" Button`
+    t =    25.35s         Checking existence of `"Reopen task: Water plants" Button`
+    t =    25.41s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteFromDetailsOffersNoUndo]' passed (25.684 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' started.
+    t =     0.00s Start Test at 2026-12-03 16:34:14.443
+    t =     0.04s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:26568
+    t =     1.75s         Setting up automation session
+    t =     5.03s         Wait for com.akiskounellis.dailytasks to idle
+    t =     7.48s Tap "New Task" Button
+    t =     7.48s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.49s     Find the "New Task" Button
+    t =     7.57s     Check for interrupting elements affecting "New Task" Button
+    t =     7.64s     Synthesize event
+    t =     7.95s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.24s Waiting 5.0s for "Title" TextField to exist
+    t =     9.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     9.33s         Checking existence of `"Title" TextField`
+    t =    10.05s Tap "Title" TextField
+    t =    10.06s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.33s     Find the "Title" TextField
+    t =    10.57s     Check for interrupting elements affecting "Title" TextField
+    t =    10.73s     Synthesize event
+    t =    11.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.05s Type 'Book dentist' into "Title" TextField
+    t =    11.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.06s     Find the "Title" TextField
+    t =    11.48s     Check for interrupting elements affecting "Title" TextField
+    t =    11.71s     Synthesize event
+    t =    12.15s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.32s Tap "Add" Button
+    t =    12.32s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.33s     Find the "Add" Button
+    t =    12.74s     Check for interrupting elements affecting "Add" Button
+    t =    12.87s     Synthesize event
+    t =    13.20s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.38s Waiting 5.0s for "Book dentist" StaticText to exist
+    t =    15.41s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist" StaticText`
+    t =    15.41s         Checking existence of `"Book dentist" StaticText`
+    t =    15.52s Tap "Book dentist" StaticText
+    t =    15.52s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.53s     Find the "Book dentist" StaticText
+    t =    15.61s     Check for interrupting elements affecting "Book dentist" StaticText
+    t =    15.69s     Synthesize event
+    t =    16.01s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.11s Waiting 5.0s for "Task Details" NavigationBar to exist
+    t =    17.14s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    17.14s         Checking existence of `"Task Details" NavigationBar`
+    t =    17.32s Tap "Edit Task" Button
+    t =    17.32s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.33s     Find the "Edit Task" Button
+    t =    17.47s     Check for interrupting elements affecting "Edit Task" Button
+    t =    17.57s     Synthesize event
+    t =    17.89s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.12s Waiting 5.0s for "Title" TextField to exist
+    t =    20.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    20.13s         Checking existence of `"Title" TextField`
+    t =    20.32s Tap "Title" TextField[0.97, 0.50]
+    t =    20.32s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.33s     Find the "Title" TextField
+    t =    20.45s     Check for interrupting elements affecting "Title" TextField
+    t =    20.57s     Synthesize event
+    t =    20.57s         Find the "Title" TextField
+    t =    20.67s         Find the "Title" TextField
+    t =    20.79s         Find the "Title" TextField
+    t =    21.23s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.52s Type '...' into "Title" TextField
+    t =    21.52s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.97s     Find the "Title" TextField
+    t =    22.32s     Check for interrupting elements affecting "Title" TextField
+    t =    22.45s     Synthesize event
+    t =    23.37s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.39s Tap "Save" Button
+    t =    23.39s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.53s     Find the "Save" Button
+    t =    24.05s     Check for interrupting elements affecting "Save" Button
+    t =    24.29s     Synthesize event
+    t =    24.64s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.52s Waiting 5.0s for "Book dentist for Friday" StaticText to exist
+    t =    26.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist for Friday" StaticText`
+    t =    26.53s         Checking existence of `"Book dentist for Friday" StaticText`
+    t =    26.58s Waiting 5.0s for "Changes saved" StaticText to exist
+    t =    27.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Changes saved" StaticText`
+    t =    27.59s         Checking existence of `"Changes saved" StaticText`
+    t =    27.66s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' passed (27.912 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 16:34:42.355
+    t =     0.03s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:27655
+    t =     2.75s         Setting up automation session
+    t =     4.53s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.41s Tap "New Task" Button
+    t =     6.41s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.42s     Find the "New Task" Button
+    t =     7.14s     Check for interrupting elements affecting "New Task" Button
+    t =     7.24s     Synthesize event
+    t =     7.63s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.97s Waiting 5.0s for "Title" TextField to exist
+    t =     8.99s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.99s         Checking existence of `"Title" TextField`
+    t =     9.93s Tap "Title" TextField
+    t =     9.93s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.93s     Find the "Title" TextField
+    t =    10.05s     Check for interrupting elements affecting "Title" TextField
+    t =    10.19s     Synthesize event
+    t =    10.52s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.53s Type 'Renew registration' into "Title" TextField
+    t =    10.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.61s     Find the "Title" TextField
+    t =    11.33s     Check for interrupting elements affecting "Title" TextField
+    t =    11.46s     Synthesize event
+    t =    11.97s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.12s Tap "Add" Button
+    t =    12.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.13s     Find the "Add" Button
+    t =    12.35s     Check for interrupting elements affecting "Add" Button
+    t =    12.49s     Synthesize event
+    t =    12.81s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.94s Waiting 5.0s for "Renew registration" StaticText to exist
+    t =    14.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
+    t =    14.98s         Checking existence of `"Renew registration" StaticText`
+    t =    15.14s Tap "Renew registration" StaticText
+    t =    15.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.15s     Find the "Renew registration" StaticText
+    t =    15.32s     Check for interrupting elements affecting "Renew registration" StaticText
+    t =    15.40s     Synthesize event
+    t =    15.70s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.70s Tap "Delete Task" Button
+    t =    16.70s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.72s     Find the "Delete Task" Button
+    t =    16.99s     Check for interrupting elements affecting "Delete Task" Button
+    t =    17.07s     Synthesize event
+    t =    17.40s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.10s Waiting 5.0s for "Delete Task?" Alert to exist
+    t =    19.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
+    t =    19.10s         Checking existence of `"Delete Task?" Alert`
+    t =    19.18s Checking existence of `"“Renew registration” will be deleted." StaticText`
+    t =    19.26s Tap "Delete" Button
+    t =    19.26s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.27s     Find the "Delete" Button
+    t =    19.34s     Check for interrupting elements affecting "Delete" Button
+    t =    19.42s     Synthesize event
+    t =    19.73s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.92s Waiting 5.0s for "Today" NavigationBar to exist
+    t =    21.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Today" NavigationBar`
+    t =    21.94s         Checking existence of `"Today" NavigationBar`
+    t =    23.01s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    23.01s     Checking existence of `Cell (First Match)`
+    t =    23.12s Waiting 5.0s for "Undo" Button to exist
+    t =    24.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    24.16s         Checking existence of `"Undo" Button`
+    t =    24.22s Tap "Undo" Button
+    t =    24.22s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.23s     Find the "Undo" Button
+    t =    24.27s     Check for interrupting elements affecting "Undo" Button
+    t =    24.34s     Synthesize event
+    t =    24.65s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.66s Waiting 5.0s for "Renew registration" StaticText to exist
+    t =    25.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
+    t =    25.68s         Checking existence of `"Renew registration" StaticText`
+    t =    25.76s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' passed (26.048 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 16:35:08.404
+    t =     0.06s Set Up
+    t =     0.06s Open com.akiskounellis.dailytasks
+    t =     0.06s     Launch com.akiskounellis.dailytasks
+    t =     0.06s         Terminate com.akiskounellis.dailytasks:28771
+    t =     1.98s         Setting up automation session
+    t =     3.86s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.96s Tap "New Task" Button
+    t =     5.96s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.96s     Find the "New Task" Button
+    t =     6.04s     Check for interrupting elements affecting "New Task" Button
+    t =     6.12s     Synthesize event
+    t =     6.45s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.91s Waiting 5.0s for "Title" TextField to exist
+    t =     8.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.01s         Checking existence of `"Title" TextField`
+    t =     8.67s Tap "Title" TextField
+    t =     8.67s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.68s     Find the "Title" TextField
+    t =     8.78s     Check for interrupting elements affecting "Title" TextField
+    t =     8.87s     Synthesize event
+    t =     9.17s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.24s Type 'Pick up dry cleani...' into "Title" TextField
+    t =     9.24s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.62s     Find the "Title" TextField
+    t =     9.80s     Check for interrupting elements affecting "Title" TextField
+    t =     9.95s     Synthesize event
+    t =    10.50s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.51s Tap "Add" Button
+    t =    10.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.59s     Find the "Add" Button
+    t =    10.87s     Check for interrupting elements affecting "Add" Button
+    t =    10.97s     Synthesize event
+    t =    11.30s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.31s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    13.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    13.33s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    13.38s Swipe left Cell (First Match)
+    t =    13.38s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.39s     Find the Cell (First Match)
+    t =    13.53s     Check for interrupting elements affecting Cell
+    t =    13.56s     Synthesize event
+    t =    14.03s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.62s Waiting 5.0s for "Delete" Button to exist
+    t =    15.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    15.64s         Checking existence of `"Delete" Button`
+    t =    15.69s Tap "Delete" Button
+    t =    15.69s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.69s     Find the "Delete" Button
+    t =    15.73s     Check for interrupting elements affecting "Delete" Button
+    t =    15.80s     Synthesize event
+    t =    16.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.39s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    17.39s     Checking existence of `Cell (First Match)`
+    t =    17.52s Checking existence of `"Task deleted" StaticText`
+    t =    17.57s Waiting 5.0s for "Undo" Button to exist
+    t =    18.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    18.59s         Checking existence of `"Undo" Button`
+    t =    18.64s Tap "Undo" Button
+    t =    18.64s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.64s     Find the "Undo" Button
+    t =    18.71s     Check for interrupting elements affecting "Undo" Button
+    t =    18.78s     Synthesize event
+    t =    19.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.09s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    20.10s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    20.11s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    20.19s Press Cell (First Match)[0.95, 0.50] for 0.1 seconds, then drag to Cell (First Match)[0.02, 0.50] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    20.19s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.19s     Find the Cell (First Match)
+    t =    20.40s     Check for interrupting elements affecting Cell
+    t =    20.50s     Synthesize event
+    t =    20.50s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    20.68s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    20.82s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    21.00s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    21.13s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    22.01s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.37s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    23.38s     Checking existence of `Cell (First Match)`
+    t =    23.55s Waiting 5.0s for "Undo" Button to exist
+    t =    24.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    24.58s         Checking existence of `"Undo" Button`
+    t =    24.63s Tap "Undo" Button
+    t =    24.63s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.63s     Find the "Undo" Button
+    t =    24.68s     Check for interrupting elements affecting "Undo" Button
+    t =    24.74s     Synthesize event
+    t =    25.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.05s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    26.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    26.07s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    26.13s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' passed (26.394 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' started.
+    t =     0.00s Start Test at 2026-12-03 16:35:34.799
+    t =     0.03s Set Up
+    t =     0.03s Open com.akiskounellis.dailytasks
+    t =     0.03s     Launch com.akiskounellis.dailytasks
+    t =     0.03s         Terminate com.akiskounellis.dailytasks:29589
+    t =     1.93s         Setting up automation session
+    t =     3.60s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.57s Tap "New Task" Button
+    t =     5.57s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.57s     Find the "New Task" Button
+    t =     5.69s     Check for interrupting elements affecting "New Task" Button
+    t =     5.76s     Synthesize event
+    t =     6.07s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.25s Waiting 5.0s for "Title" TextField to exist
+    t =     7.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     7.33s         Checking existence of `"Title" TextField`
+    t =     8.09s Tap "Title" TextField
+    t =     8.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.09s     Find the "Title" TextField
+    t =     8.23s     Check for interrupting elements affecting "Title" TextField
+    t =     8.41s     Synthesize event
+    t =     8.73s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.73s Type 'Order water filter' into "Title" TextField
+    t =     8.73s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.74s     Find the "Title" TextField
+    t =     9.09s     Check for interrupting elements affecting "Title" TextField
+    t =     9.38s     Synthesize event
+    t =    10.03s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.19s Tap "Add" Button
+    t =    10.19s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.26s     Find the "Add" Button
+    t =    10.52s     Check for interrupting elements affecting "Add" Button
+    t =    10.72s     Synthesize event
+    t =    11.08s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.18s Waiting 5.0s for "Order water filter" StaticText to exist
+    t =    13.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
+    t =    13.19s         Checking existence of `"Order water filter" StaticText`
+    t =    13.29s Tap "New Task" Button
+    t =    13.29s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.30s     Find the "New Task" Button
+    t =    13.46s     Check for interrupting elements affecting "New Task" Button
+    t =    13.57s     Synthesize event
+    t =    13.89s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.98s Waiting 5.0s for "Title" TextField to exist
+    t =    15.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    15.07s         Checking existence of `"Title" TextField`
+    t =    15.53s Tap "Title" TextField
+    t =    15.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.54s     Find the "Title" TextField
+    t =    15.68s     Check for interrupting elements affecting "Title" TextField
+    t =    15.81s     Synthesize event
+    t =    16.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.15s Type 'Prepare slides' into "Title" TextField
+    t =    16.15s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.15s     Find the "Title" TextField
+    t =    16.46s     Check for interrupting elements affecting "Title" TextField
+    t =    16.64s     Synthesize event
+    t =    17.10s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.27s Tap "Add" Button
+    t =    17.27s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.28s     Find the "Add" Button
+    t =    17.47s     Check for interrupting elements affecting "Add" Button
+    t =    17.57s     Synthesize event
+    t =    17.92s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.81s Waiting 5.0s for "Prepare slides" StaticText to exist
+    t =    19.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Prepare slides" StaticText`
+    t =    19.87s         Checking existence of `"Prepare slides" StaticText`
+    t =    19.95s Tap "Complete task: Prepare slides" Button
+    t =    19.95s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.96s     Find the "Complete task: Prepare slides" Button
+    t =    20.03s     Check for interrupting elements affecting "Complete task: Prepare slides" Button
+    t =    20.08s     Synthesize event
+    t =    20.38s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.41s Terminate com.akiskounellis.dailytasks:30794
+    t =    21.43s Open com.akiskounellis.dailytasks
+    t =    21.43s     Launch com.akiskounellis.dailytasks
+    t =    22.34s         Setting up automation session
+    t =    24.24s         Wait for com.akiskounellis.dailytasks to idle
+    t =    26.58s Waiting 5.0s for "Order water filter" StaticText to exist
+    t =    27.59s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
+    t =    27.60s         Checking existence of `"Order water filter" StaticText`
+    t =    27.73s Checking existence of `"Reopen task: Prepare slides" Button`
+    t =    27.77s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' passed (28.022 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' started.
+    t =     0.00s Start Test at 2026-12-03 16:36:02.821
+    t =     0.04s Set Up
+    t =     0.04s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:31576
+    t =     1.65s         Setting up automation session
+    t =     3.38s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.50s Waiting 5.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =     6.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =     6.54s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =     6.67s Checking existence of `"New Task" Button`
+    t =     6.71s Tap "Try Again" Button
+    t =     6.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.72s     Find the "Try Again" Button
+    t =     6.76s     Check for interrupting elements affecting "Try Again" Button
+    t =     6.82s     Synthesize event
+    t =     7.15s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.15s Waiting 5.0s for "Call Mom" StaticText to exist
+    t =     8.15s     Checking `Expect predicate `existsNoRetry == 1` for object "Call Mom" StaticText`
+    t =     8.15s         Checking existence of `"Call Mom" StaticText`
+    t =     8.37s Checking existence of `"New Task" Button`
+    t =     8.41s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' passed (8.652 seconds).
+Test Suite 'TaskFlowUITests' passed at 2026-12-03 16:36:11.473.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 162.084 (162.088) seconds
+Test Suite 'DailyTasksUITests.xctest' passed at 2026-12-03 16:36:11.473.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 465.796 (465.810) seconds
+Test Suite 'All tests' passed at 2026-12-03 16:36:11.474.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 465.796 (465.812) seconds
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/daily-tasks-app/daily-tasks-app/shots/ios-ui.xcresult
+
+** TEST SUCCEEDED **
+
+Testing started
