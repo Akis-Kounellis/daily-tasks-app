@@ -30,9 +30,9 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasks/Assets.xcassets
-
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasks/Assets.xcassets
 
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
 
@@ -40,8 +40,8 @@ ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/X
 
 ExecuteExternalTool /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/actool --version --output-format xml1
 
-Build description signature: 005bbf577174e1ac4c1fa4f5298ab7fa
-Build description path: /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/XCBuildData/005bbf577174e1ac4c1fa4f5298ab7fa.xcbuilddata
+Build description signature: d1027a235ef2d816ec666d38a8f36d9d
+Build description path: /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/XCBuildData/d1027a235ef2d816ec666d38a8f36d9d.xcbuilddata
 ClangStatCache /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasks.xcodeproj
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache
@@ -54,13 +54,13 @@ WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ProductTypeInfoPlistAdditions.plist
 
-WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
-    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList
-
 WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    write-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList
 
 WriteAuxiliaryFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -220,7 +220,7 @@ ProcessInfoPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/buil
 
 CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app (in target 'DailyTasks' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/DailyTasks.debug.dylib --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DkGeJK/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/DailyTasks.debug.dylib --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.w9yhzc/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasks.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
 SwiftDriver DailyTasksUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksUITests' from project 'DailyTasks')
@@ -237,9 +237,9 @@ ProcessInfoPlistFile /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/buil
 
 SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-9VPYFGG82WLGRVBKFJ595NHYK.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-85VWZ5AP7O47K84ZPARKJ52D9.pcm
-
 SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-2CFMNUHUK59RP.swiftmodule
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-85VWZ5AP7O47K84ZPARKJ52D9.pcm
 
 SwiftExplicitDependencyCompileModuleFromInterface arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-SW00VQAIL4HH.swiftmodule
 
@@ -254,13 +254,14 @@ EmitSwiftModule normal arm64 (in target 'DailyTasksTests' from project 'DailyTas
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     
 
-SwiftCompile normal arm64 Compiling\ ScreenshotUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
-SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+SwiftCompile normal arm64 Compiling\ TaskFlowUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     
 
-SwiftCompile normal arm64 Compiling\ TaskFlowUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
-SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+SwiftCompile normal arm64 Compiling\ ScreenshotUITests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
+
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksUITests/ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     
 
@@ -272,13 +273,16 @@ SwiftDriver\ Compilation\ Requirements DailyTasksUITests normal arm64 com.apple.
 
 SwiftDriverJobDiscovery normal arm64 Emitting module for DailyTasksTests (in target 'DailyTasksTests' from project 'DailyTasks')
 
-SwiftDriver\ Compilation\ Requirements DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
+SwiftCompile normal arm64 Compiling\ AppModelTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+    
 
 SwiftMergeGeneratedHeaders /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/DailyTasksUITests-Swift.h /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     builtin-swiftHeaderTool -arch arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/DailyTasksUITests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
 
 Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -296,9 +300,20 @@ Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
 
+SwiftDriver\ Compilation\ Requirements DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksTests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ TaskStoreTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
+    
+
 SwiftMergeGeneratedHeaders /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/DailyTasksTests-Swift.h /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     builtin-swiftHeaderTool -arch arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests-Swift.h -o /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DerivedSources/DailyTasksTests-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
 
 Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftmodule (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -316,28 +331,13 @@ Copy /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.swiftsourceinfo /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
 
-SwiftCompile normal arm64 Compiling\ TaskStoreTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
-
-SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
-    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    
-
-SwiftDriverJobDiscovery normal arm64 Compiling TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
-
-SwiftCompile normal arm64 Compiling\ AppModelTests.swift /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
-SwiftCompile normal arm64 /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/DailyTasksTests/AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
-    cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    
-
-SwiftDriverJobDiscovery normal arm64 Compiling ScreenshotUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
-
-SwiftDriverJobDiscovery normal arm64 Compiling TaskFlowUITests.swift (in target 'DailyTasksUITests' from project 'DailyTasks')
-
 SwiftDriver\ Compilation DailyTasksUITests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     builtin-Swift-Compilation -- /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name DailyTasksUITests -Onone -enforce-exclusivity\=checked @/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList -DDEBUG -module-alias Testing\=_Testing_Unavailable -plugin-path /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -profile-coverage-mapping -profile-generate -enable-testing -index-store-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk/Developer/Library/Frameworks -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/SDKStatCaches.noindex/iphonesimulator26.2-23C57-dc75598d0054f22ec865fa860f139d72e244bd9a5feaf902f95f61bf06266e52.sdkstatcache -output-file-map /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-generated-files.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-own-target-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests-project-headers.hmap -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests-Swift.h -working-directory /Users/runner/work/daily-tasks-app/daily-tasks-app/ios -experimental-emit-module-separately -disable-cmo
 
 SwiftDriverJobDiscovery normal arm64 Compiling AppModelTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TaskStoreTests.swift (in target 'DailyTasksTests' from project 'DailyTasks')
 
 SwiftDriver\ Compilation DailyTasksTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -349,20 +349,20 @@ Ld /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/D
 
 ExtractAppIntentsMetadata (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DkGeJK/Metal.xctoolchain --module-name DailyTasksTests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.tests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-11-25 15:59:35.889 appintentsmetadataprocessor[12867:40150] Starting appintentsmetadataprocessor export
-2026-11-25 15:59:35.892 appintentsmetadataprocessor[12867:40150] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.w9yhzc/Metal.xctoolchain --module-name DailyTasksTests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.tests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/Objects-normal/arm64/DailyTasksTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 14:09:14.313 appintentsmetadataprocessor[12815:40541] Starting appintentsmetadataprocessor export
+2026-12-03 14:09:14.316 appintentsmetadataprocessor[12815:40541] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DkGeJK/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/DailyTasksTests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.w9yhzc/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Info.plist --temp-dir-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/ssu --bundle-id com.akiskounellis.dailytasks.tests --product-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest --extracted-metadata-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksTests.build/DailyTasksTests.DependencyMetadataFileList --archive-ssu-assets
-2026-11-25 15:59:35.934 appintentsnltrainingprocessor[12873:40180] Parsing options for appintentsnltrainingprocessor
-2026-11-25 15:59:35.934 appintentsnltrainingprocessor[12873:40180] No AppShortcuts found - Skipping.
+2026-12-03 14:09:14.361 appintentsnltrainingprocessor[12831:40579] Parsing options for appintentsnltrainingprocessor
+2026-12-03 14:09:14.362 appintentsnltrainingprocessor[12831:40579] No AppShortcuts found - Skipping.
 
 RegisterExecutionPolicyException /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasks.app/PlugIns/DailyTasksTests.xctest (in target 'DailyTasksTests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -386,20 +386,20 @@ Ld /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/D
 
 ExtractAppIntentsMetadata (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DkGeJK/Metal.xctoolchain --module-name DailyTasksUITests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.uitests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
-2026-11-25 15:59:36.399 appintentsmetadataprocessor[12877:40206] Starting appintentsmetadataprocessor export
-2026-11-25 15:59:36.403 appintentsmetadataprocessor[12877:40206] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+    /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.w9yhzc/Metal.xctoolchain --module-name DailyTasksUITests --sdk-root /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.2.sdk --xcode-version 17C529 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.akiskounellis.dailytasks.uitests --output /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --dependency-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests_dependency_info.dat --stringsdata-file /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftFileList --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/Objects-normal/arm64/DailyTasksUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 14:09:14.942 appintentsmetadataprocessor[12863:40667] Starting appintentsmetadataprocessor export
+2026-12-03 14:09:14.943 appintentsmetadataprocessor[12863:40667] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
 
 CopySwiftLibs /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
-    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.DkGeJK/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/DailyTasksUITests --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/PlugIns --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Extensions --platform iphonesimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.3.7003.10.w9yhzc/Metal.xctoolchain --toolchain /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_26.3.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 Ignoring --strip-bitcode because --sign was not passed
 
 AppIntentsSSUTraining (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/ssu --bundle-id com.akiskounellis.dailytasks.uitests --product-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest --extracted-metadata-path /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Intermediates.noindex/DailyTasks.build/Debug-iphonesimulator/DailyTasksUITests.build/DailyTasksUITests.DependencyMetadataFileList --archive-ssu-assets
-2026-11-25 15:59:36.436 appintentsnltrainingprocessor[12879:40209] Parsing options for appintentsnltrainingprocessor
-2026-11-25 15:59:36.437 appintentsnltrainingprocessor[12879:40209] No AppShortcuts found - Skipping.
+2026-12-03 14:09:14.962 appintentsnltrainingprocessor[12865:40674] Parsing options for appintentsnltrainingprocessor
+2026-12-03 14:09:14.963 appintentsnltrainingprocessor[12865:40674] No AppShortcuts found - Skipping.
 
 MkDir /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app (in target 'DailyTasksUITests' from project 'DailyTasks')
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
@@ -457,880 +457,977 @@ Touch /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Product
     cd /Users/runner/work/daily-tasks-app/daily-tasks-app/ios
     /usr/bin/touch -c /Users/runner/work/daily-tasks-app/daily-tasks-app/ios/build/Build/Products/Debug-iphonesimulator/DailyTasksUITests-Runner.app/PlugIns/DailyTasksUITests.xctest
 
-2026-11-25 15:59:45.911294+0000 DailyTasksUITests-Runner[13170:41051] [Default] Running tests...
+2026-12-03 14:09:26.927765+0000 DailyTasksUITests-Runner[13436:42288] [Default] Running tests...
     t =      nans Interface orientation changed to Portrait
-Test Suite 'All tests' started at 2026-11-25 15:59:54.740.
-Test Suite 'DailyTasksUITests.xctest' started at 2026-11-25 15:59:54.741.
-Test Suite 'ScreenshotUITests' started at 2026-11-25 15:59:54.741.
+Test Suite 'All tests' started at 2026-12-03 14:09:37.897.
+Test Suite 'DailyTasksUITests.xctest' started at 2026-12-03 14:09:37.899.
+Test Suite 'ScreenshotUITests' started at 2026-12-03 14:09:37.900.
 Test Case '-[DailyTasksUITests.ScreenshotUITests testAllDoneAndEmptyStates]' started.
-    t =     0.00s Start Test at 2026-11-25 15:59:54.742
-    t =     0.65s Set Up
-    t =     0.66s Open com.akiskounellis.dailytasks
-    t =     0.66s     Launch com.akiskounellis.dailytasks
-    t =     0.66s         Terminate com.akiskounellis.dailytasks:10163
-    t =    13.65s         Setting up automation session
-    t =    15.31s         Wait for com.akiskounellis.dailytasks to idle
-    t =    17.90s Tap "Complete task: Submit Q4 budget draft to Priya" Button
-    t =    17.90s     Wait for com.akiskounellis.dailytasks to idle
-    t =    17.91s     Find the "Complete task: Submit Q4 budget draft to Priya" Button
-    t =    18.08s     Check for interrupting elements affecting "Complete task: Submit Q4 budget draft to Priya" Button
-    t =    18.18s     Synthesize event
-    t =    18.64s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.96s Tap "Complete task: Renew car registration" Button
-    t =    19.96s     Wait for com.akiskounellis.dailytasks to idle
-    t =    20.06s     Find the "Complete task: Renew car registration" Button
-    t =    20.17s     Check for interrupting elements affecting "Complete task: Renew car registration" Button
-    t =    20.23s     Synthesize event
-    t =    20.53s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.84s Tap "Complete task: Review pull request #482" Button
-    t =    21.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.85s     Find the "Complete task: Review pull request #482" Button
-    t =    21.91s     Check for interrupting elements affecting "Complete task: Review pull request #482" Button
-    t =    21.96s     Synthesize event
-    t =    22.27s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.60s Waiting 8.0s for "All done for today" StaticText to exist
-    t =    24.66s     Checking `Expect predicate `existsNoRetry == 1` for object "All done for today" StaticText`
-    t =    24.66s         Checking existence of `"All done for today" StaticText`
-    t =    26.96s Added attachment named 'ios-50-all-done'
-    t =    26.96s Terminate com.akiskounellis.dailytasks:13623
-    t =    28.00s Open com.akiskounellis.dailytasks
-    t =    28.00s     Launch com.akiskounellis.dailytasks
-    t =    28.50s         Setting up automation session
-    t =    30.28s         Wait for com.akiskounellis.dailytasks to idle
-    t =    32.27s Waiting 8.0s for "No Tasks Yet" StaticText to exist
-    t =    33.32s     Checking `Expect predicate `existsNoRetry == 1` for object "No Tasks Yet" StaticText`
-    t =    33.32s         Checking existence of `"No Tasks Yet" StaticText`
-    t =    34.81s Added attachment named 'ios-51-empty'
-    t =    34.81s Terminate com.akiskounellis.dailytasks:14532
-    t =    35.87s Open com.akiskounellis.dailytasks
-    t =    35.88s     Launch com.akiskounellis.dailytasks
-    t =    36.75s         Setting up automation session
-    t =    38.04s         Wait for com.akiskounellis.dailytasks to idle
-    t =    39.91s Tap "Active" Button
-    t =    39.91s     Wait for com.akiskounellis.dailytasks to idle
-    t =    39.91s     Find the "Active" Button
-    t =    40.02s     Check for interrupting elements affecting "Active" Button
-    t =    40.08s     Synthesize event
-    t =    40.38s     Wait for com.akiskounellis.dailytasks to idle
-    t =    41.72s Waiting 8.0s for "All Caught Up" StaticText to exist
-    t =    42.74s     Checking `Expect predicate `existsNoRetry == 1` for object "All Caught Up" StaticText`
-    t =    42.74s         Checking existence of `"All Caught Up" StaticText`
-    t =    44.14s Added attachment named 'ios-52-all-caught-up'
-    t =    44.14s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testAllDoneAndEmptyStates]' passed (44.542 seconds).
+    t =     0.00s Start Test at 2026-12-03 14:09:37.901
+    t =     0.75s Set Up
+    t =     0.77s Open com.akiskounellis.dailytasks
+    t =     0.77s     Launch com.akiskounellis.dailytasks
+    t =     0.77s         Terminate com.akiskounellis.dailytasks:10672
+    t =    13.01s         Setting up automation session
+    t =    15.08s         Wait for com.akiskounellis.dailytasks to idle
+    t =    18.09s Tap "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    18.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.09s     Find the "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    18.32s     Check for interrupting elements affecting "Complete task: Submit Q4 budget draft to Priya" Button
+    t =    18.41s     Synthesize event
+    t =    18.87s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.19s Tap "Complete task: Renew car registration" Button
+    t =    20.19s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.22s     Find the "Complete task: Renew car registration" Button
+    t =    20.39s     Check for interrupting elements affecting "Complete task: Renew car registration" Button
+    t =    20.46s     Synthesize event
+    t =    20.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.07s Tap "Complete task: Review pull request #482" Button
+    t =    22.07s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.08s     Find the "Complete task: Review pull request #482" Button
+    t =    22.31s     Check for interrupting elements affecting "Complete task: Review pull request #482" Button
+    t =    22.46s     Synthesize event
+    t =    22.79s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.11s Waiting 8.0s for "All done for today" StaticText to exist
+    t =    25.18s     Checking `Expect predicate `existsNoRetry == 1` for object "All done for today" StaticText`
+    t =    25.19s         Checking existence of `"All done for today" StaticText`
+    t =    27.58s Added attachment named 'ios-50-all-done'
+    t =    27.58s Terminate com.akiskounellis.dailytasks:14224
+    t =    28.64s Open com.akiskounellis.dailytasks
+    t =    28.64s     Launch com.akiskounellis.dailytasks
+    t =    31.25s         Setting up automation session
+    t =    33.16s         Wait for com.akiskounellis.dailytasks to idle
+    t =    35.45s Waiting 8.0s for "No Tasks Yet" StaticText to exist
+    t =    36.47s     Checking `Expect predicate `existsNoRetry == 1` for object "No Tasks Yet" StaticText`
+    t =    36.47s         Checking existence of `"No Tasks Yet" StaticText`
+    t =    37.95s Added attachment named 'ios-51-empty'
+    t =    37.95s Terminate com.akiskounellis.dailytasks:14740
+    t =    39.01s Open com.akiskounellis.dailytasks
+    t =    39.01s     Launch com.akiskounellis.dailytasks
+    t =    39.65s         Setting up automation session
+    t =    41.56s         Wait for com.akiskounellis.dailytasks to idle
+    t =    43.62s Tap "Active" Button
+    t =    43.62s     Wait for com.akiskounellis.dailytasks to idle
+    t =    43.62s     Find the "Active" Button
+    t =    43.76s     Check for interrupting elements affecting "Active" Button
+    t =    43.80s     Synthesize event
+    t =    44.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    45.40s Waiting 8.0s for "All Caught Up" StaticText to exist
+    t =    46.46s     Checking `Expect predicate `existsNoRetry == 1` for object "All Caught Up" StaticText`
+    t =    46.46s         Checking existence of `"All Caught Up" StaticText`
+    t =    47.90s Added attachment named 'ios-52-all-caught-up'
+    t =    47.91s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testAllDoneAndEmptyStates]' passed (48.379 seconds).
 Test Case '-[DailyTasksUITests.ScreenshotUITests testDetailsEditAndDelete]' started.
-    t =     0.00s Start Test at 2026-11-25 16:00:39.285
-    t =     0.06s Set Up
-    t =     0.06s Open com.akiskounellis.dailytasks
-    t =     0.06s     Launch com.akiskounellis.dailytasks
-    t =     0.06s         Terminate com.akiskounellis.dailytasks:15060
-    t =     1.75s         Setting up automation session
-    t =     3.29s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.32s Tap "Renew car registration" StaticText
-    t =     5.32s     Wait for com.akiskounellis.dailytasks to idle
-    t =     5.33s     Find the "Renew car registration" StaticText
-    t =     5.46s     Check for interrupting elements affecting "Renew car registration" StaticText
-    t =     5.52s     Synthesize event
-    t =     5.83s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.03s Waiting 8.0s for "Task Details" NavigationBar to exist
-    t =     7.08s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
-    t =     7.09s         Checking existence of `"Task Details" NavigationBar`
-    t =     8.53s Added attachment named 'ios-30-details'
-    t =     8.53s Tap "Edit Task" Button
-    t =     8.53s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.54s     Find the "Edit Task" Button
-    t =     8.58s     Check for interrupting elements affecting "Edit Task" Button
-    t =     8.63s     Synthesize event
-    t =     8.94s     Wait for com.akiskounellis.dailytasks to idle
-    t =    10.09s Waiting 8.0s for "Title" TextField to exist
-    t =    11.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =    11.13s         Checking existence of `"Title" TextField`
-    t =    12.85s Added attachment named 'ios-31-edit'
-    t =    12.86s Tap "Cancel" Button
-    t =    12.86s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.86s     Find the "Cancel" Button
-    t =    13.00s     Check for interrupting elements affecting "Cancel" Button
-    t =    13.11s     Synthesize event
-    t =    13.40s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.24s Tap "Delete Task" Button
-    t =    14.24s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.25s     Find the "Delete Task" Button
-    t =    14.29s     Check for interrupting elements affecting "Delete Task" Button
-    t =    14.34s     Synthesize event
-    t =    14.66s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.39s Waiting 8.0s for "Delete Task?" Alert to exist
-    t =    16.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
-    t =    16.40s         Checking existence of `"Delete Task?" Alert`
-    t =    17.46s Added attachment named 'ios-32-delete-confirmation'
-    t =    17.46s Tap "Delete" Button
-    t =    17.46s     Wait for com.akiskounellis.dailytasks to idle
-    t =    17.46s     Find the "Delete" Button
-    t =    17.54s     Check for interrupting elements affecting "Delete" Button
-    t =    17.63s     Synthesize event
-    t =    17.92s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.37s Waiting 8.0s for "Undo" Button to exist
-    t =    20.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    20.43s         Checking existence of `"Undo" Button`
-    t =    21.37s Added attachment named 'ios-33-deleted-undo-toast'
-    t =    21.37s Terminate com.akiskounellis.dailytasks:15627
-    t =    22.40s Open com.akiskounellis.dailytasks
-    t =    22.40s     Launch com.akiskounellis.dailytasks
-    t =    23.32s         Setting up automation session
-    t =    25.66s         Wait for com.akiskounellis.dailytasks to idle
-    t =    27.87s Tap "Renew car registration" StaticText
-    t =    27.87s     Wait for com.akiskounellis.dailytasks to idle
-    t =    27.87s     Find the "Renew car registration" StaticText
-    t =    28.08s     Check for interrupting elements affecting "Renew car registration" StaticText
-    t =    28.17s     Synthesize event
-    t =    28.47s     Wait for com.akiskounellis.dailytasks to idle
-    t =    29.48s Waiting 8.0s for "Task Details" NavigationBar to exist
-    t =    30.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
-    t =    30.50s         Checking existence of `"Task Details" NavigationBar`
-    t =    32.11s Added attachment named 'ios-34-details-dark'
-    t =    32.11s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testDetailsEditAndDelete]' passed (32.400 seconds).
-Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' started.
-    t =     0.00s Start Test at 2026-11-25 16:01:11.686
-    t =     0.04s Set Up
-    t =     0.05s Open com.akiskounellis.dailytasks
-    t =     0.05s     Launch com.akiskounellis.dailytasks
-    t =     0.05s         Terminate com.akiskounellis.dailytasks:16346
-    t =     1.72s         Setting up automation session
-    t =     3.68s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.96s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
-    t =     7.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
-    t =     7.00s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
-    t =     8.49s Added attachment named 'ios-60-load-error'
-    t =     8.49s Terminate com.akiskounellis.dailytasks:16998
-    t =     9.50s Open com.akiskounellis.dailytasks
-    t =     9.50s     Launch com.akiskounellis.dailytasks
-    t =    10.48s         Setting up automation session
-    t =    11.99s         Wait for com.akiskounellis.dailytasks to idle
-    t =    14.02s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
-    t =    15.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
-    t =    15.02s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
-    t =    16.48s Added attachment named 'ios-61-load-error-dark'
-    t =    16.48s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' passed (16.707 seconds).
-Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' started.
-    t =     0.00s Start Test at 2026-11-25 16:01:28.393
-    t =     0.03s Set Up
-    t =     0.03s Open com.akiskounellis.dailytasks
-    t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:17104
-    t =     1.87s         Setting up automation session
-    t =     3.64s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.81s Waiting 8.0s for "Renew car registration" StaticText to exist
-    t =     6.86s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
-    t =     6.86s         Checking existence of `"Renew car registration" StaticText`
-    t =     6.96s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =     6.96s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.97s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =     7.01s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =     7.09s     Synthesize event
-    t =     7.53s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.67s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =     9.67s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.69s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =     9.80s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =     9.90s     Synthesize event
-    t =    10.36s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.53s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    12.53s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.54s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    12.59s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    12.66s     Synthesize event
-    t =    13.10s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.24s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    15.24s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.63s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    15.70s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    15.76s     Synthesize event
-    t =    16.20s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.31s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    18.31s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.83s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    18.87s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    18.91s     Synthesize event
-    t =    19.35s     Wait for com.akiskounellis.dailytasks to idle
-    t =    20.60s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    20.61s     Wait for com.akiskounellis.dailytasks to idle
-    t =    20.62s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    20.70s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    20.73s     Synthesize event
-    t =    21.17s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.80s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    21.80s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.81s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    21.84s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    21.88s     Synthesize event
-    t =    22.30s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.08s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    23.08s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.09s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    23.13s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    23.18s     Synthesize event
-    t =    23.61s     Wait for com.akiskounellis.dailytasks to idle
-    t =    24.35s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    24.35s     Wait for com.akiskounellis.dailytasks to idle
-    t =    24.35s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    24.38s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    24.42s     Synthesize event
-    t =    24.85s     Wait for com.akiskounellis.dailytasks to idle
-    t =    25.59s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    25.59s     Wait for com.akiskounellis.dailytasks to idle
-    t =    25.59s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    25.62s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    25.66s     Synthesize event
-    t =    26.08s     Wait for com.akiskounellis.dailytasks to idle
-    t =    26.83s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    26.83s     Wait for com.akiskounellis.dailytasks to idle
-    t =    26.84s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    26.87s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    26.90s     Synthesize event
-    t =    27.34s     Wait for com.akiskounellis.dailytasks to idle
-    t =    28.10s Swipe up Target Application 'com.akiskounellis.dailytasks'
-    t =    28.10s     Wait for com.akiskounellis.dailytasks to idle
-    t =    28.10s     Find the Target Application 'com.akiskounellis.dailytasks'
-    t =    28.13s     Check for interrupting elements affecting "Daily Tasks" Application
-    t =    28.16s     Synthesize event
-    t =    28.58s     Wait for com.akiskounellis.dailytasks to idle
-    t =    29.35s Waiting 8.0s for Cell (First Match) to exist
-    t =    30.36s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
-    t =    30.36s         Checking existence of `Cell (First Match)`
-    t =    30.44s Find the Cell (First Match)
-    t =    30.58s Find the Cell at {{20.0, 328.7}, {400.0, 464.0}}
-    t =    30.69s Find the "New Task" Button
-    t =    32.16s Added attachment named 'ios-14-today-xxxl-end'
-    t =    32.16s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' passed (32.486 seconds).
-Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' started.
-    t =     0.00s Start Test at 2026-11-25 16:02:00.880
-    t =     0.03s Set Up
-    t =     0.03s Open com.akiskounellis.dailytasks
-    t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:17629
-    t =     2.08s         Setting up automation session
-    t =     3.55s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.54s Waiting 8.0s for Cell (First Match) to exist
-    t =     6.60s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
-    t =     6.61s         Checking existence of `Cell (First Match)`
-    t =     6.93s Swipe left Cell (First Match)
-    t =     6.93s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.94s     Find the Cell (First Match)
-    t =     7.11s     Check for interrupting elements affecting Cell
-    t =     7.19s     Synthesize event
-    t =     7.67s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.29s Waiting 8.0s for "Delete" Button to exist
-    t =     9.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
-    t =     9.34s         Checking existence of `"Delete" Button`
-    t =    10.61s Added attachment named 'ios-40-swipe-revealed'
-    t =    10.61s Tap "Delete" Button
-    t =    10.61s     Wait for com.akiskounellis.dailytasks to idle
-    t =    10.62s     Find the "Delete" Button
-    t =    10.84s     Check for interrupting elements affecting "Delete" Button
-    t =    10.97s     Synthesize event
-    t =    11.31s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.66s Waiting 8.0s for "Undo" Button to exist
-    t =    12.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    12.69s         Checking existence of `"Undo" Button`
-    t =    13.55s Added attachment named 'ios-41-swipe-deleted-undo'
-    t =    13.55s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' passed (13.789 seconds).
-Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' started.
-    t =     0.00s Start Test at 2026-11-25 16:02:14.669
+    t =     0.00s Start Test at 2026-12-03 14:10:26.281
     t =     0.07s Set Up
     t =     0.07s Open com.akiskounellis.dailytasks
     t =     0.07s     Launch com.akiskounellis.dailytasks
-    t =     0.07s         Terminate com.akiskounellis.dailytasks:18806
-    t =     1.77s         Setting up automation session
-    t =     3.88s         Wait for com.akiskounellis.dailytasks to idle
-    t =     6.08s Tap "New Task" Button
-    t =     6.08s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.09s     Find the "New Task" Button
-    t =     6.20s     Check for interrupting elements affecting "New Task" Button
-    t =     6.29s     Synthesize event
-    t =     6.60s     Wait for com.akiskounellis.dailytasks to idle
-    t =     7.03s Waiting 8.0s for "Title" TextField to exist
-    t =     8.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =     8.05s         Checking existence of `"Title" TextField`
-    t =    10.84s Added attachment named 'ios-20-new-task'
-    t =    10.84s Tap "Add" Button
-    t =    10.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =    10.84s     Find the "Add" Button
-    t =    10.99s     Check for interrupting elements affecting "Add" Button
-    t =    11.09s     Synthesize event
-    t =    11.41s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.26s Waiting 8.0s for "Enter a title for this task" StaticText to exist
-    t =    13.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Enter a title for this task" StaticText`
-    t =    13.29s         Checking existence of `"Enter a title for this task" StaticText`
-    t =    14.84s Added attachment named 'ios-21-new-task-validation'
-    t =    14.84s Tap "Title" TextField
-    t =    14.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.85s     Find the "Title" TextField
-    t =    15.00s     Check for interrupting elements affecting "Title" TextField
-    t =    15.16s     Synthesize event
-    t =    15.46s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.46s Type 'Plan the quarterly...' into "Title" TextField
-    t =    15.46s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.50s     Find the "Title" TextField
-    t =    15.95s     Check for interrupting elements affecting "Title" TextField
-    t =    16.23s     Synthesize event
-    t =    17.74s     Wait for com.akiskounellis.dailytasks to idle
-    t =    17.75s Waiting 8.0s for "78 of 80 characters" StaticText to exist
-    t =    18.77s     Checking `Expect predicate `existsNoRetry == 1` for object "78 of 80 characters" StaticText`
-    t =    18.77s         Checking existence of `"78 of 80 characters" StaticText`
-    t =    20.45s Added attachment named 'ios-22-new-task-counter'
-    t =    20.45s Terminate com.akiskounellis.dailytasks:19730
-    t =    21.46s Open com.akiskounellis.dailytasks
-    t =    21.46s     Launch com.akiskounellis.dailytasks
-    t =    22.26s         Setting up automation session
-    t =    23.90s         Wait for com.akiskounellis.dailytasks to idle
-    t =    26.24s Tap "New Task" Button
-    t =    26.24s     Wait for com.akiskounellis.dailytasks to idle
-    t =    26.24s     Find the "New Task" Button
-    t =    26.56s     Check for interrupting elements affecting "New Task" Button
-    t =    26.69s     Synthesize event
-    t =    27.00s     Wait for com.akiskounellis.dailytasks to idle
-    t =    27.32s Waiting 8.0s for "Pick a Date" Button to exist
-    t =    28.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick a Date" Button`
-    t =    28.33s         Checking existence of `"Pick a Date" Button`
-    t =    29.02s Tap "Pick a Date" Button
-    t =    29.02s     Wait for com.akiskounellis.dailytasks to idle
-    t =    29.02s     Find the "Pick a Date" Button
-    t =    29.27s     Check for interrupting elements affecting "Pick a Date" Button
-    t =    29.41s     Synthesize event
-    t =    29.74s     Wait for com.akiskounellis.dailytasks to idle
-    t =    29.86s Waiting 8.0s for DatePicker (First Match) to exist
-    t =    30.90s     Checking `Expect predicate `existsNoRetry == 1` for object DatePicker (First Match)`
-    t =    30.90s         Checking existence of `DatePicker (First Match)`
-    t =    33.21s Added attachment named 'ios-23-new-task-date-picker'
-    t =    33.21s Terminate com.akiskounellis.dailytasks:20437
-    t =    34.22s Open com.akiskounellis.dailytasks
-    t =    34.22s     Launch com.akiskounellis.dailytasks
-    t =    35.32s         Setting up automation session
-    t =    37.33s         Wait for com.akiskounellis.dailytasks to idle
-    t =    39.34s Tap "New Task" Button
-    t =    39.34s     Wait for com.akiskounellis.dailytasks to idle
-    t =    39.35s     Find the "New Task" Button
-    t =    39.47s     Check for interrupting elements affecting "New Task" Button
-    t =    39.58s     Synthesize event
-    t =    39.90s     Wait for com.akiskounellis.dailytasks to idle
-    t =    40.22s Waiting 8.0s for "Title" TextField to exist
-    t =    41.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =    41.27s         Checking existence of `"Title" TextField`
-    t =    43.48s Added attachment named 'ios-24-new-task-dark'
-    t =    43.49s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' passed (43.816 seconds).
+    t =     0.07s         Terminate com.akiskounellis.dailytasks:15184
+    t =     2.32s         Setting up automation session
+    t =     4.12s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.37s Tap "Renew car registration" StaticText
+    t =     6.37s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.37s     Find the "Renew car registration" StaticText
+    t =     6.64s     Check for interrupting elements affecting "Renew car registration" StaticText
+    t =     6.71s     Synthesize event
+    t =     7.04s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.36s Waiting 8.0s for "Task Details" NavigationBar to exist
+    t =     8.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =     8.43s         Checking existence of `"Task Details" NavigationBar`
+    t =     9.91s Added attachment named 'ios-30-details'
+    t =     9.91s Tap "Edit Task" Button
+    t =     9.91s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.91s     Find the "Edit Task" Button
+    t =     9.98s     Check for interrupting elements affecting "Edit Task" Button
+    t =    10.04s     Synthesize event
+    t =    10.35s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.69s Waiting 8.0s for "Title" TextField to exist
+    t =    12.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    12.71s         Checking existence of `"Title" TextField`
+    t =    14.63s Added attachment named 'ios-31-edit'
+    t =    14.63s Tap "Cancel" Button
+    t =    14.63s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.64s     Find the "Cancel" Button
+    t =    15.23s     Check for interrupting elements affecting "Cancel" Button
+    t =    15.52s     Synthesize event
+    t =    15.90s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.73s Tap "Delete Task" Button
+    t =    16.73s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.74s     Find the "Delete Task" Button
+    t =    16.82s     Check for interrupting elements affecting "Delete Task" Button
+    t =    16.96s     Synthesize event
+    t =    17.32s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.06s Waiting 8.0s for "Delete Task?" Alert to exist
+    t =    19.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
+    t =    19.12s         Checking existence of `"Delete Task?" Alert`
+    t =    20.54s Added attachment named 'ios-32-delete-confirmation'
+    t =    20.54s Tap "Delete" Button
+    t =    20.54s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.55s     Find the "Delete" Button
+    t =    20.70s     Check for interrupting elements affecting "Delete" Button
+    t =    20.91s     Synthesize event
+    t =    21.40s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.97s Waiting 8.0s for "Undo" Button to exist
+    t =    24.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    24.03s         Checking existence of `"Undo" Button`
+    t =    25.09s Added attachment named 'ios-33-deleted-undo-toast'
+    t =    25.09s Terminate com.akiskounellis.dailytasks:15444
+    t =    27.14s Open com.akiskounellis.dailytasks
+    t =    27.14s     Launch com.akiskounellis.dailytasks
+    t =    29.24s         Setting up automation session
+    t =    31.94s         Wait for com.akiskounellis.dailytasks to idle
+    t =    34.26s Tap "Renew car registration" StaticText
+    t =    34.26s     Wait for com.akiskounellis.dailytasks to idle
+    t =    34.27s     Find the "Renew car registration" StaticText
+    t =    36.31s     Check for interrupting elements affecting "Renew car registration" StaticText
+    t =    36.75s     Synthesize event
+    t =    37.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    37.32s Waiting 8.0s for "Task Details" NavigationBar to exist
+    t =    38.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    38.38s         Checking existence of `"Task Details" NavigationBar`
+    t =    40.05s Added attachment named 'ios-34-details-dark'
+    t =    40.05s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testDetailsEditAndDelete]' passed (40.338 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' started.
+    t =     0.00s Start Test at 2026-12-03 14:11:06.620
+    t =     0.09s Set Up
+    t =     0.09s Open com.akiskounellis.dailytasks
+    t =     0.09s     Launch com.akiskounellis.dailytasks
+    t =     0.09s         Terminate com.akiskounellis.dailytasks:16162
+    t =     2.31s         Setting up automation session
+    t =     3.51s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.64s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =     6.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =     6.70s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =     8.27s Added attachment named 'ios-60-load-error'
+    t =     8.27s Terminate com.akiskounellis.dailytasks:16645
+    t =     9.29s Open com.akiskounellis.dailytasks
+    t =     9.30s     Launch com.akiskounellis.dailytasks
+    t =     9.89s         Setting up automation session
+    t =    11.99s         Wait for com.akiskounellis.dailytasks to idle
+    t =    14.40s Waiting 8.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =    15.44s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =    15.44s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =    17.32s Added attachment named 'ios-61-load-error-dark'
+    t =    17.32s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testErrorState]' passed (17.617 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' started.
+    t =     0.00s Start Test at 2026-12-03 14:11:24.238
+    t =     0.11s Set Up
+    t =     0.12s Open com.akiskounellis.dailytasks
+    t =     0.12s     Launch com.akiskounellis.dailytasks
+    t =     0.12s         Terminate com.akiskounellis.dailytasks:17084
+    t =     2.24s         Setting up automation session
+    t =     4.64s         Wait for com.akiskounellis.dailytasks to idle
+    t =     7.24s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =     8.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =     8.29s         Checking existence of `"Renew car registration" StaticText`
+    t =     8.53s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =     8.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.58s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =     8.65s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =     8.75s     Synthesize event
+    t =     9.23s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.36s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    11.36s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.38s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    11.54s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    11.63s     Synthesize event
+    t =    12.15s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.37s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    14.38s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.49s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    14.82s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    15.25s     Synthesize event
+    t =    15.71s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.18s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    18.18s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.20s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    18.30s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    18.46s     Synthesize event
+    t =    18.98s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.74s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    21.74s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.75s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    21.82s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    21.95s     Synthesize event
+    t =    22.40s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.58s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    23.58s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.72s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    23.82s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    23.88s     Synthesize event
+    t =    24.35s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.83s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    24.83s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.87s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    24.97s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    25.08s     Synthesize event
+    t =    25.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    26.27s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    26.27s     Wait for com.akiskounellis.dailytasks to idle
+    t =    26.28s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    26.37s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    26.51s     Synthesize event
+    t =    26.95s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.85s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    27.85s     Wait for com.akiskounellis.dailytasks to idle
+    t =    27.85s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    27.97s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    28.08s     Synthesize event
+    t =    28.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.44s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    29.44s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.45s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    29.54s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    29.62s     Synthesize event
+    t =    30.06s     Wait for com.akiskounellis.dailytasks to idle
+    t =    30.76s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    30.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    30.77s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    30.84s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    30.92s     Synthesize event
+    t =    31.45s     Wait for com.akiskounellis.dailytasks to idle
+    t =    32.41s Swipe up Target Application 'com.akiskounellis.dailytasks'
+    t =    32.41s     Wait for com.akiskounellis.dailytasks to idle
+    t =    32.42s     Find the Target Application 'com.akiskounellis.dailytasks'
+    t =    32.54s     Check for interrupting elements affecting "Daily Tasks" Application
+    t =    32.60s     Synthesize event
+    t =    33.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    33.54s Waiting 8.0s for Cell (First Match) to exist
+    t =    34.59s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    34.60s         Checking existence of `Cell (First Match)`
+    t =    34.82s Find the Cell (First Match)
+    t =    35.03s Find the Cell at {{20.0, 328.7}, {400.0, 464.0}}
+    t =    35.19s Find the "New Task" Button
+    t =    36.85s Added attachment named 'ios-14-today-xxxl-end'
+    t =    36.86s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testLargestTextEndOfList]' passed (37.413 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' started.
+    t =     0.00s Start Test at 2026-12-03 14:12:01.660
+    t =     0.11s Set Up
+    t =     0.12s Open com.akiskounellis.dailytasks
+    t =     0.12s     Launch com.akiskounellis.dailytasks
+    t =     0.12s         Terminate com.akiskounellis.dailytasks:17358
+    t =     3.17s         Setting up automation session
+    t =     5.31s         Wait for com.akiskounellis.dailytasks to idle
+    t =     7.78s Waiting 8.0s for Cell (First Match) to exist
+    t =     8.83s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =     8.83s         Checking existence of `Cell (First Match)`
+    t =     9.82s Swipe left Cell (First Match)
+    t =     9.82s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.86s     Find the Cell (First Match)
+    t =    10.36s     Check for interrupting elements affecting Cell
+    t =    10.48s     Synthesize event
+    t =    11.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.71s Waiting 8.0s for "Delete" Button to exist
+    t =    12.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    12.76s         Checking existence of `"Delete" Button`
+    t =    14.01s Added attachment named 'ios-40-swipe-revealed'
+    t =    14.02s Tap "Delete" Button
+    t =    14.02s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.02s     Find the "Delete" Button
+    t =    14.11s     Check for interrupting elements affecting "Delete" Button
+    t =    14.20s     Synthesize event
+    t =    14.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.91s Waiting 8.0s for "Undo" Button to exist
+    t =    15.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    15.94s         Checking existence of `"Undo" Button`
+    t =    16.85s Added attachment named 'ios-41-swipe-deleted-undo'
+    t =    16.85s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testSwipeToDelete]' passed (17.110 seconds).
+Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' started.
+    t =     0.00s Start Test at 2026-12-03 14:12:18.769
+    t =     0.05s Set Up
+    t =     0.05s Open com.akiskounellis.dailytasks
+    t =     0.05s     Launch com.akiskounellis.dailytasks
+    t =     0.05s         Terminate com.akiskounellis.dailytasks:18730
+    t =     2.26s         Setting up automation session
+    t =     4.53s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.88s Tap "New Task" Button
+    t =     6.88s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.88s     Find the "New Task" Button
+    t =     6.98s     Check for interrupting elements affecting "New Task" Button
+    t =     7.06s     Synthesize event
+    t =     7.36s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.93s Waiting 8.0s for "Title" TextField to exist
+    t =     8.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.98s         Checking existence of `"Title" TextField`
+    t =    11.59s Added attachment named 'ios-20-new-task'
+    t =    11.59s Tap "Add" Button
+    t =    11.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.59s     Find the "Add" Button
+    t =    11.83s     Check for interrupting elements affecting "Add" Button
+    t =    11.98s     Synthesize event
+    t =    12.33s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.17s Waiting 8.0s for "Enter a title for this task" StaticText to exist
+    t =    14.19s     Checking `Expect predicate `existsNoRetry == 1` for object "Enter a title for this task" StaticText`
+    t =    14.19s         Checking existence of `"Enter a title for this task" StaticText`
+    t =    16.00s Added attachment named 'ios-21-new-task-validation'
+    t =    16.00s Tap "Title" TextField
+    t =    16.00s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.01s     Find the "Title" TextField
+    t =    16.26s     Check for interrupting elements affecting "Title" TextField
+    t =    16.47s     Synthesize event
+    t =    16.85s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.10s Type 'Plan the quarterly...' into "Title" TextField
+    t =    17.10s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.50s     Find the "Title" TextField
+    t =    17.79s     Check for interrupting elements affecting "Title" TextField
+    t =    17.96s     Synthesize event
+    t =    19.49s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.55s Waiting 8.0s for "78 of 80 characters" StaticText to exist
+    t =    20.56s     Checking `Expect predicate `existsNoRetry == 1` for object "78 of 80 characters" StaticText`
+    t =    20.56s         Checking existence of `"78 of 80 characters" StaticText`
+    t =    22.38s Added attachment named 'ios-22-new-task-counter'
+    t =    22.39s Terminate com.akiskounellis.dailytasks:18857
+    t =    23.40s Open com.akiskounellis.dailytasks
+    t =    23.40s     Launch com.akiskounellis.dailytasks
+    t =    24.15s         Setting up automation session
+    t =    26.26s         Wait for com.akiskounellis.dailytasks to idle
+    t =    28.55s Tap "New Task" Button
+    t =    28.55s     Wait for com.akiskounellis.dailytasks to idle
+    t =    28.55s     Find the "New Task" Button
+    t =    28.66s     Check for interrupting elements affecting "New Task" Button
+    t =    28.75s     Synthesize event
+    t =    29.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    29.27s Waiting 8.0s for "Pick a Date" Button to exist
+    t =    30.35s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick a Date" Button`
+    t =    30.35s         Checking existence of `"Pick a Date" Button`
+    t =    31.04s Tap "Pick a Date" Button
+    t =    31.05s     Wait for com.akiskounellis.dailytasks to idle
+    t =    31.05s     Find the "Pick a Date" Button
+    t =    31.22s     Check for interrupting elements affecting "Pick a Date" Button
+    t =    31.37s     Synthesize event
+    t =    31.81s     Wait for com.akiskounellis.dailytasks to idle
+    t =    31.95s Waiting 8.0s for DatePicker (First Match) to exist
+    t =    32.99s     Checking `Expect predicate `existsNoRetry == 1` for object DatePicker (First Match)`
+    t =    32.99s         Checking existence of `DatePicker (First Match)`
+    t =    34.97s Added attachment named 'ios-23-new-task-date-picker'
+    t =    34.97s Terminate com.akiskounellis.dailytasks:19514
+    t =    36.00s Open com.akiskounellis.dailytasks
+    t =    36.00s     Launch com.akiskounellis.dailytasks
+    t =    36.65s         Setting up automation session
+    t =    38.41s         Wait for com.akiskounellis.dailytasks to idle
+    t =    40.39s Tap "New Task" Button
+    t =    40.39s     Wait for com.akiskounellis.dailytasks to idle
+    t =    40.39s     Find the "New Task" Button
+    t =    40.45s     Check for interrupting elements affecting "New Task" Button
+    t =    40.58s     Synthesize event
+    t =    40.90s     Wait for com.akiskounellis.dailytasks to idle
+    t =    41.12s Waiting 8.0s for "Title" TextField to exist
+    t =    42.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    42.12s         Checking existence of `"Title" TextField`
+    t =    44.28s Added attachment named 'ios-24-new-task-dark'
+    t =    44.29s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testTaskForm]' passed (44.592 seconds).
 Test Case '-[DailyTasksUITests.ScreenshotUITests testToday]' started.
-    t =     0.00s Start Test at 2026-11-25 16:02:58.487
-    t =     0.08s Set Up
-    t =     0.08s Open com.akiskounellis.dailytasks
-    t =     0.08s     Launch com.akiskounellis.dailytasks
-    t =     0.08s         Terminate com.akiskounellis.dailytasks:20819
-    t =     2.04s         Setting up automation session
-    t =     3.34s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.47s Waiting 8.0s for "Renew car registration" StaticText to exist
-    t =     6.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
-    t =     6.52s         Checking existence of `"Renew car registration" StaticText`
-    t =     8.03s Added attachment named 'ios-10-today'
-    t =     8.03s Tap "Completed" Button
-    t =     8.03s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.04s     Find the "Completed" Button
-    t =     8.11s     Check for interrupting elements affecting "Completed" Button
-    t =     8.22s     Synthesize event
-    t =     8.55s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.08s Added attachment named 'ios-11-today-completed-filter'
-    t =    11.08s Terminate com.akiskounellis.dailytasks:21098
-    t =    12.13s Open com.akiskounellis.dailytasks
-    t =    12.13s     Launch com.akiskounellis.dailytasks
-    t =    12.95s         Setting up automation session
-    t =    14.29s         Wait for com.akiskounellis.dailytasks to idle
-    t =    16.30s Waiting 8.0s for "Renew car registration" StaticText to exist
-    t =    17.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
-    t =    17.33s         Checking existence of `"Renew car registration" StaticText`
-    t =    19.01s Added attachment named 'ios-12-today-dark'
-    t =    19.01s Terminate com.akiskounellis.dailytasks:21690
-    t =    20.03s Open com.akiskounellis.dailytasks
-    t =    20.04s     Launch com.akiskounellis.dailytasks
-    t =    20.65s         Setting up automation session
-    t =    22.56s         Wait for com.akiskounellis.dailytasks to idle
-    t =    24.69s Waiting 8.0s for "Renew car registration" StaticText to exist
-    t =    25.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
-    t =    25.73s         Checking existence of `"Renew car registration" StaticText`
-    t =    27.23s Added attachment named 'ios-13-today-largetext'
-    t =    27.23s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testToday]' passed (27.483 seconds).
+    t =     0.00s Start Test at 2026-12-03 14:13:03.363
+    t =     0.04s Set Up
+    t =     0.05s Open com.akiskounellis.dailytasks
+    t =     0.05s     Launch com.akiskounellis.dailytasks
+    t =     0.05s         Terminate com.akiskounellis.dailytasks:20423
+    t =     1.53s         Setting up automation session
+    t =     3.44s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.54s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =     6.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =     6.57s         Checking existence of `"Renew car registration" StaticText`
+    t =     8.15s Added attachment named 'ios-10-today'
+    t =     8.15s Tap "Completed" Button
+    t =     8.15s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.16s     Find the "Completed" Button
+    t =     8.25s     Check for interrupting elements affecting "Completed" Button
+    t =     8.32s     Synthesize event
+    t =     8.74s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.26s Added attachment named 'ios-11-today-completed-filter'
+    t =    11.26s Terminate com.akiskounellis.dailytasks:20826
+    t =    12.31s Open com.akiskounellis.dailytasks
+    t =    12.31s     Launch com.akiskounellis.dailytasks
+    t =    13.25s         Setting up automation session
+    t =    15.41s         Wait for com.akiskounellis.dailytasks to idle
+    t =    17.67s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =    18.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =    18.71s         Checking existence of `"Renew car registration" StaticText`
+    t =    20.31s Added attachment named 'ios-12-today-dark'
+    t =    20.32s Terminate com.akiskounellis.dailytasks:21507
+    t =    21.34s Open com.akiskounellis.dailytasks
+    t =    21.34s     Launch com.akiskounellis.dailytasks
+    t =    22.46s         Setting up automation session
+    t =    23.40s         Wait for com.akiskounellis.dailytasks to idle
+    t =    25.54s Waiting 8.0s for "Renew car registration" StaticText to exist
+    t =    26.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew car registration" StaticText`
+    t =    26.57s         Checking existence of `"Renew car registration" StaticText`
+    t =    28.06s Added attachment named 'ios-13-today-largetext'
+    t =    28.06s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testToday]' passed (28.318 seconds).
 Test Case '-[DailyTasksUITests.ScreenshotUITests testWelcome]' started.
-    t =     0.00s Start Test at 2026-11-25 16:03:25.969
+    t =     0.00s Start Test at 2026-12-03 14:13:31.680
     t =     0.03s Set Up
     t =     0.03s Open com.akiskounellis.dailytasks
     t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:21778
-    t =    19.78s         Setting up automation session
-    t =    21.55s         Wait for com.akiskounellis.dailytasks to idle
-    t =    23.07s Waiting 8.0s for "Get Started" Button to exist
-    t =    24.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
-    t =    24.11s         Checking existence of `"Get Started" Button`
-    t =    26.38s Added attachment named 'ios-01-welcome'
-    t =    26.38s Terminate com.akiskounellis.dailytasks:22466
-    t =    27.42s Open com.akiskounellis.dailytasks
-    t =    27.42s     Launch com.akiskounellis.dailytasks
-    t =    28.25s         Setting up automation session
-    t =    44.36s         Wait for com.akiskounellis.dailytasks to idle
-    t =    46.06s Waiting 8.0s for "Get Started" Button to exist
-    t =    47.09s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
-    t =    47.10s         Checking existence of `"Get Started" Button`
-    t =    49.35s Added attachment named 'ios-02-welcome-dark'
-    t =    49.35s Terminate com.akiskounellis.dailytasks:23962
-    t =    50.42s Open com.akiskounellis.dailytasks
-    t =    50.42s     Launch com.akiskounellis.dailytasks
-    t =    51.38s         Setting up automation session
-    t =    53.01s         Wait for com.akiskounellis.dailytasks to idle
-    t =    54.44s Waiting 8.0s for "Get Started" Button to exist
-    t =    55.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
-    t =    55.45s         Checking existence of `"Get Started" Button`
-    t =    57.68s Added attachment named 'ios-03-welcome-largetext'
-    t =    57.68s Tear Down
-Test Case '-[DailyTasksUITests.ScreenshotUITests testWelcome]' passed (57.987 seconds).
-Test Suite 'ScreenshotUITests' passed at 2026-11-25 16:04:23.961.
-	 Executed 8 tests, with 0 failures (0 unexpected) in 269.211 (269.220) seconds
-Test Suite 'TaskFlowUITests' started at 2026-11-25 16:04:23.962.
+    t =     0.03s         Terminate com.akiskounellis.dailytasks:21834
+    t =     2.03s         Setting up automation session
+    t =     3.41s         Wait for com.akiskounellis.dailytasks to idle
+    t =     4.99s Waiting 8.0s for "Get Started" Button to exist
+    t =     6.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =     6.06s         Checking existence of `"Get Started" Button`
+    t =     8.27s Added attachment named 'ios-01-welcome'
+    t =     8.27s Terminate com.akiskounellis.dailytasks:22154
+    t =     9.32s Open com.akiskounellis.dailytasks
+    t =     9.32s     Launch com.akiskounellis.dailytasks
+    t =     9.98s         Setting up automation session
+    t =    11.52s         Wait for com.akiskounellis.dailytasks to idle
+    t =    13.00s Waiting 8.0s for "Get Started" Button to exist
+    t =    14.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =    14.02s         Checking existence of `"Get Started" Button`
+    t =    16.26s Added attachment named 'ios-02-welcome-dark'
+    t =    16.26s Terminate com.akiskounellis.dailytasks:22196
+    t =    17.33s Open com.akiskounellis.dailytasks
+    t =    17.33s     Launch com.akiskounellis.dailytasks
+    t =    18.27s         Setting up automation session
+    t =    20.05s         Wait for com.akiskounellis.dailytasks to idle
+    t =    21.60s Waiting 8.0s for "Get Started" Button to exist
+    t =    22.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Get Started" Button`
+    t =    22.65s         Checking existence of `"Get Started" Button`
+    t =    24.86s Added attachment named 'ios-03-welcome-largetext'
+    t =    24.86s Tear Down
+Test Case '-[DailyTasksUITests.ScreenshotUITests testWelcome]' passed (25.149 seconds).
+Test Suite 'ScreenshotUITests' passed at 2026-12-03 14:13:56.833.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 258.915 (258.933) seconds
+Test Suite 'TaskFlowUITests' started at 2026-12-03 14:13:56.834.
 Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteAndUndo]' started.
-    t =     0.00s Start Test at 2026-11-25 16:04:23.963
-    t =     0.05s Set Up
-    t =     0.06s Open com.akiskounellis.dailytasks
-    t =     0.06s     Launch com.akiskounellis.dailytasks
-    t =     0.06s         Terminate com.akiskounellis.dailytasks:25168
-    t =     3.64s         Setting up automation session
-    t =     5.08s         Wait for com.akiskounellis.dailytasks to idle
-    t =     7.61s Tap "New Task" Button
-    t =     7.61s     Wait for com.akiskounellis.dailytasks to idle
-    t =     7.62s     Find the "New Task" Button
-    t =     9.71s     Check for interrupting elements affecting "New Task" Button
-    t =     9.84s     Synthesize event
-    t =    10.22s     Wait for com.akiskounellis.dailytasks to idle
-    t =    10.69s Waiting 5.0s for "Title" TextField to exist
-    t =    11.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =    11.71s         Checking existence of `"Title" TextField`
-    t =    12.85s Tap "Title" TextField
-    t =    12.85s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.86s     Find the "Title" TextField
-    t =    14.13s     Check for interrupting elements affecting "Title" TextField
-    t =    15.10s     Synthesize event
-    t =    15.45s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.45s Type 'Submit budget' into "Title" TextField
-    t =    15.45s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.50s     Find the "Title" TextField
-    t =    17.24s     Check for interrupting elements affecting "Title" TextField
-    t =    17.66s     Synthesize event
-    t =    18.20s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.84s Tap "Add" Button
-    t =    18.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.87s     Find the "Add" Button
-    t =    19.24s     Check for interrupting elements affecting "Add" Button
-    t =    19.91s     Synthesize event
-    t =    20.57s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.66s Waiting 5.0s for "Submit budget" StaticText to exist
-    t =    22.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Submit budget" StaticText`
-    t =    22.72s         Checking existence of `"Submit budget" StaticText`
-    t =    23.19s Tap "Complete task: Submit budget" Button
-    t =    23.19s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.19s     Find the "Complete task: Submit budget" Button
-    t =    23.62s     Check for interrupting elements affecting "Complete task: Submit budget" Button
-    t =    23.72s     Synthesize event
-    t =    24.04s     Wait for com.akiskounellis.dailytasks to idle
-    t =    24.05s Waiting 5.0s for "Reopen task: Submit budget" Button to exist
-    t =    25.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen task: Submit budget" Button`
-    t =    25.12s         Checking existence of `"Reopen task: Submit budget" Button`
-    t =    25.76s Waiting 5.0s for "Undo" Button to exist
-    t =    26.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    26.79s         Checking existence of `"Undo" Button`
-    t =    26.84s Tap "Undo" Button
-    t =    26.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =    26.84s     Find the "Undo" Button
-    t =    26.89s     Check for interrupting elements affecting "Undo" Button
-    t =    26.94s     Synthesize event
-    t =    27.24s     Wait for com.akiskounellis.dailytasks to idle
-    t =    27.26s Waiting 5.0s for "Complete task: Submit budget" Button to exist
-    t =    28.31s     Checking `Expect predicate `existsNoRetry == 1` for object "Complete task: Submit budget" Button`
-    t =    28.31s         Checking existence of `"Complete task: Submit budget" Button`
-    t =    28.37s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteAndUndo]' passed (28.655 seconds).
-Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' started.
-    t =     0.00s Start Test at 2026-11-25 16:04:52.618
+    t =     0.00s Start Test at 2026-12-03 14:13:56.835
+    t =     0.03s Set Up
+    t =     0.03s Open com.akiskounellis.dailytasks
+    t =     0.04s     Launch com.akiskounellis.dailytasks
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:22715
+    t =     1.68s         Setting up automation session
+    t =     3.35s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.59s Tap "New Task" Button
+    t =     5.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.59s     Find the "New Task" Button
+    t =     5.71s     Check for interrupting elements affecting "New Task" Button
+    t =     5.80s     Synthesize event
+    t =     6.16s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.71s Waiting 5.0s for "Title" TextField to exist
+    t =     7.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     7.79s         Checking existence of `"Title" TextField`
+    t =     8.76s Tap "Title" TextField
+    t =     8.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.96s     Find the "Title" TextField
+    t =     9.17s     Check for interrupting elements affecting "Title" TextField
+    t =     9.31s     Synthesize event
+    t =     9.62s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.62s Type 'Submit budget' into "Title" TextField
+    t =     9.62s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.63s     Find the "Title" TextField
+    t =     9.99s     Check for interrupting elements affecting "Title" TextField
+    t =    10.19s     Synthesize event
+    t =    10.62s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.81s Tap "Add" Button
+    t =    10.81s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.81s     Find the "Add" Button
+    t =    11.04s     Check for interrupting elements affecting "Add" Button
+    t =    11.21s     Synthesize event
+    t =    11.54s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.76s Waiting 5.0s for "Submit budget" StaticText to exist
+    t =    13.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Submit budget" StaticText`
+    t =    13.76s         Checking existence of `"Submit budget" StaticText`
+    t =    13.83s Tap "Complete task: Submit budget" Button
+    t =    13.83s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.84s     Find the "Complete task: Submit budget" Button
+    t =    13.93s     Check for interrupting elements affecting "Complete task: Submit budget" Button
+    t =    14.01s     Synthesize event
+    t =    14.34s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.34s Waiting 5.0s for "Reopen task: Submit budget" Button to exist
+    t =    15.38s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen task: Submit budget" Button`
+    t =    15.38s         Checking existence of `"Reopen task: Submit budget" Button`
+    t =    15.66s Waiting 5.0s for "Undo" Button to exist
+    t =    16.69s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    16.69s         Checking existence of `"Undo" Button`
+    t =    16.76s Tap "Undo" Button
+    t =    16.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.76s     Find the "Undo" Button
+    t =    16.82s     Check for interrupting elements affecting "Undo" Button
+    t =    16.90s     Synthesize event
+    t =    17.21s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.22s Waiting 5.0s for "Complete task: Submit budget" Button to exist
+    t =    18.23s     Checking `Expect predicate `existsNoRetry == 1` for object "Complete task: Submit budget" Button`
+    t =    18.23s         Checking existence of `"Complete task: Submit budget" Button`
+    t =    18.26s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteAndUndo]' passed (18.539 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteFromDetailsOffersNoUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 14:14:15.375
     t =     0.04s Set Up
     t =     0.04s Open com.akiskounellis.dailytasks
     t =     0.04s     Launch com.akiskounellis.dailytasks
-    t =     0.04s         Terminate com.akiskounellis.dailytasks:25252
-    t =     2.36s         Setting up automation session
-    t =     4.25s         Wait for com.akiskounellis.dailytasks to idle
-    t =     6.19s Tap "New Task" Button
-    t =     6.19s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.19s     Find the "New Task" Button
-    t =     6.33s     Check for interrupting elements affecting "New Task" Button
-    t =     6.38s     Synthesize event
-    t =     6.69s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.95s Waiting 5.0s for "Title" TextField to exist
-    t =     7.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =     7.97s         Checking existence of `"Title" TextField`
-    t =     9.02s Tap "Title" TextField
-    t =     9.02s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.03s     Find the "Title" TextField
-    t =     9.15s     Check for interrupting elements affecting "Title" TextField
-    t =     9.54s     Synthesize event
-    t =     9.84s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.85s Type 'Book dentist' into "Title" TextField
-    t =     9.85s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.87s     Find the "Title" TextField
-    t =    10.16s     Check for interrupting elements affecting "Title" TextField
-    t =    10.48s     Synthesize event
-    t =    10.92s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.13s Tap "Add" Button
-    t =    11.13s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.18s     Find the "Add" Button
-    t =    11.35s     Check for interrupting elements affecting "Add" Button
-    t =    11.52s     Synthesize event
-    t =    11.86s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.94s Waiting 5.0s for "Book dentist" StaticText to exist
-    t =    13.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist" StaticText`
-    t =    13.97s         Checking existence of `"Book dentist" StaticText`
-    t =    14.01s Tap "Book dentist" StaticText
-    t =    14.01s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.02s     Find the "Book dentist" StaticText
-    t =    14.07s     Check for interrupting elements affecting "Book dentist" StaticText
-    t =    14.11s     Synthesize event
-    t =    14.41s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.50s Waiting 5.0s for "Task Details" NavigationBar to exist
-    t =    15.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
-    t =    15.57s         Checking existence of `"Task Details" NavigationBar`
-    t =    15.72s Tap "Edit Task" Button
-    t =    15.72s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.73s     Find the "Edit Task" Button
-    t =    15.82s     Check for interrupting elements affecting "Edit Task" Button
-    t =    15.89s     Synthesize event
-    t =    16.20s     Wait for com.akiskounellis.dailytasks to idle
-    t =    17.16s Waiting 5.0s for "Title" TextField to exist
-    t =    18.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =    18.20s         Checking existence of `"Title" TextField`
-    t =    18.38s Tap "Title" TextField[0.97, 0.50]
-    t =    18.38s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.40s     Find the "Title" TextField
-    t =    18.50s     Check for interrupting elements affecting "Title" TextField
-    t =    18.66s     Synthesize event
-    t =    18.66s         Find the "Title" TextField
-    t =    18.76s         Find the "Title" TextField
-    t =    18.85s         Find the "Title" TextField
-    t =    19.37s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.75s Type '...' into "Title" TextField
-    t =    19.75s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.79s     Find the "Title" TextField
-    t =    20.04s     Check for interrupting elements affecting "Title" TextField
-    t =    20.21s     Synthesize event
-    t =    21.17s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.54s Tap "Save" Button
-    t =    21.54s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.58s     Find the "Save" Button
-    t =    21.76s     Check for interrupting elements affecting "Save" Button
-    t =    21.89s     Synthesize event
-    t =    22.21s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.04s Waiting 5.0s for "Book dentist for Friday" StaticText to exist
-    t =    24.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist for Friday" StaticText`
-    t =    24.07s         Checking existence of `"Book dentist for Friday" StaticText`
-    t =    24.13s Waiting 5.0s for "Changes saved" StaticText to exist
-    t =    25.13s     Checking `Expect predicate `existsNoRetry == 1` for object "Changes saved" StaticText`
-    t =    25.14s         Checking existence of `"Changes saved" StaticText`
-    t =    25.20s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' passed (25.468 seconds).
-Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' started.
-    t =     0.00s Start Test at 2026-11-25 16:05:18.087
-    t =     0.03s Set Up
-    t =     0.03s Open com.akiskounellis.dailytasks
-    t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:25839
-    t =     1.90s         Setting up automation session
-    t =     3.68s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.60s Tap "New Task" Button
-    t =     5.60s     Wait for com.akiskounellis.dailytasks to idle
-    t =     5.61s     Find the "New Task" Button
-    t =     5.79s     Check for interrupting elements affecting "New Task" Button
-    t =     5.86s     Synthesize event
-    t =     6.18s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.44s Waiting 5.0s for "Title" TextField to exist
-    t =     7.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =     7.52s         Checking existence of `"Title" TextField`
-    t =     8.10s Tap "Title" TextField
-    t =     8.10s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.11s     Find the "Title" TextField
-    t =     8.25s     Check for interrupting elements affecting "Title" TextField
-    t =     8.39s     Synthesize event
-    t =     8.71s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.72s Type 'Renew registration' into "Title" TextField
-    t =     8.72s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.79s     Find the "Title" TextField
-    t =     9.06s     Check for interrupting elements affecting "Title" TextField
-    t =     9.23s     Synthesize event
-    t =     9.73s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.83s Tap "Add" Button
-    t =     9.83s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.88s     Find the "Add" Button
-    t =    10.02s     Check for interrupting elements affecting "Add" Button
-    t =    10.13s     Synthesize event
-    t =    10.46s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.52s Waiting 5.0s for "Renew registration" StaticText to exist
-    t =    12.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
-    t =    12.53s         Checking existence of `"Renew registration" StaticText`
-    t =    12.59s Tap "Renew registration" StaticText
-    t =    12.59s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.59s     Find the "Renew registration" StaticText
-    t =    12.64s     Check for interrupting elements affecting "Renew registration" StaticText
-    t =    12.68s     Synthesize event
-    t =    12.98s     Wait for com.akiskounellis.dailytasks to idle
-    t =    13.97s Tap "Delete Task" Button
-    t =    13.97s     Wait for com.akiskounellis.dailytasks to idle
-    t =    13.98s     Find the "Delete Task" Button
-    t =    14.27s     Check for interrupting elements affecting "Delete Task" Button
-    t =    14.40s     Synthesize event
-    t =    14.73s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.46s Waiting 5.0s for "Delete Task?" Alert to exist
-    t =    16.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
-    t =    16.50s         Checking existence of `"Delete Task?" Alert`
-    t =    16.58s Checking existence of `"“Renew registration” will be deleted." StaticText`
-    t =    16.67s Tap "Delete" Button
-    t =    16.67s     Wait for com.akiskounellis.dailytasks to idle
-    t =    16.68s     Find the "Delete" Button
-    t =    16.76s     Check for interrupting elements affecting "Delete" Button
-    t =    16.84s     Synthesize event
-    t =    17.14s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.36s Waiting 5.0s for "Today" NavigationBar to exist
-    t =    19.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Today" NavigationBar`
-    t =    19.36s         Checking existence of `"Today" NavigationBar`
-    t =    20.42s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
-    t =    20.42s     Checking existence of `Cell (First Match)`
-    t =    20.48s Waiting 5.0s for "Undo" Button to exist
-    t =    21.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    21.50s         Checking existence of `"Undo" Button`
-    t =    21.54s Tap "Undo" Button
-    t =    21.54s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.55s     Find the "Undo" Button
-    t =    21.59s     Check for interrupting elements affecting "Undo" Button
-    t =    21.65s     Synthesize event
-    t =    21.94s     Wait for com.akiskounellis.dailytasks to idle
-    t =    21.95s Waiting 5.0s for "Renew registration" StaticText to exist
-    t =    23.00s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
-    t =    23.00s         Checking existence of `"Renew registration" StaticText`
-    t =    23.04s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' passed (23.282 seconds).
-Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' started.
-    t =     0.00s Start Test at 2026-11-25 16:05:41.369
-    t =     0.03s Set Up
-    t =     0.03s Open com.akiskounellis.dailytasks
-    t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:26896
-    t =     2.05s         Setting up automation session
+    t =     0.04s         Terminate com.akiskounellis.dailytasks:22819
+    t =     1.70s         Setting up automation session
     t =     3.65s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.79s Tap "New Task" Button
-    t =     5.79s     Wait for com.akiskounellis.dailytasks to idle
-    t =     5.79s     Find the "New Task" Button
-    t =     5.87s     Check for interrupting elements affecting "New Task" Button
-    t =     5.93s     Synthesize event
-    t =     6.25s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.55s Waiting 5.0s for "Title" TextField to exist
+    t =     5.75s Tap "New Task" Button
+    t =     5.75s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.75s     Find the "New Task" Button
+    t =     6.12s     Check for interrupting elements affecting "New Task" Button
+    t =     6.20s     Synthesize event
+    t =     6.53s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.68s Waiting 5.0s for "Title" TextField to exist
     t =     7.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
     t =     7.68s         Checking existence of `"Title" TextField`
-    t =     8.26s Tap "Title" TextField
-    t =     8.26s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.26s     Find the "Title" TextField
-    t =     8.39s     Check for interrupting elements affecting "Title" TextField
-    t =     8.51s     Synthesize event
-    t =     8.81s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.82s Type 'Pick up dry cleani...' into "Title" TextField
-    t =     8.82s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.89s     Find the "Title" TextField
-    t =     9.12s     Check for interrupting elements affecting "Title" TextField
-    t =     9.30s     Synthesize event
-    t =     9.83s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.88s Tap "Add" Button
-    t =     9.88s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.89s     Find the "Add" Button
-    t =    10.06s     Check for interrupting elements affecting "Add" Button
-    t =    10.16s     Synthesize event
-    t =    10.47s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.56s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
-    t =    12.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
-    t =    12.58s         Checking existence of `"Pick up dry cleaning" StaticText`
-    t =    12.65s Swipe left Cell (First Match)
-    t =    12.65s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.66s     Find the Cell (First Match)
-    t =    12.85s     Check for interrupting elements affecting Cell
-    t =    12.88s     Synthesize event
-    t =    13.35s     Wait for com.akiskounellis.dailytasks to idle
-    t =    13.93s Waiting 5.0s for "Delete" Button to exist
-    t =    14.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
-    t =    14.95s         Checking existence of `"Delete" Button`
-    t =    15.00s Tap "Delete" Button
-    t =    15.00s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.00s     Find the "Delete" Button
-    t =    15.04s     Check for interrupting elements affecting "Delete" Button
-    t =    15.08s     Synthesize event
-    t =    15.51s     Wait for com.akiskounellis.dailytasks to idle
-    t =    16.72s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
-    t =    16.72s     Checking existence of `Cell (First Match)`
-    t =    16.81s Checking existence of `"Task deleted" StaticText`
-    t =    16.83s Waiting 5.0s for "Undo" Button to exist
-    t =    17.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    17.87s         Checking existence of `"Undo" Button`
-    t =    17.91s Tap "Undo" Button
-    t =    17.91s     Wait for com.akiskounellis.dailytasks to idle
-    t =    17.91s     Find the "Undo" Button
-    t =    17.97s     Check for interrupting elements affecting "Undo" Button
-    t =    18.01s     Synthesize event
-    t =    18.31s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.31s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
-    t =    19.33s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
-    t =    19.33s         Checking existence of `"Pick up dry cleaning" StaticText`
-    t =    19.37s Press Cell (First Match)[0.95, 0.50] for 0.1 seconds, then drag to Cell (First Match)[0.02, 0.50] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
-    t =    19.37s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.37s     Find the Cell (First Match)
-    t =    19.49s     Check for interrupting elements affecting Cell
-    t =    19.61s     Synthesize event
-    t =    19.61s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
-    t =    19.72s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
-    t =    19.85s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
-    t =    19.95s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
-    t =    20.07s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
-    t =    20.94s     Wait for com.akiskounellis.dailytasks to idle
-    t =    22.30s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
-    t =    22.30s     Checking existence of `Cell (First Match)`
-    t =    22.72s Waiting 5.0s for "Undo" Button to exist
-    t =    23.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
-    t =    23.76s         Checking existence of `"Undo" Button`
-    t =    23.78s Tap "Undo" Button
-    t =    23.78s     Wait for com.akiskounellis.dailytasks to idle
-    t =    23.79s     Find the "Undo" Button
-    t =    23.82s     Check for interrupting elements affecting "Undo" Button
-    t =    23.87s     Synthesize event
-    t =    24.17s     Wait for com.akiskounellis.dailytasks to idle
-    t =    24.17s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
-    t =    25.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
-    t =    25.18s         Checking existence of `"Pick up dry cleaning" StaticText`
-    t =    25.21s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' passed (25.481 seconds).
-Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' started.
-    t =     0.00s Start Test at 2026-11-25 16:06:06.852
+    t =     8.09s Tap "Title" TextField
+    t =     8.09s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.10s     Find the "Title" TextField
+    t =     8.20s     Check for interrupting elements affecting "Title" TextField
+    t =     8.29s     Synthesize event
+    t =     8.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.59s Type 'Water plants' into "Title" TextField
+    t =     8.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.64s     Find the "Title" TextField
+    t =     8.83s     Check for interrupting elements affecting "Title" TextField
+    t =     8.94s     Synthesize event
+    t =     9.35s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.49s Tap "Add" Button
+    t =     9.49s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.50s     Find the "Add" Button
+    t =     9.62s     Check for interrupting elements affecting "Add" Button
+    t =     9.69s     Synthesize event
+    t =    10.12s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.95s Waiting 5.0s for "Water plants" StaticText to exist
+    t =    11.95s     Checking `Expect predicate `existsNoRetry == 1` for object "Water plants" StaticText`
+    t =    11.95s         Checking existence of `"Water plants" StaticText`
+    t =    12.01s Tap "Complete task: Water plants" Button
+    t =    12.01s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.01s     Find the "Complete task: Water plants" Button
+    t =    12.08s     Check for interrupting elements affecting "Complete task: Water plants" Button
+    t =    12.12s     Synthesize event
+    t =    12.42s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.43s Waiting 5.0s for "Undo" Button to exist
+    t =    13.49s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    13.49s         Checking existence of `"Undo" Button`
+    t =    13.60s Tap "Water plants" StaticText
+    t =    13.60s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.65s     Find the "Water plants" StaticText
+    t =    13.76s     Check for interrupting elements affecting "Water plants" StaticText
+    t =    13.81s     Synthesize event
+    t =    14.11s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.19s Waiting 5.0s for "Task Details" NavigationBar to exist
+    t =    15.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    15.26s         Checking existence of `"Task Details" NavigationBar`
+    t =    15.37s Tap "Reopen Task" Button
+    t =    15.37s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.41s     Find the "Reopen Task" Button
+    t =    15.50s     Check for interrupting elements affecting "Reopen Task" Button
+    t =    15.57s     Synthesize event
+    t =    15.92s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.56s Waiting 5.0s for "Mark as Complete" Button to exist
+    t =    17.62s     Checking `Expect predicate `existsNoRetry == 1` for object "Mark as Complete" Button`
+    t =    17.62s         Checking existence of `"Mark as Complete" Button`
+    t =    18.69s Checking `Expect predicate `exists == 0` for object "Undo" Button`
+    t =    18.69s     Checking existence of `"Undo" Button`
+    t =    18.76s Tap "Mark as Complete" Button
+    t =    18.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.76s     Find the "Mark as Complete" Button
+    t =    18.84s     Check for interrupting elements affecting "Mark as Complete" Button
+    t =    18.97s     Synthesize event
+    t =    19.28s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.29s Waiting 5.0s for "Reopen Task" Button to exist
+    t =    20.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen Task" Button`
+    t =    20.32s         Checking existence of `"Reopen Task" Button`
+    t =    20.41s Waiting 2.0s for "Undo" Button to exist
+    t =    21.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    21.42s         Checking existence of `"Undo" Button`
+    t =    21.52s         Capturing element debug description
+    t =    22.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    22.42s         Checking existence of `"Undo" Button`
+    t =    22.51s         Capturing element debug description
+    t =    22.51s     Checking existence of `"Undo" Button`
+    t =    22.56s Collecting debug information to assist test failure triage
+    t =    22.56s     Requesting snapshot of accessibility hierarchy for app with pid 23395
+    t =    22.66s Tap Button (First Match)
+    t =    22.66s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.66s     Find the Button (First Match)
+    t =    22.76s     Check for interrupting elements affecting "BackButton" Button
+    t =    22.86s     Synthesize event
+    t =    23.21s     Wait for com.akiskounellis.dailytasks to idle
+    t =    23.97s Waiting 5.0s for "Reopen task: Water plants" Button to exist
+    t =    25.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Reopen task: Water plants" Button`
+    t =    25.02s         Checking existence of `"Reopen task: Water plants" Button`
+    t =    25.09s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCompleteFromDetailsOffersNoUndo]' passed (25.396 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' started.
+    t =     0.00s Start Test at 2026-12-03 14:14:40.772
+    t =     0.05s Set Up
+    t =     0.06s Open com.akiskounellis.dailytasks
+    t =     0.06s     Launch com.akiskounellis.dailytasks
+    t =     0.06s         Terminate com.akiskounellis.dailytasks:23395
+    t =     1.76s         Setting up automation session
+    t =     4.21s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.71s Tap "New Task" Button
+    t =     6.71s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.71s     Find the "New Task" Button
+    t =     6.96s     Check for interrupting elements affecting "New Task" Button
+    t =     7.09s     Synthesize event
+    t =     7.42s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.89s Waiting 5.0s for "Title" TextField to exist
+    t =     8.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     8.97s         Checking existence of `"Title" TextField`
+    t =     9.69s Tap "Title" TextField
+    t =     9.69s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.94s     Find the "Title" TextField
+    t =    10.18s     Check for interrupting elements affecting "Title" TextField
+    t =    10.33s     Synthesize event
+    t =    10.63s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.64s Type 'Book dentist' into "Title" TextField
+    t =    10.64s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.65s     Find the "Title" TextField
+    t =    10.94s     Check for interrupting elements affecting "Title" TextField
+    t =    11.18s     Synthesize event
+    t =    11.64s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.81s Tap "Add" Button
+    t =    11.81s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.81s     Find the "Add" Button
+    t =    12.04s     Check for interrupting elements affecting "Add" Button
+    t =    12.17s     Synthesize event
+    t =    12.52s     Wait for com.akiskounellis.dailytasks to idle
+    t =    13.70s Waiting 5.0s for "Book dentist" StaticText to exist
+    t =    14.72s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist" StaticText`
+    t =    14.74s         Checking existence of `"Book dentist" StaticText`
+    t =    14.84s Tap "Book dentist" StaticText
+    t =    14.84s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.85s     Find the "Book dentist" StaticText
+    t =    14.93s     Check for interrupting elements affecting "Book dentist" StaticText
+    t =    15.02s     Synthesize event
+    t =    15.33s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.47s Waiting 5.0s for "Task Details" NavigationBar to exist
+    t =    16.53s     Checking `Expect predicate `existsNoRetry == 1` for object "Task Details" NavigationBar`
+    t =    16.54s         Checking existence of `"Task Details" NavigationBar`
+    t =    16.71s Tap "Edit Task" Button
+    t =    16.71s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.83s     Find the "Edit Task" Button
+    t =    17.10s     Check for interrupting elements affecting "Edit Task" Button
+    t =    17.25s     Synthesize event
+    t =    17.66s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.01s Waiting 5.0s for "Title" TextField to exist
+    t =    20.03s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    20.03s         Checking existence of `"Title" TextField`
+    t =    20.28s Tap "Title" TextField[0.97, 0.50]
+    t =    20.28s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.32s     Find the "Title" TextField
+    t =    20.47s     Check for interrupting elements affecting "Title" TextField
+    t =    20.66s     Synthesize event
+    t =    20.66s         Find the "Title" TextField
+    t =    20.83s         Find the "Title" TextField
+    t =    21.07s         Find the "Title" TextField
+    t =    21.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.98s Type '...' into "Title" TextField
+    t =    21.98s     Wait for com.akiskounellis.dailytasks to idle
+    t =    22.32s     Find the "Title" TextField
+    t =    22.52s     Check for interrupting elements affecting "Title" TextField
+    t =    22.65s     Synthesize event
+    t =    23.59s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.03s Tap "Save" Button
+    t =    24.03s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.03s     Find the "Save" Button
+    t =    24.39s     Check for interrupting elements affecting "Save" Button
+    t =    24.59s     Synthesize event
+    t =    24.96s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.82s Waiting 5.0s for "Book dentist for Friday" StaticText to exist
+    t =    26.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Book dentist for Friday" StaticText`
+    t =    26.83s         Checking existence of `"Book dentist for Friday" StaticText`
+    t =    27.03s Waiting 5.0s for "Changes saved" StaticText to exist
+    t =    28.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Changes saved" StaticText`
+    t =    28.08s         Checking existence of `"Changes saved" StaticText`
+    t =    28.23s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testCreateAndEditTask]' passed (28.539 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' started.
+    t =     0.01s Start Test at 2026-12-03 14:15:09.321
+    t =     0.16s Set Up
+    t =     0.17s Open com.akiskounellis.dailytasks
+    t =     0.17s     Launch com.akiskounellis.dailytasks
+    t =     0.17s         Terminate com.akiskounellis.dailytasks:24732
+    t =     2.94s         Setting up automation session
+    t =     5.39s         Wait for com.akiskounellis.dailytasks to idle
+    t =     7.61s Tap "New Task" Button
+    t =     7.61s     Wait for com.akiskounellis.dailytasks to idle
+    t =     7.61s     Find the "New Task" Button
+    t =     7.74s     Check for interrupting elements affecting "New Task" Button
+    t =     7.80s     Synthesize event
+    t =     8.10s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.33s Waiting 5.0s for "Title" TextField to exist
+    t =     9.37s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     9.37s         Checking existence of `"Title" TextField`
+    t =    10.10s Tap "Title" TextField
+    t =    10.10s     Wait for com.akiskounellis.dailytasks to idle
+    t =    10.37s     Find the "Title" TextField
+    t =    10.69s     Check for interrupting elements affecting "Title" TextField
+    t =    10.81s     Synthesize event
+    t =    11.17s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.29s Type 'Renew registration' into "Title" TextField
+    t =    11.30s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.68s     Find the "Title" TextField
+    t =    12.06s     Check for interrupting elements affecting "Title" TextField
+    t =    12.26s     Synthesize event
+    t =    12.76s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.87s Tap "Add" Button
+    t =    12.87s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.88s     Find the "Add" Button
+    t =    13.18s     Check for interrupting elements affecting "Add" Button
+    t =    13.32s     Synthesize event
+    t =    13.65s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.72s Waiting 5.0s for "Renew registration" StaticText to exist
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
+    t =    15.74s         Checking existence of `"Renew registration" StaticText`
+    t =    15.83s Tap "Renew registration" StaticText
+    t =    15.83s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.84s     Find the "Renew registration" StaticText
+    t =    15.89s     Check for interrupting elements affecting "Renew registration" StaticText
+    t =    15.97s     Synthesize event
+    t =    16.28s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.30s Tap "Delete Task" Button
+    t =    17.30s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.31s     Find the "Delete Task" Button
+    t =    17.49s     Check for interrupting elements affecting "Delete Task" Button
+    t =    17.58s     Synthesize event
+    t =    18.06s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.83s Waiting 5.0s for "Delete Task?" Alert to exist
+    t =    19.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete Task?" Alert`
+    t =    19.83s         Checking existence of `"Delete Task?" Alert`
+    t =    19.93s Checking existence of `"“Renew registration” will be deleted." StaticText`
+    t =    19.99s Tap "Delete" Button
+    t =    19.99s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.99s     Find the "Delete" Button
+    t =    20.06s     Check for interrupting elements affecting "Delete" Button
+    t =    20.19s     Synthesize event
+    t =    20.50s     Wait for com.akiskounellis.dailytasks to idle
+    t =    21.72s Waiting 5.0s for "Today" NavigationBar to exist
+    t =    22.75s     Checking `Expect predicate `existsNoRetry == 1` for object "Today" NavigationBar`
+    t =    22.75s         Checking existence of `"Today" NavigationBar`
+    t =    23.88s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    23.88s     Checking existence of `Cell (First Match)`
+    t =    24.00s Waiting 5.0s for "Undo" Button to exist
+    t =    25.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    25.02s         Checking existence of `"Undo" Button`
+    t =    25.08s Tap "Undo" Button
+    t =    25.08s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.09s     Find the "Undo" Button
+    t =    25.15s     Check for interrupting elements affecting "Undo" Button
+    t =    25.20s     Synthesize event
+    t =    25.50s     Wait for com.akiskounellis.dailytasks to idle
+    t =    25.51s Waiting 5.0s for "Renew registration" StaticText to exist
+    t =    26.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Renew registration" StaticText`
+    t =    26.52s         Checking existence of `"Renew registration" StaticText`
+    t =    26.57s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testDeleteFromDetailsAsksFirstThenOffersUndo]' passed (26.852 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' started.
+    t =     0.00s Start Test at 2026-12-03 14:15:36.170
     t =     0.03s Set Up
     t =     0.03s Open com.akiskounellis.dailytasks
     t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:28030
-    t =     2.07s         Setting up automation session
-    t =     3.51s         Wait for com.akiskounellis.dailytasks to idle
-    t =     5.58s Tap "New Task" Button
-    t =     5.58s     Wait for com.akiskounellis.dailytasks to idle
-    t =     5.58s     Find the "New Task" Button
-    t =     5.68s     Check for interrupting elements affecting "New Task" Button
-    t =     5.72s     Synthesize event
-    t =     6.02s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.26s Waiting 5.0s for "Title" TextField to exist
-    t =     7.32s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =     7.32s         Checking existence of `"Title" TextField`
-    t =     7.86s Tap "Title" TextField
-    t =     7.86s     Wait for com.akiskounellis.dailytasks to idle
-    t =     7.87s     Find the "Title" TextField
-    t =     8.08s     Check for interrupting elements affecting "Title" TextField
-    t =     8.22s     Synthesize event
-    t =     8.55s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.55s Type 'Order water filter' into "Title" TextField
-    t =     8.55s     Wait for com.akiskounellis.dailytasks to idle
-    t =     8.56s     Find the "Title" TextField
-    t =     8.86s     Check for interrupting elements affecting "Title" TextField
-    t =     9.17s     Synthesize event
-    t =     9.74s     Wait for com.akiskounellis.dailytasks to idle
+    t =     0.03s         Terminate com.akiskounellis.dailytasks:25536
+    t =     1.92s         Setting up automation session
+    t =     3.86s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.92s Tap "New Task" Button
+    t =     5.92s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.92s     Find the "New Task" Button
+    t =     6.01s     Check for interrupting elements affecting "New Task" Button
+    t =     6.06s     Synthesize event
+    t =     6.36s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.56s Waiting 5.0s for "Title" TextField to exist
+    t =     7.57s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     7.57s         Checking existence of `"Title" TextField`
+    t =     8.08s Tap "Title" TextField
+    t =     8.08s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.08s     Find the "Title" TextField
+    t =     8.22s     Check for interrupting elements affecting "Title" TextField
+    t =     8.33s     Synthesize event
+    t =     8.63s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.72s Type 'Pick up dry cleani...' into "Title" TextField
+    t =     8.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.10s     Find the "Title" TextField
+    t =     9.28s     Check for interrupting elements affecting "Title" TextField
+    t =     9.37s     Synthesize event
+    t =     9.91s     Wait for com.akiskounellis.dailytasks to idle
     t =     9.92s Tap "Add" Button
     t =     9.92s     Wait for com.akiskounellis.dailytasks to idle
-    t =     9.92s     Find the "Add" Button
-    t =    10.14s     Check for interrupting elements affecting "Add" Button
-    t =    10.32s     Synthesize event
-    t =    10.66s     Wait for com.akiskounellis.dailytasks to idle
-    t =    11.76s Waiting 5.0s for "Order water filter" StaticText to exist
-    t =    12.82s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
-    t =    12.82s         Checking existence of `"Order water filter" StaticText`
-    t =    12.86s Tap "New Task" Button
-    t =    12.86s     Wait for com.akiskounellis.dailytasks to idle
-    t =    12.87s     Find the "New Task" Button
-    t =    12.94s     Check for interrupting elements affecting "New Task" Button
-    t =    12.99s     Synthesize event
-    t =    13.29s     Wait for com.akiskounellis.dailytasks to idle
-    t =    13.35s Waiting 5.0s for "Title" TextField to exist
-    t =    14.40s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
-    t =    14.41s         Checking existence of `"Title" TextField`
-    t =    14.71s Tap "Title" TextField
-    t =    14.71s     Wait for com.akiskounellis.dailytasks to idle
-    t =    14.71s     Find the "Title" TextField
-    t =    14.83s     Check for interrupting elements affecting "Title" TextField
-    t =    14.98s     Synthesize event
-    t =    15.29s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.33s Type 'Prepare slides' into "Title" TextField
-    t =    15.33s     Wait for com.akiskounellis.dailytasks to idle
-    t =    15.73s     Find the "Title" TextField
-    t =    15.90s     Check for interrupting elements affecting "Title" TextField
-    t =    16.06s     Synthesize event
-    t =    16.51s     Wait for com.akiskounellis.dailytasks to idle
-    t =    16.60s Tap "Add" Button
-    t =    16.60s     Wait for com.akiskounellis.dailytasks to idle
-    t =    16.61s     Find the "Add" Button
-    t =    16.84s     Check for interrupting elements affecting "Add" Button
-    t =    16.98s     Synthesize event
-    t =    17.33s     Wait for com.akiskounellis.dailytasks to idle
-    t =    18.21s Waiting 5.0s for "Prepare slides" StaticText to exist
-    t =    19.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Prepare slides" StaticText`
-    t =    19.26s         Checking existence of `"Prepare slides" StaticText`
-    t =    19.31s Tap "Complete task: Prepare slides" Button
-    t =    19.31s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.31s     Find the "Complete task: Prepare slides" Button
-    t =    19.36s     Check for interrupting elements affecting "Complete task: Prepare slides" Button
-    t =    19.42s     Synthesize event
-    t =    19.72s     Wait for com.akiskounellis.dailytasks to idle
-    t =    19.76s Terminate com.akiskounellis.dailytasks:28814
-    t =    20.80s Open com.akiskounellis.dailytasks
-    t =    20.80s     Launch com.akiskounellis.dailytasks
-    t =    21.42s         Setting up automation session
-    t =    22.96s         Wait for com.akiskounellis.dailytasks to idle
-    t =    24.94s Waiting 5.0s for "Order water filter" StaticText to exist
-    t =    25.97s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
-    t =    25.97s         Checking existence of `"Order water filter" StaticText`
-    t =    26.09s Checking existence of `"Reopen task: Prepare slides" Button`
-    t =    26.14s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' passed (26.403 seconds).
-Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' started.
-    t =     0.00s Start Test at 2026-11-25 16:06:33.255
+    t =     9.93s     Find the "Add" Button
+    t =    10.08s     Check for interrupting elements affecting "Add" Button
+    t =    10.18s     Synthesize event
+    t =    10.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.59s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    12.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    12.63s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    12.72s Swipe left Cell (First Match)
+    t =    12.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.73s     Find the Cell (First Match)
+    t =    12.96s     Check for interrupting elements affecting Cell
+    t =    13.02s     Synthesize event
+    t =    13.51s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.09s Waiting 5.0s for "Delete" Button to exist
+    t =    15.12s     Checking `Expect predicate `existsNoRetry == 1` for object "Delete" Button`
+    t =    15.12s         Checking existence of `"Delete" Button`
+    t =    15.20s Tap "Delete" Button
+    t =    15.20s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.20s     Find the "Delete" Button
+    t =    15.26s     Check for interrupting elements affecting "Delete" Button
+    t =    15.41s     Synthesize event
+    t =    15.75s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.06s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    17.06s     Checking existence of `Cell (First Match)`
+    t =    17.21s Checking existence of `"Task deleted" StaticText`
+    t =    17.25s Waiting 5.0s for "Undo" Button to exist
+    t =    18.29s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    18.29s         Checking existence of `"Undo" Button`
+    t =    18.34s Tap "Undo" Button
+    t =    18.34s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.34s     Find the "Undo" Button
+    t =    18.38s     Check for interrupting elements affecting "Undo" Button
+    t =    18.45s     Synthesize event
+    t =    18.75s     Wait for com.akiskounellis.dailytasks to idle
+    t =    18.76s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    19.79s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    19.79s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    19.87s Press Cell (First Match)[0.95, 0.50] for 0.1 seconds, then drag to Cell (First Match)[0.02, 0.50] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
+    t =    19.87s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.89s     Find the Cell (First Match)
+    t =    20.30s     Check for interrupting elements affecting Cell
+    t =    20.45s     Synthesize event
+    t =    20.45s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    20.85s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    21.23s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    21.47s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    21.86s         Find the Cell at {{20.0, 362.3}, {400.0, 74.0}}
+    t =    22.89s     Wait for com.akiskounellis.dailytasks to idle
+    t =    24.28s Checking `Expect predicate `exists == 0` for object Cell (First Match)`
+    t =    24.28s     Checking existence of `Cell (First Match)`
+    t =    24.91s Waiting 5.0s for "Undo" Button to exist
+    t =    25.96s     Checking `Expect predicate `existsNoRetry == 1` for object "Undo" Button`
+    t =    25.96s         Checking existence of `"Undo" Button`
+    t =    26.03s Tap "Undo" Button
+    t =    26.03s     Wait for com.akiskounellis.dailytasks to idle
+    t =    26.04s     Find the "Undo" Button
+    t =    26.11s     Check for interrupting elements affecting "Undo" Button
+    t =    26.18s     Synthesize event
+    t =    26.52s     Wait for com.akiskounellis.dailytasks to idle
+    t =    26.54s Waiting 5.0s for "Pick up dry cleaning" StaticText to exist
+    t =    27.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Pick up dry cleaning" StaticText`
+    t =    27.56s         Checking existence of `"Pick up dry cleaning" StaticText`
+    t =    27.65s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testSwipeToDeleteAndUndo]' passed (27.910 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' started.
+    t =     0.00s Start Test at 2026-12-03 14:16:04.080
     t =     0.03s Set Up
     t =     0.03s Open com.akiskounellis.dailytasks
     t =     0.03s     Launch com.akiskounellis.dailytasks
-    t =     0.03s         Terminate com.akiskounellis.dailytasks:29617
-    t =     1.62s         Setting up automation session
-    t =     2.74s         Wait for com.akiskounellis.dailytasks to idle
-    t =     4.55s Waiting 5.0s for "Couldn’t Load Your Tasks" StaticText to exist
-    t =     5.58s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
-    t =     5.59s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
-    t =     5.68s Checking existence of `"New Task" Button`
-    t =     5.73s Tap "Try Again" Button
-    t =     5.73s     Wait for com.akiskounellis.dailytasks to idle
-    t =     5.73s     Find the "Try Again" Button
-    t =     5.78s     Check for interrupting elements affecting "Try Again" Button
-    t =     5.82s     Synthesize event
-    t =     6.13s     Wait for com.akiskounellis.dailytasks to idle
-    t =     6.14s Waiting 5.0s for "Call Mom" StaticText to exist
-    t =     7.16s     Checking `Expect predicate `existsNoRetry == 1` for object "Call Mom" StaticText`
-    t =     7.16s         Checking existence of `"Call Mom" StaticText`
-    t =     7.21s Checking existence of `"New Task" Button`
-    t =     7.24s Tear Down
-Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' passed (7.469 seconds).
-Test Suite 'TaskFlowUITests' passed at 2026-11-25 16:06:40.725.
-	 Executed 6 tests, with 0 failures (0 unexpected) in 136.759 (136.763) seconds
-Test Suite 'DailyTasksUITests.xctest' passed at 2026-11-25 16:06:40.726.
-	 Executed 14 tests, with 0 failures (0 unexpected) in 405.970 (405.986) seconds
-Test Suite 'All tests' passed at 2026-11-25 16:06:40.727.
-	 Executed 14 tests, with 0 failures (0 unexpected) in 405.970 (405.988) seconds
+    t =     0.03s         Terminate com.akiskounellis.dailytasks:26512
+    t =     2.33s         Setting up automation session
+    t =     3.57s         Wait for com.akiskounellis.dailytasks to idle
+    t =     5.65s Tap "New Task" Button
+    t =     5.66s     Wait for com.akiskounellis.dailytasks to idle
+    t =     5.66s     Find the "New Task" Button
+    t =     5.79s     Check for interrupting elements affecting "New Task" Button
+    t =     5.83s     Synthesize event
+    t =     6.14s     Wait for com.akiskounellis.dailytasks to idle
+    t =     6.41s Waiting 5.0s for "Title" TextField to exist
+    t =     7.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =     7.70s         Checking existence of `"Title" TextField`
+    t =     8.55s Tap "Title" TextField
+    t =     8.56s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.56s     Find the "Title" TextField
+    t =     8.85s     Check for interrupting elements affecting "Title" TextField
+    t =     9.05s     Synthesize event
+    t =     9.39s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.49s Type 'Order water filter' into "Title" TextField
+    t =     9.49s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.89s     Find the "Title" TextField
+    t =    10.24s     Check for interrupting elements affecting "Title" TextField
+    t =    10.39s     Synthesize event
+    t =    10.91s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.23s Tap "Add" Button
+    t =    11.23s     Wait for com.akiskounellis.dailytasks to idle
+    t =    11.24s     Find the "Add" Button
+    t =    11.43s     Check for interrupting elements affecting "Add" Button
+    t =    11.53s     Synthesize event
+    t =    11.97s     Wait for com.akiskounellis.dailytasks to idle
+    t =    12.99s Waiting 5.0s for "Order water filter" StaticText to exist
+    t =    14.01s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
+    t =    14.02s         Checking existence of `"Order water filter" StaticText`
+    t =    14.06s Tap "New Task" Button
+    t =    14.06s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.07s     Find the "New Task" Button
+    t =    14.12s     Check for interrupting elements affecting "New Task" Button
+    t =    14.16s     Synthesize event
+    t =    14.47s     Wait for com.akiskounellis.dailytasks to idle
+    t =    14.53s Waiting 5.0s for "Title" TextField to exist
+    t =    15.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Title" TextField`
+    t =    15.60s         Checking existence of `"Title" TextField`
+    t =    15.92s Tap "Title" TextField
+    t =    15.92s     Wait for com.akiskounellis.dailytasks to idle
+    t =    15.93s     Find the "Title" TextField
+    t =    16.13s     Check for interrupting elements affecting "Title" TextField
+    t =    16.26s     Synthesize event
+    t =    16.56s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.57s Type 'Prepare slides' into "Title" TextField
+    t =    16.57s     Wait for com.akiskounellis.dailytasks to idle
+    t =    16.60s     Find the "Title" TextField
+    t =    17.10s     Check for interrupting elements affecting "Title" TextField
+    t =    17.28s     Synthesize event
+    t =    17.72s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.83s Tap "Add" Button
+    t =    17.83s     Wait for com.akiskounellis.dailytasks to idle
+    t =    17.83s     Find the "Add" Button
+    t =    18.02s     Check for interrupting elements affecting "Add" Button
+    t =    18.20s     Synthesize event
+    t =    18.56s     Wait for com.akiskounellis.dailytasks to idle
+    t =    19.44s Waiting 5.0s for "Prepare slides" StaticText to exist
+    t =    20.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Prepare slides" StaticText`
+    t =    20.45s         Checking existence of `"Prepare slides" StaticText`
+    t =    20.50s Tap "Complete task: Prepare slides" Button
+    t =    20.50s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.51s     Find the "Complete task: Prepare slides" Button
+    t =    20.56s     Check for interrupting elements affecting "Complete task: Prepare slides" Button
+    t =    20.60s     Synthesize event
+    t =    20.90s     Wait for com.akiskounellis.dailytasks to idle
+    t =    20.95s Terminate com.akiskounellis.dailytasks:27757
+    t =    21.97s Open com.akiskounellis.dailytasks
+    t =    21.97s     Launch com.akiskounellis.dailytasks
+    t =    22.47s         Setting up automation session
+    t =    24.27s         Wait for com.akiskounellis.dailytasks to idle
+    t =    26.47s Waiting 5.0s for "Order water filter" StaticText to exist
+    t =    27.52s     Checking `Expect predicate `existsNoRetry == 1` for object "Order water filter" StaticText`
+    t =    27.52s         Checking existence of `"Order water filter" StaticText`
+    t =    27.67s Checking existence of `"Reopen task: Prepare slides" Button`
+    t =    27.72s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testTasksAndChangesPersistAcrossLaunches]' passed (27.983 seconds).
+Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' started.
+    t =     0.00s Start Test at 2026-12-03 14:16:32.064
+    t =     0.05s Set Up
+    t =     0.05s Open com.akiskounellis.dailytasks
+    t =     0.05s     Launch com.akiskounellis.dailytasks
+    t =     0.05s         Terminate com.akiskounellis.dailytasks:28612
+    t =     2.21s         Setting up automation session
+    t =     4.59s         Wait for com.akiskounellis.dailytasks to idle
+    t =     6.98s Waiting 5.0s for "Couldn’t Load Your Tasks" StaticText to exist
+    t =     8.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Couldn’t Load Your Tasks" StaticText`
+    t =     8.02s         Checking existence of `"Couldn’t Load Your Tasks" StaticText`
+    t =     8.16s Checking existence of `"New Task" Button`
+    t =     8.61s Tap "Try Again" Button
+    t =     8.61s     Wait for com.akiskounellis.dailytasks to idle
+    t =     8.62s     Find the "Try Again" Button
+    t =     8.65s     Check for interrupting elements affecting "Try Again" Button
+    t =     8.69s     Synthesize event
+    t =     9.00s     Wait for com.akiskounellis.dailytasks to idle
+    t =     9.01s Waiting 5.0s for "Call Mom" StaticText to exist
+    t =    10.02s     Checking `Expect predicate `existsNoRetry == 1` for object "Call Mom" StaticText`
+    t =    10.03s         Checking existence of `"Call Mom" StaticText`
+    t =    10.35s Checking existence of `"New Task" Button`
+    t =    10.39s Tear Down
+Test Case '-[DailyTasksUITests.TaskFlowUITests testUnreadableFileShowsErrorAndTryAgainRecovers]' passed (10.654 seconds).
+Test Suite 'TaskFlowUITests' passed at 2026-12-03 14:16:42.717.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 165.874 (165.884) seconds
+Test Suite 'DailyTasksUITests.xctest' passed at 2026-12-03 14:16:42.718.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 424.789 (424.819) seconds
+Test Suite 'All tests' passed at 2026-12-03 14:16:42.718.
+	 Executed 15 tests, with 0 failures (0 unexpected) in 424.789 (424.821) seconds
 
 Test session results, code coverage, and logs:
 	/Users/runner/work/daily-tasks-app/daily-tasks-app/shots/ios-ui.xcresult
