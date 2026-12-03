@@ -245,8 +245,8 @@ object TestSupport {
      * first capture, and fails if they don't. How long that took is added to status-bar-timing.txt beside the
      * captures, so a delay is recorded rather than hidden.
      */
-    fun screenshotWithVisibleStatusBar(compose: ComposeTestRule, name: String, statusBottom: Int) {
-        var shot = screenshot(compose, name)
+    fun screenshotWithVisibleStatusBar(compose: ComposeTestRule, name: String, statusBottom: Int, settleMillis: Long = 800): Bitmap {
+        var shot = screenshot(compose, name, settleMillis)
         val start = System.currentTimeMillis()
         val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         while (statusBottom > 0 && statusBarIconContrast(shot, statusBottom) < 3.0 && System.currentTimeMillis() - start < 5_000) {
@@ -254,12 +254,17 @@ object TestSupport {
             shot = automation.takeScreenshot() ?: shot
         }
         val waited = System.currentTimeMillis() - start
+        val ratio = statusBarIconContrast(shot, statusBottom)
         File(context.getExternalFilesDir(null), "ui-screens/status-bar-timing.txt").appendText(
-            "$name: " + (if (waited < 250) "icons visible in the first capture" else "icons visible after a further $waited ms") +
-                " (%.2f:1)\n".format(statusBarIconContrast(shot, statusBottom)),
+            "$name: " + when {
+                statusBottom > 0 && ratio < 3.0 -> "icons still below 3:1 after $waited ms"
+                waited < 250 -> "icons visible in the first capture"
+                else -> "icons visible after a further $waited ms"
+            } + " (%.2f:1)\n".format(ratio),
         )
         assertStatusBarIconsVisible(name, shot, statusBottom)
         save(name, shot)
+        return shot
     }
 
     /**

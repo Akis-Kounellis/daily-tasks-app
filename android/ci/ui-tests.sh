@@ -16,5 +16,6 @@ adb pull /sdcard/Android/data/$PKG/files/ui-screens/. "$OUT/" || true
 # On-screen readiness of captures taken with TestSupport.screenshotOnceOnScreen, printed so it is in the job log.
 # Kept outside ui-screens, so it isn't among the captures the quality gate checks.
 echo "Capture readiness:"; adb shell cat /sdcard/Android/data/$PKG/files/capture-readiness.txt 2>/dev/null || echo "(none recorded)"
+echo "Status bar timing:"; cat "$OUT/status-bar-timing.txt" 2>/dev/null || echo "(none recorded)"
 ls "$OUT"
 grep -q "^OK (" "$OUT/instrument.txt"

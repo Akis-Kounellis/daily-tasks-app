@@ -67,16 +67,18 @@ class NewTaskSheetTest {
 
     /**
      * Captures the settled screen and checks that the sheet's top edge is below the status bar, and that the status
-     * bar's icons stand out against the dimmed screen behind them.
+     * bar's icons stand out against the dimmed screen behind them. The capture waits, within the usual bounded 5 s, for
+     * the system to draw the icons the app asks for: right after a theme or font-scale change the system UI can still
+     * show the previous appearance (OBS-04, run 47128767874: 2.35:1 at first, 4.18:1, the normal value, 3 s later).
+     * The wait is recorded in status-bar-timing.txt, and the 3:1 check and its -after-3s diagnostic are unchanged.
      */
     private fun captureSettled(name: String): Pair<Bitmap, Int> {
         val bounds = compose.waitForSettledBounds(form)
-        val shot = TestSupport.screenshot(compose, name, settleMillis = 600)
-        val top = TestSupport.sheetTop(shot, bounds.top.toInt() - 4)
         val status = statusBarBottom()
         assertTrue("$name: status bar height measured", status > 0)
+        val shot = TestSupport.screenshotWithVisibleStatusBar(compose, name, status, settleMillis = 600)
+        val top = TestSupport.sheetTop(shot, bounds.top.toInt() - 4)
         assertTrue("$name: sheet top ($top px) is below the status bar ($status px)", top >= status)
-        TestSupport.assertStatusBarIconsVisible(name, shot, status)
         return shot to top
     }
 
