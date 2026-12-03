@@ -872,58 +872,109 @@ for (const plat of ['ios', 'android']) {
 }
 
 // iOS device frame (A, D, E, F) at the desktop frame and at phone width, light and dark.
+// MUAT-01 (3 December 2026): the large sheet follows the native iOS 26.2 reference. The presenting screen stays full size
+// and in place (no scaling, offset, rounded card or hidden toolbar); the sheet starts directly below the status bar.
+const iosModal = page => page.evaluate(() => {
+  const scr = document.querySelector('[data-ios-screen]'), z = parseFloat(getComputedStyle(scr).zoom) || 1, box = scr.getBoundingClientRect();
+  const app = document.querySelector('[data-layer="app"]'), dlg = document.querySelector('[data-layer="sheet"] [role="dialog"], [data-layer="edit"] [role="dialog"]');
+  const dim = document.querySelector('[data-status-dim]'), dim2 = document.querySelector('[data-status-dim-over-sheet]');
+  const bar = dim.tagName === 'SPAN' ? dim.parentElement : dim; // the frame's status bar, or the strip over the device status bar
+  const ind = [...scr.children].filter(e => e.getAttribute('aria-hidden') === 'true').pop();
+  const island = [...bar.children].find(e => e.tagName === 'SPAN' && getComputedStyle(e).width === '126px');
+  const rel = r => ({ top: (r.top - box.top) / z, left: (r.left - box.left) / z, width: r.width / z, height: r.height / z });
+  const ar = app.getBoundingClientRect(), main = app.querySelector('main');
+  return {
+    frame: dim.tagName === 'SPAN', screenW: box.width / z,
+    app: { ...rel(ar), transform: getComputedStyle(app).transform, radius: getComputedStyle(app).borderTopLeftRadius, inert: app.inert,
+      headerOpacity: getComputedStyle(app.querySelector('header')).opacity, h1: app.querySelector('h1')?.textContent.trim(), scrollTop: main ? main.scrollTop : null },
+    sheet: dlg ? { ...rel(dlg.getBoundingClientRect()), radius: getComputedStyle(dlg).borderTopLeftRadius, modal: dlg.getAttribute('aria-modal') } : null,
+    barBottom: rel(bar.getBoundingClientRect()).top + rel(bar.getBoundingClientRect()).height,
+    barBg: getComputedStyle(bar).backgroundColor, barFg: getComputedStyle(bar).color, island: island ? getComputedStyle(island).backgroundColor : null,
+    dim: getComputedStyle(dim).opacity, dim2: dim2 ? getComputedStyle(dim2).opacity : 'missing',
+    ind: dim.tagName === 'SPAN' && ind ? getComputedStyle(ind).backgroundColor : null,
+    active: document.activeElement.id || document.activeElement.getAttribute('aria-label') || document.activeElement.textContent.trim().slice(0, 30),
+    activeInDialog: !!(dlg && dlg.contains(document.activeElement)), activeInFab: !!document.activeElement.closest('[data-fab]')
+  };
+});
 for (const [vp, label] of [[{ width: 1440, height: 1000 }, 'desktop frame'], [{ width: 390, height: 844 }, 'phone width']]) {
   for (const scheme of ['light', 'dark']) {
-    await test(`ios: A/E ${label}, ${scheme}: New Task and Edit Task show the presenting card below the status bar, corners visible, toolbar hidden`, async () => {
+    await test(`ios: A/E ${label}, ${scheme}: New Task and Edit Task keep the full-size presenting screen; sheet below the status bar; inert, scroll, focus and indicator`, async () => {
       const { ctx, page } = await newPage({ viewport: vp, colorScheme: scheme }); await start(page, 'ios');
-      const geo = () => page.evaluate(() => {
-        const scr = document.querySelector('[data-ios-screen]'), z = parseFloat(getComputedStyle(scr).zoom) || 1, s0 = scr.getBoundingClientRect().top;
-        const app = document.querySelector('[data-layer="app"]'), dlg = document.querySelector('[data-layer="sheet"] [role="dialog"], [data-layer="edit"] [role="dialog"]');
-        const bar = [...scr.children].find(e => e.getAttribute('aria-hidden') === 'true' && e.querySelector('[data-status-dim]'));
-        const rel = e => (e.getBoundingClientRect().top - s0) / z;
-        return { appTop: rel(app), sheetTop: rel(dlg), barBottom: bar ? (bar.getBoundingClientRect().bottom - s0) / z : 0,
-          headerOpacity: getComputedStyle(app.querySelector('header')).opacity, radius: getComputedStyle(app).borderTopLeftRadius };
-      });
+      const fg = scheme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)';
+      const rest = await iosModal(page);
+      assert(rest.dim === '0' && rest.dim2 === '0' && !rest.app.inert, 'at rest: no dimming, app interactive ' + JSON.stringify(rest));
+      // State to preserve: Today scrolled part way down.
+      await page.evaluate(() => { document.querySelector('[data-layer="app"] main').scrollTop = 120; });
+      await page.waitForTimeout(150);
+      const before = (await iosModal(page)).app;
+      assert(before.scrollTop === 120, 'Today should scroll to 120, got ' + before.scrollTop);
+
+      const check = async (what, h1, scrollTop) => {
+        const g = await iosModal(page);
+        // Presenting screen: the actual screen, full size and in place, toolbar still shown.
+        assert(g.app.transform === 'none' && g.app.radius === '0px', `${what}: presenting screen scaled or rounded ` + JSON.stringify(g.app));
+        assert(Math.abs(g.app.top - rest.app.top) <= 0.5 && Math.abs(g.app.width - rest.app.width) <= 0.5 && Math.abs(g.app.height - rest.app.height) <= 0.5,
+          `${what}: presenting screen moved or resized ` + JSON.stringify({ rest: rest.app, now: g.app }));
+        assert(g.app.headerOpacity === '1' && g.app.h1 === h1, `${what}: presenting screen should be ${h1} with its toolbar ` + JSON.stringify(g.app));
+        if (scrollTop !== null) assert(g.app.scrollTop === scrollTop, `${what}: scroll position ${g.app.scrollTop}, expected ${scrollTop}`);
+        // Geometry: the sheet starts at the status bar bottom, full width, 37 pt corners, modal.
+        assert(g.sheet && Math.abs(g.sheet.top - g.barBottom) <= 1, `${what}: sheet top ${g.sheet && g.sheet.top} vs status bar bottom ${g.barBottom}`);
+        assert(Math.abs(g.sheet.width - g.screenW) <= 0.5 && g.sheet.radius === '37px' && g.sheet.modal === 'true', `${what}: sheet shape ` + JSON.stringify(g.sheet));
+        // Status bar: dimmed with the presenting screen; in the frame, foreground and Dynamic Island follow the appearance.
+        assert(g.dim === '1' && g.dim2 === '0', `${what}: status bar dimming ${g.dim}/${g.dim2}`);
+        if (g.frame) {
+          assert(scheme === 'dark' || g.barBg !== 'rgb(0, 0, 0)', `${what}: light status bar background should not be black, got ${g.barBg}`);
+          assert(g.barFg === fg && g.island === 'rgb(0, 0, 0)', `${what}: status bar foreground ${g.barFg}, island ${g.island}`);
+          assert(g.ind === fg, `${what}: home indicator ${g.ind}, expected ${fg}`);
+        }
+        // Inert background, focus in the sheet, and Tab never leaves it.
+        assert(g.app.inert && g.active === 'in-title' && g.activeInDialog, `${what}: inert ${g.app.inert}, focus ${g.active}`);
+        for (let i = 0; i < 12; i++) await page.keyboard.press('Tab');
+        assert((await iosModal(page)).activeInDialog, `${what}: Tab moved focus out of the sheet`);
+      };
+
       await page.locator('[data-fab] button').click(); await page.waitForTimeout(900);
-      let g = await geo();
-      assert(g.appTop >= g.barBottom - 0.5, `New Task: card top ${g.appTop} is under the status bar (${g.barBottom})`);
-      assert(g.sheetTop - g.appTop >= 8 && g.sheetTop - g.appTop <= 12, `New Task: ${g.sheetTop - g.appTop}px of card above the sheet`);
-      assert(g.headerOpacity === '0' && g.radius === '28px', 'New Task: toolbar should be hidden and the card rounded ' + JSON.stringify(g));
+      await check('New Task', 'Today', 120);
       await page.keyboard.press('Escape'); await page.waitForTimeout(800);
+      let g = await iosModal(page);
+      assert(!g.app.inert && g.dim === '0' && g.app.scrollTop === 120 && g.activeInFab, 'after New Task: interactive, undimmed, scroll kept, focus on Add task ' + JSON.stringify(g));
+
+      await page.evaluate(() => { document.querySelector('[data-layer="app"] main').scrollTop = 0; });
       await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(700);
       await page.getByRole('button', { name: 'Edit task' }).click(); await page.waitForTimeout(900);
-      g = await geo();
-      assert(g.appTop >= g.barBottom - 0.5 && g.sheetTop - g.appTop >= 8 && g.sheetTop - g.appTop <= 12 && g.headerOpacity === '0', 'Edit Task geometry ' + JSON.stringify(g));
+      await check('Edit Task', 'Renew car registration', null);
       await page.keyboard.press('Escape'); await page.waitForTimeout(800);
-      assert(await page.evaluate(() => getComputedStyle(document.querySelector('[data-layer="app"] header')).opacity) === '1', 'toolbar back after closing');
+      g = await iosModal(page);
+      assert(!g.app.inert && g.dim === '0' && g.app.h1 === 'Renew car registration' && g.active === 'Edit task', 'after Edit Task: back on Task Details, focus on Edit task ' + JSON.stringify(g));
       noProblems(page); await ctx.close();
     });
   }
 }
 
-await test('ios: D a dialog dims the status bar background with the content; F the home indicator follows the appearance in every state', async () => {
+await test('ios: D a dialog dims the status bar with the content; nested picker and Discard add a second dim over the sheet; F the home indicator follows the appearance', async () => {
   for (const scheme of ['light', 'dark']) {
     const { ctx, page } = await newPage({ colorScheme: scheme }); await start(page, 'ios');
-    const st = () => page.evaluate(() => {
-      const dim = document.querySelector('[data-status-dim]'), ind = [...document.querySelectorAll('[data-ios-screen] > [aria-hidden="true"]')].pop();
-      return { dim: getComputedStyle(dim).opacity, ind: getComputedStyle(ind).backgroundColor };
-    });
     const want = scheme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)';
-    let s = await st(); assert(s.dim === '0' && s.ind === want, `${scheme} Today ` + JSON.stringify(s));
+    let s = await iosModal(page); assert(s.dim === '0' && s.dim2 === '0' && s.ind === want, `${scheme} Today ` + JSON.stringify(s));
     await page.locator('[data-fab] button').click(); await page.waitForTimeout(800);
-    s = await st(); assert(s.ind === want, `${scheme} New Task indicator ` + s.ind);
+    s = await iosModal(page); assert(s.dim === '1' && s.dim2 === '0' && s.ind === want, `${scheme} New Task ` + JSON.stringify(s));
     await page.locator('[data-layer="sheet"] #in-title').fill('Keep');
     await page.getByRole('button', { name: /Pick a Date/ }).click(); await page.waitForTimeout(500);
-    s = await st(); assert(s.ind === want, `${scheme} date picker indicator ` + s.ind);
-    await page.keyboard.press('Escape'); await page.waitForTimeout(400); await page.keyboard.press('Escape'); await page.waitForTimeout(400);
-    s = await st(); assert(s.ind === want && s.dim === '0', `${scheme} discard over sheet ` + JSON.stringify(s));
+    s = await iosModal(page); assert(s.dim === '1' && s.dim2 === '1' && s.ind === want, `${scheme} date picker over the sheet ` + JSON.stringify(s));
+    assert(await page.evaluate(() => !!document.querySelector('[data-layer="sheet"]').closest('[inert]') || document.querySelector('[data-layer="sheet"]').inert), `${scheme}: sheet behind the picker should be inert`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    s = await iosModal(page); assert(s.dim === '1' && s.dim2 === '0', `${scheme} picker closed ` + JSON.stringify(s));
+    assert(await page.locator('[data-layer="sheet"] #in-title').inputValue() === 'Keep', `${scheme}: title lost after the picker`);
+    await page.keyboard.press('Escape'); await page.waitForTimeout(400);
+    s = await iosModal(page); assert(s.ind === want && s.dim === '1' && s.dim2 === '1', `${scheme} Discard over the sheet ` + JSON.stringify(s));
     await page.getByRole('button', { name: 'Discard' }).click(); await page.waitForTimeout(800);
+    s = await iosModal(page); assert(s.dim === '0' && s.dim2 === '0' && !s.app.inert, `${scheme} after Discard ` + JSON.stringify(s));
     await taskRow(page, 'Renew car registration').click(); await page.waitForTimeout(600);
     await page.getByRole('button', { name: 'Delete task' }).click(); await page.waitForTimeout(500);
-    s = await st(); assert(s.dim === '1' && s.ind === want, `${scheme} delete dialog ` + JSON.stringify(s));
+    s = await iosModal(page); assert(s.dim === '1' && s.dim2 === '0' && s.ind === want, `${scheme} delete dialog ` + JSON.stringify(s));
     assert(await page.evaluate(() => document.activeElement.textContent.trim()) === 'Cancel', 'focus on Cancel');
     await page.keyboard.press('Escape'); await page.waitForTimeout(500);
-    s = await st(); assert(s.dim === '0', 'dimming removed after closing');
+    s = await iosModal(page); assert(s.dim === '0', 'dimming removed after closing');
     assert(await page.evaluate(() => document.activeElement.getAttribute('aria-label')) === 'Delete task', 'focus back on Delete task');
     noProblems(page); await ctx.close();
   }
