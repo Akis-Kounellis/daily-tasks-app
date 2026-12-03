@@ -26,5 +26,7 @@ for (const platform of ['ios', 'android']) {
 for (const f of readdirSync(join(src, 'site'))) cpSync(join(src, 'site', f), join(dist, f), { recursive: true });
 
 const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version;
-writeFileSync(join(dist, 'build.txt'), `Daily Tasks web prototypes ${version}, built ${new Date().toISOString()}\n`);
+// On Cloudflare Pages the commit and branch are recorded too, so a deployment can be matched to its commit.
+const commit = process.env.CF_PAGES_COMMIT_SHA ? `, commit ${process.env.CF_PAGES_COMMIT_SHA} (${process.env.CF_PAGES_BRANCH})` : '';
+writeFileSync(join(dist, 'build.txt'), `Daily Tasks web prototypes ${version}, built ${new Date().toISOString()}${commit}\n`);
 console.log('Built dist/ (index, ios, android)');

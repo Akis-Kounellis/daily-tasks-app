@@ -8,7 +8,7 @@ Two interactive prototypes of the same to-do app, one following Apple's Human In
 | `/ios/` | Daily Tasks for iOS |
 | `/android/` | Daily Tasks for Android |
 
-These are web prototypes, not native apps. The native SwiftUI and Jetpack Compose apps in `../ios` and `../android` are a separate exploration and aren't needed for these pages.
+These are web prototypes, not native apps. They are live at [https://daily-tasks-app-489.pages.dev/](https://daily-tasks-app-489.pages.dev/) ([iOS](https://daily-tasks-app-489.pages.dev/ios/), [Android](https://daily-tasks-app-489.pages.dev/android/)). The native SwiftUI and Jetpack Compose apps in `../ios` and `../android` are functional implementations of the same product, not released to the app stores; they aren't needed for these pages.
 
 ## Architecture
 

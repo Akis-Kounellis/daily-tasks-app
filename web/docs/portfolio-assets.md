@@ -87,7 +87,7 @@ To make, by cropping the captures above. Each pairs the iOS and Android version 
 | --- | --- | --- |
 | Filters: segmented control vs filter chips | `ios/02-today.png` | `android/02-today.png` |
 | Add button: floating "New Task" button vs FAB | `ios/02-today.png` | `android/02-today.png` |
-| New task: sheet over a scaled-back page vs bottom sheet | `ios/04-new-task.png` | `android/04-new-task.png` |
+| New task: large sheet over the dimmed screen vs bottom sheet | `ios/04-new-task.png` | `android/04-new-task.png` |
 | Text fields and errors | `ios/05-validation.png` | `android/05-validation.png` |
 | Date picker: inline calendar card vs Material modal date picker | `ios/06-date-picker.png` | `android/06-date-picker.png` |
 | Edit: sheet vs full-screen dialog | `ios/08-edit.png` | `android/08-edit.png` |
@@ -113,4 +113,4 @@ These exist as real design files in `prototype/`. Open them on the Claude Design
 ## 8. Not to use as final screens
 
 - `prototype/` explorations of directions that were not chosen.
-- The native SwiftUI and Jetpack Compose screenshots on the `screenshots-ios` and `screenshots-android` branches. They show a separate native build, not the web prototypes this case study presents. Use them only if the case study explicitly covers the native exploration.
+- Native SwiftUI and Jetpack Compose screenshots: use only the approved sets on `screenshots-ios` and `screenshots-android` (never `-candidate` or `-review` captures), and label them as native. They are not the web prototypes. Captures in this list that predate 3 December show the earlier iOS sheet presentation; retake them from production before using them as current. Use them only if the case study explicitly covers the native exploration.

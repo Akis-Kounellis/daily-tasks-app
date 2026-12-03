@@ -1,9 +1,9 @@
-# UAT refinements, 2 December 2026 (branch `uat-refinement`)
+# UAT refinements, 2 and 3 December 2026 (merged into `main`)
 
 The approved refinements from the final senior design review (findings A to H), the Screenshot Quality Gate, and the
-restoration of the Android review screenshots. The branch is **not merged** into `main` and **not deployed to
-production**. It has a Cloudflare preview for manual UAT. Nothing here claims production readiness, WCAG
-conformance or a commercial release. Automated results are not manual UAT results; the manual tests are in
+restoration of the Android review screenshots, plus MUAT-01 and OBS-04 from manual UAT on 3 December. The branch was
+merged into `main` by fast-forward on 3 December 2026 and deployed to the production web prototypes. Nothing here
+claims production readiness, WCAG conformance, complete manual UAT or a commercial release. Automated results are not manual UAT results; the manual tests are in
 `Daily-Tasks-Final-UAT.xlsx` (delivered separately), and every one of them starts as Not Run.
 
 ## Findings and changes
@@ -15,6 +15,8 @@ conformance or a commercial release. Automated results are not manual UAT result
 | C | Completing or reopening from Task Details showed an Undo toast or snackbar, and a list Undo could reverse a later change | All four | The details button reused the list's Undo flow | From Task Details, the change is confirmed in place (button label, Status row, an announcement) with no toast or snackbar, and any pending list Undo is closed. List Undo only reverses the change it was offered for. List completion, progress, grouping, persistence, "All done for today", delete confirmation, swipe-to-delete and delete Undo are unchanged |
 | D | iOS web dialogs (Delete, About) did not dim the status bar | iOS web | The dim layer started below the status bar | A dim layer over the status bar background fades in with the dialog; the clock and icons stay above it |
 | E | iOS web, Edit Task sheet: as A | iOS web | As A | As A |
+| MUAT-01 | Manual UAT, 3 December: the card stack from A and E (black status bar, a grey strip of the scaled page, the Dynamic Island merged into the bar) differed from native iOS 26.2 | iOS web | The web modelled the older card-stack convention | Supersedes the A and E change: the presenting screen (Today or Task Details) stays full size and in place, dimmed; the sheet starts directly below the status bar with 37 pt corners; the status bar dims with the screen and its icons follow the appearance; the date picker and Discard over a sheet add a second dim step. Sheet styling, inertness, focus, scroll and reduced motion are kept (commit `3ebd638`) |
+| OBS-04 | Android capture `android-29` measured 2.35:1 at first, 4.18:1 three seconds later | Android test tooling only | System UI readiness after the font-scale and theme changes, not the app | The New Task sheet captures wait up to 5 s, recorded in `status-bar-timing.txt`, for the icons the app requests; the 3:1 threshold and every capture are unchanged (commit `1757f84`) |
 | F | iOS web home indicator turned white over light sheets | iOS web | It was set to white whenever a sheet was open | It follows the appearance only: black in light, white in dark |
 | G | Android web scrim stopped below the status bar for the New Task sheet, the date picker and dialogs | Android web | The status bar sat above the scrim | A scrim-coloured layer over the status bar background fades with the scrim |
 | H | Android web large app bar could rest half collapsed, with the date line cut | Android web | No snapping after scrolling stopped | The large title fades as it collapses, and the bar settles fully open or fully collapsed 150 ms after scrolling stops (instantly with reduced motion), as native Compose does. It doesn't snap while a finger is on the screen |
@@ -25,7 +27,7 @@ Native iOS sheets, alerts and the home indicator are rendered by the system and 
 
 | Finding | iOS web | Android web | iOS native | Android native |
 | --- | --- | --- | --- | --- |
-| A, E sheet presentation | Changed | n/a | System sheet (unchanged) | n/a |
+| A, E, MUAT-01 sheet presentation | Changed (native composition) | n/a | System sheet (unchanged) | n/a |
 | B header colour | n/a | Changed | n/a | Changed |
 | C details completion | Changed | Changed | Changed | Changed |
 | D dialog dimming | Changed | n/a (see G) | System alert (unchanged) | n/a |
@@ -48,6 +50,8 @@ direct announcement call; its Status row is a polite live region, so TalkBack is
 | Suite | Where | Result |
 | --- | --- | --- |
 | Web: 93 existing tests plus 17 new (Chromium, axe-core) | Locally, 2 December 2026 | 110 of 110 passed. The 17 new tests were also run against `main` (830313c): all 17 failed there, so each one detects its finding |
+| Web after MUAT-01 (the five sheet tests rewritten, none removed) | Locally and run 47137860097, 3 December 2026 | 110 of 110 passed. The rewritten tests fail against the card stack |
+| Android UI tests and the gate after OBS-04 | Screenshots run 47137867425, 3 December 2026 | 17 of 17; gate passed on 46 captures |
 | Screenshot Quality Gate tests (valid and invalid inputs, publishing, promotion) | Locally | 26 of 26 passed |
 | The gate on real captures | Locally | The approved Android (16 tests) and iOS (14 tests) sets passed; the black run published as `77ab8f4` was rejected |
 | Native builds, unit and UI tests, screenshots | GitHub Actions on this branch | Recorded in the delivery report with run ids; not repeated here |
@@ -76,9 +80,9 @@ Safari: Safari on macOS and Mobile Safari are manual UAT environments in the wor
   physical device.
 - OBS-03: the Android empty state is slightly tighter than the web prototype. Recorded only.
 
-## Statements now out of date (not edited)
+## Statements that were out of date
 
-The published case study and presentation were not changed. These statements no longer match this branch:
+On 3 December the README, `case-study.md`, `design-comparison.md` and `portfolio-assets.md` were corrected. The presentation and the published Claude Doc case study are updated separately. These were the statements:
 
 - `web/docs/case-study.md`, "Feedback and error prevention": "Completing or deleting a task offers Undo". Completing
   from the list still does; completing from Task Details now confirms in place without Undo.

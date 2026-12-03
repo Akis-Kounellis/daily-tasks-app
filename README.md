@@ -1,6 +1,8 @@
 # Daily Tasks
 
-**Daily Tasks** is a small to-do app with a mascot called Tally, designed for both iOS and Android. The main deliverable is a pair of interactive web prototypes (`web/`), one per platform, built for a portfolio case study. The repository also holds the original design prototypes and an exploratory native build of each app.
+**Daily Tasks** is a small to-do app with a mascot called Tally, designed for both iOS and Android. The main deliverable is a pair of interactive web prototypes (`web/`), one per platform, built for a portfolio case study. The repository also holds the original design prototypes and a functional native implementation of each app (SwiftUI and Jetpack Compose).
+
+**Status: functional implementations, not released to the app stores.** The web prototypes are public demonstrations: [landing page](https://daily-tasks-app-489.pages.dev/), [iOS](https://daily-tasks-app-489.pages.dev/ios/), [Android](https://daily-tasks-app-489.pages.dev/android/). `main` is the canonical source; `native-sync` and `uat-refinement` are earlier working branches, kept for their history.
 
 | Folder | What it is |
 | --- | --- |
@@ -10,7 +12,7 @@
 | `store/` | Privacy policy, App Store and Google Play listing text, store graphics and the release checklist. |
 | `prototype/` | The design prototypes (Material 3 and iOS) the apps are built from. |
 
-Every push to `main` builds and checks both apps on GitHub Actions (iOS build and unit tests; Android unit tests, lint and build), runs the UI tests on an iOS Simulator and an Android emulator, and refreshes the screenshots on the `screenshots-ios` and `screenshots-android` branches. Run on any other branch, the Screenshots workflow publishes to `screenshots-ios-review` and `screenshots-android-review` instead, so the approved captures stay until the new ones are reviewed. A manual run can be limited to one app. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
+Every push to `main` that changes an app builds and checks it on GitHub Actions (iOS build and unit tests; Android unit tests, lint and build), runs the UI tests on an iOS Simulator and an Android emulator, and passes the captures through the Screenshot Quality Gate ([`ci/screenshot-gate/`](ci/screenshot-gate/README.md)). Captures that pass are published to `screenshots-ios-candidate` and `screenshots-android-candidate`; a run that fails publishes nothing. The approved branches, `screenshots-ios` and `screenshots-android`, change only when a person runs **Promote screenshots** after reviewing a candidate set. Run on any other branch, the Screenshots workflow publishes to the `-review` branches instead. A manual run can be limited to one app. Store release isn't planned; if that changes, follow [`store/release-checklist.md`](store/release-checklist.md). The web prototypes have their own checks (`.github/workflows/web.yml`).
 
 ## The prototypes
 
@@ -60,7 +62,7 @@ Then open:
 
 - Welcome screen on first launch, saved after "Get Started"
 - Today view with progress, filters (All, Active, Completed) and collapsible sections: Overdue, Today, Upcoming, No Date, Completed
-- Complete and reopen tasks, with Undo
+- Complete and reopen tasks: from the Today list with Undo; from Task Details the change is confirmed in place (button label, status and an announcement), without Undo
 - Task details, edit, delete (with confirmation and Undo)
 - New task with title, notes and due date (Today, Tomorrow, Pick a date, No date) and a calendar picker
 - Validation: required title, due date cannot be in the past
@@ -133,9 +135,13 @@ Each native app follows its approved web prototype in behaviour and design, in n
 
 **Testing.** Unit tests cover storage (damaged and unreadable files), the save queue, day changes and the task rules. UI tests drive the real apps through create and edit, complete and Undo, delete and Undo (iOS also swipe and full swipe), recovery from an unreadable file and persistence across launches, and capture the screens reviewed against the web prototypes. On Android they also check the New task sheet with the keyboard (below the status bar, validation, keyboard dismissed) and the status bar icon contrast. **Not yet tested:** VoiceOver and TalkBack on a device, physical devices in general, landscape, and leaving an app open across a real midnight (the day change is covered by unit tests and the system notification, not by a UI test).
 
-### Verification status (1 December 2026)
+### Current status (3 December 2026)
 
-This records what has been checked on `native-sync`, and how. Passing tests and builds are not accessibility results: WCAG 2.2 AA was the design and evaluation target for the web prototypes, and conformance has not been established for them or for the native apps. Nothing here was tested with TalkBack, VoiceOver, on a physical device or by disabled users.
+The UAT refinements below were merged into `main` by fast-forward on 3 December 2026. Test counts: web 110 (Playwright and axe-core, Chromium, including 36 axe runs); Android 15 unit tests, lint and 17 instrumented UI tests; iOS 11 unit tests and 15 UI tests. Before the merge they passed on `uat-refinement`: web 110 of 110 (run 47137860097) and Android UI 17 of 17 with the gate passing (run 47137867425), both on the merged code; iOS unit tests 11 of 11 (run 47121838656) and UI tests 15 of 15 with the gate passing (run 47121831494), on 38190e1, whose `ios/` is the same as the merged code. The merge to `main` runs everything again; the delivery report records those runs. Automated results are not manual results: manual UAT, VoiceOver and TalkBack, Safari and Mobile Safari, and physical devices are still outstanding, and no WCAG conformance, user validation or production readiness is claimed.
+
+### Verification status (1 December 2026, historical)
+
+This records what had been checked on `native-sync` at that date, and how. Passing tests and builds are not accessibility results: WCAG 2.2 AA was the design and evaluation target for the web prototypes, and conformance has not been established for them or for the native apps. Nothing here was tested with TalkBack, VoiceOver, on a physical device or by disabled users.
 
 | Area | Implemented | Verified automatically | Reviewed from captures | Not yet verified |
 | --- | --- | --- | --- | --- |
@@ -153,9 +159,9 @@ This records what has been checked on `native-sync`, and how. Passing tests and 
 
 **Test counts at `feccdc2`.** Android: 15 unit tests (the Gradle unit test task passed; per-test reports are in the build's `android-outputs` artifact) and 16 instrumented tests ("OK (16 tests)" on the emulator), lint 0 errors and 10 warnings (dependency versions and one existing API note, unchanged). iOS: 25 (11 unit, 14 UI), last run on 25 November 2026 and not rerun, as nothing in `ios/` changed. Web: 93, not rerun, as nothing in `web/` changed. `SaveQueueTest.writesNeverOverlapAndTheLatestValueWins` submits 200 values and checks that no two writes overlap, that writes keep their order, that the last value is written and that waiting values are merged.
 
-### UAT refinements (2 December 2026, branch `uat-refinement`, not merged)
+### UAT refinements (2 and 3 December 2026, merged into `main` on 3 December)
 
-Findings A to H from the final senior design review, a Screenshot Quality Gate for the Screenshots workflow, and the restoration of the Android review screenshots. See [`web/docs/uat-refinement.md`](web/docs/uat-refinement.md) and [`ci/screenshot-gate/README.md`](ci/screenshot-gate/README.md). The UI test counts become Android 17 and iOS 15 (one new test each, for completing from Task Details). The web suite has 110 tests. Manual UAT has not been run.
+Findings A to H from the final senior design review, a Screenshot Quality Gate for the Screenshots workflow, and the restoration of the Android review screenshots. From manual UAT on 3 December: MUAT-01, the iOS web New Task and Edit Task sheets now follow the native iOS 26.2 large sheet (the screen behind stays full size and is dimmed; the sheet starts directly below the status bar), and OBS-04, the Android sheet captures now wait, bounded and recorded, for the status bar icons the app requests. See [`web/docs/uat-refinement.md`](web/docs/uat-refinement.md) and [`ci/screenshot-gate/README.md`](ci/screenshot-gate/README.md). The UI test counts become Android 17 and iOS 15 (one new test each, for completing from Task Details). The web suite has 110 tests. Manual UAT has not been run.
 
 Kept native on purpose: the iOS toast and the Android snackbar each use their platform's timing; on Android, deleting is done from the task details; the date pickers are the system ones. Web-only features (Reset demo, the platform switch, device frames, the 404 page and the browser-specific accessibility fixes D-04 to D-06) are not part of the apps.
 

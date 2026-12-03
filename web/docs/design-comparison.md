@@ -27,7 +27,7 @@ The **Reason** column describes the platform convention each choice follows. Bef
 | Filters | Segmented control (All, Active, Completed) | Filter chips | iOS uses segmented controls to switch between views of one list; Material uses filter chips |
 | List | Inset grouped list with rounded groups | Full-width Material list with section headers and count badges | Platform list styles |
 | Add a task | Floating "New Task" button, bottom right | Floating action button (+), bottom right | The FAB is Material's primary action. On iOS, the floating button was moved to the bottom right at the designer's request, matching the Android position |
-| New task | Sheet sliding up over a scaled-back page | Modal bottom sheet | iOS page sheets and Material bottom sheets are each platform's way to create content in context |
+| New task | Large sheet sliding up over the dimmed screen it was opened from, which stays full size (as iOS 26) | Modal bottom sheet | iOS page sheets and Material bottom sheets are each platform's way to create content in context |
 | Due date choice | List rows (Today, Tomorrow, Pick a Date..., No Date) with a checkmark | Chips with a check icon | iOS uses checkmark lists for single choice in forms; Material uses chips |
 | Date picker | Inline calendar card with Cancel and Done | Material 3 modal date picker with header, Cancel and OK | Each platform's calendar pattern |
 | Edit task | Sheet with close (X) and confirm (checkmark) buttons | Full-screen dialog with Save | Material recommends full-screen dialogs for longer edit forms on phones; iOS uses sheets |

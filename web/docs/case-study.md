@@ -1,6 +1,6 @@
 # Daily Tasks: Cross-Platform Interactive Prototypes
 
-*Case study draft, 21 November 2026. A snapshot of the working draft kept as a Claude Doc; edit the doc and refresh this copy when it changes.*
+*Case study draft, first written 21 November 2026; facts updated on 3 December 2026 to match the final implementation on `main` (sheet presentation, Undo, native status, test counts, links). The working draft is kept as a Claude Doc; the italic prompts below are still for the author.*
 
 **Draft for review.** Every statement below comes from the project's code, commit history, test results and documentation. Nothing about research, users or outcomes has been added. Where the case study needs facts only you have, such as your reasoning, timeline or feedback from others, it says so in *italics*, and the full list is in the last section.
 
@@ -17,7 +17,7 @@ The project was built with AI-assisted development: I set the direction, made th
 | Platforms | iOS and Android, as web prototypes for phone and desktop browsers |
 | Design systems | Apple HIG (iOS 26 design language), Material Design 3 |
 | Built with | HTML, CSS and JavaScript; React 18 (self-hosted); browser storage |
-| Testing | Playwright and axe-core, run automatically on every change |
+| Testing | Web: Playwright and axe-core (110 tests). Native: XCTest and XCUITest on an iOS Simulator, JUnit and Compose UI tests on an Android emulator. All run automatically on GitHub Actions |
 | Timeline | *November 2026, from the first commit (8 Nov) to the current version (21 Nov). Add any earlier design work.* |
 
 ## 2. Problem & Design Objectives
@@ -61,7 +61,7 @@ The design started with the Android version in Material 3, then the same app was
 
 **Structure.** One main screen, Today, answers "what needs my attention now?". Tasks are grouped into Overdue, Today, Upcoming, No date and Completed, with a progress bar and three filters (All, Active, Completed). Details, new task and edit task sit one step away.
 
-**Feedback and error prevention.** Every action confirms itself. Completing or deleting a task offers Undo, and deleting or discarding unsaved text asks first. The title is required and past dates are refused, with messages that say how to fix the problem. Edits to an already overdue task keep its existing date.
+**Feedback and error prevention.** Every action confirms itself. Completing a task from the Today list, and deleting a task, offer Undo. Completing or reopening from Task Details is confirmed in place, by the button's label, the status and an announcement, without a redundant Undo message. Deleting or discarding unsaved text asks first. The title is required and past dates are refused, with messages that say how to fix the problem. Edits to an already overdue task keep its existing date.
 
 **Every state is designed.** First-run welcome, loading, load error with retry, save error, empty list, an empty filter, and "All done for today" each have their own screen or message, so the app never shows a blank or broken view.
 
@@ -79,7 +79,7 @@ The two versions share everything a user would recognise as "the product" and di
 | --- | --- | --- |
 | Filters | Segmented control | Filter chips |
 | Task list | Inset grouped list | Material list with section headers and count badges |
-| New task | Sheet over a scaled-back page | Modal bottom sheet |
+| New task | Large sheet over the dimmed screen it came from, which stays full size (as on iOS 26) | Modal bottom sheet |
 | Edit task | Sheet | Full-screen dialog |
 | Date picker | Inline calendar card | Material 3 modal date picker |
 | Feedback | Floating toast | Snackbar |
@@ -101,14 +101,14 @@ Claude did most of the building; I steered, checked and decided. The work moved 
 **How the project moved:**
 
 1. **Design prototypes (canvas).** Material 3 version first, then "the same exact app but with Apple's design system". I asked for a bug review and a WCAG review, asked for the iOS add button to move to the right, and asked Claude to check that Tally's colours matched the Android version (it compared 122 colour values per theme and found no differences).
-2. **Native exploration.** Claude built native SwiftUI and Jetpack Compose versions with automated builds. I later decided not to publish to the app stores. That code stays in the repository as an exploration, not part of this case study.
+2. **Native implementations.** Claude built native SwiftUI and Jetpack Compose versions, later synchronised with the approved web prototypes, with automated builds, unit tests, UI tests and screenshot capture. I decided not to publish them to the app stores: they are functional implementations, not released apps.
 3. **Web prototypes, in six phases I defined:** audit, core functionality, platform adaptations, accessibility and QA, deployment preparation, and documentation. Each phase was verified before the next began.
 
 **What Claude did:**
 
 - **Implementation:** moved duplicated logic into one shared core; added saving, Reset demo, routes and a responsive layout; self-hosted React and the fonts so the site makes no third-party requests.
 - **Debugging:** for example, tasks weren't saving because the design runtime's update method doesn't pass the previous state, so the save logic had to compare against the last saved copy instead.
-- **Testing:** wrote 44 automated tests and ran them on every change.
+- **Testing:** wrote the automated tests and ran them on every change (44 at the first web release; 110 web tests, plus the native unit and UI tests, in the final version).
 - **Repetitive work:** screenshot capture, documentation drafts and the release workflows.
 
 **Where human judgement mattered:**
@@ -121,7 +121,7 @@ Claude did most of the building; I steered, checked and decided. The work moved 
 
 ## 7. Accessibility & Quality Assurance
 
-The target was WCAG 2.2 AA, and the rule was to test rather than assume. All 44 automated tests pass with 0 axe-core violations across 32 checked screens and states. Screen-reader and real-device testing haven't been done yet, so the prototypes are not claimed to be WCAG compliant.
+The target was WCAG 2.2 AA, and the rule was to test rather than assume. In the final version all 110 web tests pass, including 36 axe-core runs with 0 violations, in Chromium. Screen-reader, Safari and real-device testing haven't been done yet, so the prototypes are not claimed to be WCAG compliant.
 
 **What was tested:**
 
@@ -144,14 +144,14 @@ The full report, with every measurement, is in [`accessibility-report.md`](acces
 
 ## 8. Final Interactive Prototypes
 
-Both prototypes are complete, tested and ready to publish as a free static site on Cloudflare Pages.
+Both prototypes are published as a free static site on Cloudflare Pages. They are public demonstrations, not released native apps.
 
 | | iOS | Android |
 | --- | --- | --- |
-| Link | *Add after publishing, e.g. …/ios/* | *Add after publishing, e.g. …/android/* |
+| Link | [daily-tasks-app-489.pages.dev/ios/](https://daily-tasks-app-489.pages.dev/ios/) | [daily-tasks-app-489.pages.dev/android/](https://daily-tasks-app-489.pages.dev/android/) |
 | Design language | Apple HIG, iOS 26 | Material Design 3 |
 
-**What visitors can do:** create, edit, date, complete (with Undo), filter and delete (with Undo) tasks; switch between light, dark and system appearance; switch to the other platform's version; and choose Reset demo to start over. Changes are saved in their browser only.
+**What visitors can do:** create, edit, date, complete (with Undo from the list), filter and delete (with Undo) tasks; switch between light, dark and system appearance; switch to the other platform's version; and choose Reset demo to start over. Changes are saved in their browser only.
 
 **How it appears:** on a laptop, each prototype sits in a device frame with links to the other version. On a phone, or inside a Framer embed, it fills the screen.
 
@@ -167,7 +167,7 @@ Both prototypes are complete, tested and ready to publish as a free static site 
 
 **Limitations**
 
-- These are web prototypes, not native apps: no notifications, widgets, haptics, sync or system font-size support.
+- The web prototypes are not native apps: no notifications, widgets, haptics, sync or system font-size support. The native apps exist but are not released to the app stores and have not been tested on physical devices.
 - Tasks have dates but no times.
 - Data lives in one browser only.
 - No user research, usability testing or screen-reader testing has been done.
@@ -185,6 +185,6 @@ These gaps can't be filled from the project files. Each one would make the case 
 - [ ] Any feedback from other people, even informal, or a clear statement that there was none (section 2)
 - [ ] Earlier design work, sketches or references from before the first commit on 8 November (section 1)
 - [ ] A specific moment where you corrected or redirected the AI (section 6)
-- [ ] The two public links, after publishing on Cloudflare Pages (section 8)
+- [x] The two public links, after publishing on Cloudflare Pages (section 8)
 - [ ] Key learnings, in your own words (section 9)
 - [ ] Optional: a VoiceOver or TalkBack pass on your own phone, which would let section 7 report real screen-reader results

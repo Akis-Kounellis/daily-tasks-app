@@ -219,13 +219,14 @@ The pre-release user acceptance test found twelve defects (D-01 to D-12, no P0 o
 
 Forced colours were checked with Chromium's emulation only, not in Windows High Contrast itself.
 
-### UAT refinements (2 December, branch `uat-refinement`)
+### UAT refinements (2 and 3 December, merged into `main`)
 
 Findings A to H from the final senior design review; details and traceability in [`uat-refinement.md`](uat-refinement.md). The accessibility-relevant ones:
 
 | ID | Change | Automated check | Still needs a person |
 | --- | --- | --- | --- |
 | C | Completing or reopening from Task Details confirms in place: the button's label changes, focus stays on it, and the live region announces "Task completed" or "Task reopened" once. No toast, so there is no timed Undo to reach | Focus stays on the button; the live region text changes once; no Undo appears; the change is saved | VoiceOver and TalkBack: that the announcement is heard once, with no duplicate from the button's new label |
+| MUAT-01 | iOS sheets keep the screen behind full size, dimmed and inert, and outside the accessibility tree; focus starts in Title, stays in the sheet and returns to the opener; the date picker and Discard over a sheet add a second dim step | Inertness, Tab containment, focus in and back, scroll kept, dim levels, home-indicator colour (light and dark, framed and phone width) | Safari, Mobile Safari and VoiceOver |
 | D, G | Dialogs and sheets dim the status bar with the rest of the screen, so the content behind is consistently de-emphasised | The dim layer's opacity with each dialog and sheet; focus moves to Cancel and back to the opener | Visual check in Safari and on phones |
 | H | The Android large title fades as it collapses, and the bar never rests half collapsed with cut text; with reduced motion it settles instantly | Settling after a 30% and a 70% scroll, also with reduced motion | Touch scrolling on a phone |
 
