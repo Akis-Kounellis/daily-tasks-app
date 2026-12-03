@@ -134,7 +134,8 @@ class ScreenshotTest {
         TestSupport.setSystemDark(false)
         plain()
         compose.waitForText("No tasks yet")
-        screenshot(compose, "android-51-empty")
+        // Captured only once the text is steadily on screen (run 47121831494 captured a frame without the app).
+        TestSupport.screenshotOnceOnScreen(compose, scenario!!, "android-51-empty", "No tasks yet")
 
         // One completed task, Active filter: "All caught up" with no button and no All done card (D-03).
         scenario?.close()

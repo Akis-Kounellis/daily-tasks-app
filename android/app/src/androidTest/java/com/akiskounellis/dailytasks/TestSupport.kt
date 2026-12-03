@@ -75,6 +75,70 @@ object TestSupport {
         return bitmap
     }
 
+    /**
+     * Captures [name] once [text] is really on screen. The capture comes from the system's compositor, so the text being
+     * in the app's UI tree (and Compose being idle) doesn't prove the app's frame is showing yet: in run 47121831494 the
+     * empty state was captured as a frame with nothing of the app in it. After the usual settle time this captures until
+     * the pixels inside the text's bounds are not one flat colour and are unchanged from the previous capture, every
+     * 250 ms for up to 5 s, and fails if that never happens. What it found is written to capture-readiness.txt, which
+     * android/ci/ui-tests.sh prints to the job log.
+     */
+    fun screenshotOnceOnScreen(compose: ComposeTestRule, scenario: ActivityScenario<*>, name: String, text: String) {
+        compose.waitForIdle()
+        Thread.sleep(800)
+        dismissSystemDialogs()
+        val bounds = compose.onAllNodesWithText(text).fetchSemanticsNodes().first().boundsInWindow
+        val origin = IntArray(2)
+        scenario.onActivity { activity -> activity.window.decorView.getLocationOnScreen(origin) }
+        val area = android.graphics.Rect(
+            origin[0] + bounds.left.toInt(), origin[1] + bounds.top.toInt(),
+            origin[0] + bounds.right.toInt(), origin[1] + bounds.bottom.toInt(),
+        )
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val start = System.currentTimeMillis()
+        var captures = 0
+        var firstShowedText: Boolean? = null
+        var previous: IntArray? = null
+        var shot: Bitmap? = null
+        var ready = false
+        while (true) {
+            val current = automation.takeScreenshot()
+            captures++
+            if (current != null) {
+                val pixels = pixelsIn(current, area)
+                val detail = hasDetail(pixels)
+                if (firstShowedText == null) firstShowedText = detail
+                ready = detail && previous?.contentEquals(pixels) == true
+                previous = pixels
+                shot = current
+            }
+            if (ready || System.currentTimeMillis() - start >= 5_000) break
+            Thread.sleep(250)
+        }
+        val waited = System.currentTimeMillis() - start
+        val first = when (firstShowedText) { true -> "showed the text"; false -> "did NOT show the text"; null -> "failed" }
+        File(context.getExternalFilesDir(null), "capture-readiness.txt").appendText(
+            "$name: first capture after the usual 800 ms $first; " +
+                (if (ready) "on screen and steady after a further $waited ms" else "not steadily on screen within $waited ms") +
+                " ($captures captures)\n",
+        )
+        if (!ready) throw AssertionError("$name: \"$text\" is in the UI tree but wasn't steadily on screen within 5 s")
+        save(name, shot!!)
+    }
+
+    /** Every second pixel of [area] in [shot] (empty when the area is off screen). */
+    private fun pixelsIn(shot: Bitmap, area: android.graphics.Rect): IntArray {
+        val r = android.graphics.Rect(area)
+        if (!r.intersect(0, 0, shot.width, shot.height)) return IntArray(0)
+        val out = ArrayList<Int>()
+        for (y in r.top until r.bottom step 2) for (x in r.left until r.right step 2) out.add(shot.getPixel(x, y))
+        return out.toIntArray()
+    }
+
+    /** True when [pixels] aren't one flat colour: something with at least 3:1 contrast, such as text, is drawn there. */
+    private fun hasDetail(pixels: IntArray): Boolean =
+        pixels.isNotEmpty() && pixels.any { contrast(it, pixels[0]) >= 3.0 }
+
     fun save(name: String, bitmap: Bitmap) {
         val dir = File(context.getExternalFilesDir(null), "ui-screens").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
