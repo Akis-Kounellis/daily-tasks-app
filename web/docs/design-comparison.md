@@ -39,7 +39,7 @@ The **Reason** column describes the platform convention each choice follows. Bef
 | Text case | Title Case for buttons and titles ("Mark as Complete") | Sentence case ("Mark as complete") | Apple and Google writing guidelines |
 | Colours | Apple system colours, using the Increase Contrast values where the defaults fall under 4.5:1; terracotta as the tint | Material 3 colour roles from theme 1c (terracotta) | Each platform's colour system, with the same brand colour |
 
-**Under product-owner review (PO-01, 2 December 2026).** On the Android web prototype the progress row and filter chips stay pinned under the app bar while the list scrolls; in the native Android app the date line, progress and filters scroll away with the list. This difference already existed. It has not been approved as intentional and is listed for a decision in manual UAT. See [`uat-refinement.md`](uat-refinement.md).
+**Approved platform-specific difference (PO-01, 3 December 2026).** On the Android web prototype the progress row and filter chips stay pinned under the app bar while the list scrolls; in the native Android app the date line, progress and filters scroll away with the list. Rationale: native Android follows the standard Compose large top app bar, in which everything below the bar belongs to the scrolling list, as in other Material 3 apps, and gives the list more of a phone's height; the web prototype keeps progress and filters pinned so they stay in view inside a browser or device frame. Both are Material 3 patterns, and neither changes what a person can do. See [`uat-refinement.md`](uat-refinement.md).
 
 ## Not implemented
 

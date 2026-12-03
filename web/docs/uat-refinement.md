@@ -35,10 +35,10 @@ Native iOS sheets, alerts and the home indicator are rendered by the system and 
 | G scrim coverage | n/a | Changed | n/a | System scrim (unchanged) |
 | H no half-collapsed bar | n/a | Changed | n/a | Compose snapping (unchanged) |
 
-**Parity difference for product-owner review (PO-01).** This difference already existed and is unchanged. It needs a
-product-owner decision in manual UAT; it has not been approved as intentional. On the Android web prototype, the
-progress row and filter chips stay pinned under the app bar while the list scrolls. In the native Android app, the
-date line, progress and filters are the first item of the list and scroll away with it.
+**Platform-specific difference, approved (PO-01, product-owner decision of 3 December 2026).** On the Android web
+prototype, the progress row and filter chips stay pinned under the app bar while the list scrolls. In the native Android
+app, the date line, progress and filters are the first item of the list and scroll away with it. Rationale: native Android follows the standard Compose large top app bar, in which everything below the bar belongs to the scrolling list, as in other Material 3 apps, and gives the list more of a phone's height; the web prototype keeps progress and filters pinned so they stay in view inside a browser or device frame. Both are Material 3 patterns, and neither changes what a person can do. No
+implementation change.
 
 **Announcement wording (C).** Web and native iOS announce "Task completed" or "Task reopened". Native Android has no
 direct announcement call; its Status row is a polite live region, so TalkBack is expected to read the new status
@@ -70,15 +70,25 @@ Safari: Safari on macOS and Mobile Safari are manual UAT environments in the wor
 - The Screenshot Quality Gate is described in [`ci/screenshot-gate/README.md`](../../ci/screenshot-gate/README.md),
   including what it cannot detect. Runs on this branch publish to the `-review` branches; runs on `main` publish to
   `-candidate` branches; the approved branches change only by manual promotion after visual review.
-- Observation: `screenshots-ios` (published from `main` for app commit `42a82dc`) holds the 8 launch captures but none
-  of the 25 UI-test captures. The old export step hid this. The gate now rejects such a run.
+- Observation (OBS-02, closed 3 December 2026): `screenshots-ios` (published from `main` for app commit `42a82dc`) held the
+  8 launch captures but none of the 25 UI-test captures. The old export step hid this; the gate now rejects such a run.
+- Approved sets, 3 December 2026: after the product owner's visual review, the gated captures of Screenshots run
+  47145332327 (attempt 2, app commit `0fdc300`) were promoted by the Promote screenshots workflow: `screenshots-ios` @
+  `6090359` (33 captures, from candidate `de5df18`, 15 of 15 UI tests) and `screenshots-android` @ `fea35ce` (46 captures,
+  from candidate `d4ae99c`, 17 of 17 UI tests). Each approved tree is identical to its candidate, so the SHA-256 values in
+  `PROVENANCE.md` still hold. Both promotions appended a commit; nothing was force-pushed. This closes OBS-02.
 
 ## Open items
 
-- PO-01: the pinning difference above, for product-owner review.
-- OBS-01: mixed status bar icon colours in Android capture 14 (light app on a dark system). Still open; needs a
-  physical device.
-- OBS-03: the Android empty state is slightly tighter than the web prototype. Recorded only.
+- PO-01: approved on 3 December 2026 as an intentional platform-specific difference (above). Closed; no change.
+- OBS-01: mixed status bar icon colours in Android capture 14 (light app on a dark system). Still open until there is
+  evidence of its resolution; it needs a physical device. Emulator captures without it are not proof of correct
+  behaviour on devices.
+- OBS-02: closed by the complete iOS promotion above.
+- OBS-04: the New Task sheet captures now wait, bounded and recorded, for the requested status bar icons; that automated
+  capture check passed on `main` (run 47145332327). How quickly the icons settle on a physical device is unverified.
+- OBS-03: the Android empty state is slightly tighter than the web prototype. Accepted for the portfolio delivery on
+  3 December 2026 as a low-priority visual refinement, kept in the backlog; the app is not changed in this phase.
 
 ## Statements that were out of date
 
