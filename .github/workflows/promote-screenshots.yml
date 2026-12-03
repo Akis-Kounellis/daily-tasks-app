@@ -5,6 +5,7 @@ name: Promote screenshots
 # ci/screenshot-gate/promote.sh checks that the run succeeded on main for the stated app commit and that the
 # candidate branch holds a gated commit for exactly that run, then appends a commit (never a force-push).
 # Nothing runs this automatically.
+# Run it from main, for example: gh workflow run promote-screenshots.yml --ref main -f platform=ios -f run_id=<id> -f app_commit=<sha> -f approved=true
 on:
   workflow_dispatch:
     inputs:
