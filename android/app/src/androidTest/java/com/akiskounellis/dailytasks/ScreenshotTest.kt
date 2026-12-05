@@ -2,7 +2,6 @@ package com.akiskounellis.dailytasks
 
 import android.content.Intent
 import android.os.SystemClock
-import android.util.Log
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -67,6 +66,11 @@ class ScreenshotTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
+    /** Capture-only: a line in capture-readiness.txt, which android/ci/ui-tests.sh prints to the job log. */
+    private fun note(line: String) {
+        java.io.File(context.getExternalFilesDir(null), "capture-readiness.txt").appendText(line + "\n")
+    }
+
     /**
      * Capture-only (case study): sets the emulator clock to Thursday 3 December 2026, 09:30, the day of the approved
      * captures, so the demo data's relative dates match them. Best effort: returns the offset needed to restore the
@@ -77,9 +81,10 @@ class ScreenshotTest {
         TestSupport.shell("settings put global auto_time 0")
         TestSupport.shell("su 0 toybox date 120309302026.00")
         Thread.sleep(500)
-        if (LocalDate.now() == LocalDate.of(2026, 12, 3)) realMinusUptime else { restoreClock(realMinusUptime); null }
+        if (LocalDate.now() == LocalDate.of(2026, 12, 3)) realMinusUptime
+        else { note("capture day not set: the clock still reads ${LocalDate.now()}"); restoreClock(realMinusUptime); null }
     } catch (e: Exception) {
-        Log.w("CaptureClearNav", "capture day not set: $e"); null
+        note("capture day not set: $e"); null
     }
 
     private fun restoreClock(realMinusUptime: Long?) {
@@ -122,7 +127,8 @@ class ScreenshotTest {
                 moveBy(Offset(0f, direction * step), 16)
                 moved += step
             }
-            advanceEventTime(1000)
+            // Held still before lifting, so the release has no velocity and nothing flings.
+            advanceEventTime(150)
             up()
         }
         // Moves the content and returns how far it really moved, measured on texts in the middle of the screen.
@@ -132,7 +138,7 @@ class ScreenshotTest {
             }
             drag(dy)
             compose.waitForIdle()
-            Thread.sleep(300)
+            Thread.sleep(150)
             val after = texts().associateBy { it.id }
             return before.firstNotNullOfOrNull { b -> after[b.id]?.let { b.boundsInWindow.top - it.boundsInWindow.top } } ?: dy
         }
@@ -155,7 +161,7 @@ class ScreenshotTest {
                 navClear && snackClear
             }
             if (clear(0f)) {
-                Log.i("CaptureClearNav", "$label: clear (navigation bar from $navTop of $screenHeight, list offset ${listOffset.toInt()})")
+                note("$label: text clear of the navigation bar (from $navTop of $screenHeight px), list offset ${listOffset.toInt()} px, ${LocalDate.now()}")
                 return
             }
             val lowest = -(listOffset - 8 * px)
