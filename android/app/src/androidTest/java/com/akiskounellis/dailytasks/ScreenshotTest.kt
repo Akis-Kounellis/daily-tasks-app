@@ -1,6 +1,8 @@
 package com.akiskounellis.dailytasks
 
 import android.content.Intent
+import android.util.Log
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -12,6 +14,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.akiskounellis.dailytasks.TestSupport.context
@@ -60,6 +64,54 @@ class ScreenshotTest {
         scenario = ActivityScenario.launch(MainActivity::class.java)
     }
 
+    /**
+     * Capture-only (case study): scrolls the Today list until no text is drawn over the system navigation bar, where
+     * the gesture indicator would cross it. Every drag is slow and ends at rest, so nothing flings: the first collapses
+     * the large top app bar, each later one moves the list only as far as the lowest offending text needs. The app,
+     * its data and its layout are unchanged; this only chooses the scroll position of the capture.
+     */
+    private fun scrollTextClearOfNavigationBar(label: String) {
+        var screenHeight = 0
+        var navTop = 0
+        scenario!!.onActivity { activity ->
+            val decor = activity.window.decorView
+            screenHeight = decor.height
+            val nav = ViewCompat.getRootWindowInsets(decor)?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+            navTop = screenHeight - nav
+        }
+        assertTrue("navigation bar inset found for $label", navTop in 1 until screenHeight)
+        val px = compose.density.density
+        val bandTop = navTop - 8 * px
+        val list = compose.onNode(hasScrollToNodeAction())
+        fun drag(distance: Float) = list.performTouchInput {
+            val total = viewConfiguration.touchSlop + distance
+            down(Offset(centerX, height * 0.7f)) // this node's own height
+            var moved = 0f
+            while (moved < total) {
+                val step = minOf(12f, total - moved)
+                moveBy(Offset(0f, -step), 16)
+                moved += step
+            }
+            advanceEventTime(1000)
+            up()
+        }
+        // LargeTopAppBar collapses by 88 dp (152 dp expanded, 64 dp collapsed); a part-collapsed bar would snap back.
+        drag(88 * px + 2)
+        repeat(12) {
+            compose.waitForIdle()
+            Thread.sleep(300)
+            val texts = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
+                .fetchSemanticsNodes().map { it.boundsInWindow }
+            val over = texts.filter { it.top < screenHeight && it.bottom > bandTop }
+            if (over.isEmpty()) {
+                Log.i("CaptureClearNav", "$label: no text below ${bandTop.toInt()} (navigation bar from $navTop, screen $screenHeight)")
+                return
+            }
+            drag(over.maxOf { it.bottom } - bandTop + 2)
+        }
+        throw AssertionError("$label: text still reaches the navigation bar after 12 drags")
+    }
+
     @Test fun welcome() {
         demo(screen = "welcome")
         compose.waitForText("Get started")
@@ -78,6 +130,15 @@ class ScreenshotTest {
         demo(theme = "dark")
         compose.waitForText("Renew car registration")
         screenshot(compose, "android-12-today-dark")
+        // Case study: the same All list scrolled so no text sits under the gesture indicator, light then dark.
+        demo()
+        compose.waitForText("Renew car registration")
+        scrollTextClearOfNavigationBar("android-16-today-clear-nav")
+        screenshot(compose, "android-16-today-clear-nav")
+        demo(theme = "dark")
+        compose.waitForText("Renew car registration")
+        scrollTextClearOfNavigationBar("android-17-today-dark-clear-nav")
+        screenshot(compose, "android-17-today-dark-clear-nav")
     }
 
     @Test fun taskForm() {
@@ -117,6 +178,10 @@ class ScreenshotTest {
         compose.waitForText("Review pull request #482")
         compose.onNodeWithText("Undo").assertIsDisplayed()
         screenshot(compose, "android-33-deleted-undo", 1200)
+        // Case study: the same moment scrolled so no text sits under the gesture indicator (the snackbar stays 10 s).
+        scrollTextClearOfNavigationBar("android-37-deleted-undo-clear-nav")
+        compose.onNodeWithText("Undo").assertIsDisplayed()
+        screenshot(compose, "android-37-deleted-undo-clear-nav", 400)
         demo(screen = "detail", theme = "dark")
         compose.waitForDescription("Edit task")
         screenshot(compose, "android-34-details-dark")
