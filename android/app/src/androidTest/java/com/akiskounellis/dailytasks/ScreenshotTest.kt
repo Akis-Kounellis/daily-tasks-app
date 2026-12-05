@@ -133,14 +133,15 @@ class ScreenshotTest {
         }
         // Moves the content and returns how far it really moved, measured on texts in the middle of the screen.
         fun move(dy: Float): Float {
-            val before = texts().filter {
-                it.boundsInWindow.top > screenHeight * 0.3f && it.boundsInWindow.bottom < screenHeight * 0.6f
-            }
+            // Bounds are read from the live layout, so take the numbers before dragging.
+            val before = texts().map { it.id to it.boundsInWindow }
+                .filter { (_, r) -> r.top > screenHeight * 0.3f && r.bottom < screenHeight * 0.6f }
+                .map { (id, r) -> id to r.top }
             drag(dy)
             compose.waitForIdle()
             Thread.sleep(150)
-            val after = texts().associateBy { it.id }
-            return before.firstNotNullOfOrNull { b -> after[b.id]?.let { b.boundsInWindow.top - it.boundsInWindow.top } } ?: dy
+            val after = texts().associate { it.id to it.boundsInWindow.top }
+            return before.firstNotNullOfOrNull { (id, top) -> after[id]?.let { top - it } } ?: dy
         }
         // LargeTopAppBar collapses by 88 dp (152 dp expanded, 64 dp collapsed).
         val barRange = 88 * px
