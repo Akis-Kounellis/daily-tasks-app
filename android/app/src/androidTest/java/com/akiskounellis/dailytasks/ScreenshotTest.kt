@@ -1,6 +1,7 @@
 package com.akiskounellis.dailytasks
 
 import android.content.Intent
+import android.os.SystemClock
 import android.util.Log
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -26,6 +27,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import java.time.LocalDate
+import kotlin.math.abs
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -65,10 +68,34 @@ class ScreenshotTest {
     }
 
     /**
+     * Capture-only (case study): sets the emulator clock to Thursday 3 December 2026, 09:30, the day of the approved
+     * captures, so the demo data's relative dates match them. Best effort: returns the offset needed to restore the
+     * real clock, or null if the clock couldn't be set (the captures then show the real date).
+     */
+    private fun pinCaptureDay(): Long? = try {
+        val realMinusUptime = System.currentTimeMillis() - SystemClock.elapsedRealtime()
+        TestSupport.shell("settings put global auto_time 0")
+        TestSupport.shell("su 0 toybox date 120309302026.00")
+        Thread.sleep(500)
+        if (LocalDate.now() == LocalDate.of(2026, 12, 3)) realMinusUptime else { restoreClock(realMinusUptime); null }
+    } catch (e: Exception) {
+        Log.w("CaptureClearNav", "capture day not set: $e"); null
+    }
+
+    private fun restoreClock(realMinusUptime: Long?) {
+        if (realMinusUptime == null) return
+        val now = java.text.SimpleDateFormat("MMddHHmmyyyy.ss", java.util.Locale.US)
+            .format(java.util.Date(realMinusUptime + SystemClock.elapsedRealtime()))
+        TestSupport.shell("su 0 toybox date $now")
+        TestSupport.shell("settings put global auto_time 1")
+    }
+
+    /**
      * Capture-only (case study): scrolls the Today list until no text is drawn over the system navigation bar, where
-     * the gesture indicator would cross it. Every drag is slow and ends at rest, so nothing flings: the first collapses
-     * the large top app bar, each later one moves the list only as far as the lowest offending text needs. The app,
-     * its data and its layout are unchanged; this only chooses the scroll position of the capture.
+     * the gesture indicator would cross it, and none is half-covered by a snackbar. Every drag is slow and ends at
+     * rest, so nothing flings. The first drag collapses the large top app bar (a part-collapsed bar would snap back);
+     * after that each step moves the list by the smallest distance, up or down, that leaves the visible text clear,
+     * then measures again. The app, its data and its layout are unchanged; this only chooses the scroll position.
      */
     private fun scrollTextClearOfNavigationBar(label: String) {
         var screenHeight = 0
@@ -81,35 +108,63 @@ class ScreenshotTest {
         }
         assertTrue("navigation bar inset found for $label", navTop in 1 until screenHeight)
         val px = compose.density.density
-        val bandTop = navTop - 8 * px
         val list = compose.onNode(hasScrollToNodeAction())
-        fun drag(distance: Float) = list.performTouchInput {
-            val total = viewConfiguration.touchSlop + distance
-            down(Offset(centerX, height * 0.7f)) // this node's own height
+        fun texts() = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
+            .fetchSemanticsNodes()
+        // dy > 0 moves the content up.
+        fun drag(dy: Float) = list.performTouchInput {
+            val direction = if (dy > 0) -1f else 1f
+            val total = viewConfiguration.touchSlop + abs(dy)
+            down(Offset(centerX, height * 0.55f))
             var moved = 0f
             while (moved < total) {
                 val step = minOf(12f, total - moved)
-                moveBy(Offset(0f, -step), 16)
+                moveBy(Offset(0f, direction * step), 16)
                 moved += step
             }
             advanceEventTime(1000)
             up()
         }
-        // LargeTopAppBar collapses by 88 dp (152 dp expanded, 64 dp collapsed); a part-collapsed bar would snap back.
-        drag(88 * px + 2)
-        repeat(12) {
+        // Moves the content and returns how far it really moved, measured on texts in the middle of the screen.
+        fun move(dy: Float): Float {
+            val before = texts().filter {
+                it.boundsInWindow.top > screenHeight * 0.3f && it.boundsInWindow.bottom < screenHeight * 0.6f
+            }
+            drag(dy)
             compose.waitForIdle()
             Thread.sleep(300)
-            val texts = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), useUnmergedTree = true)
-                .fetchSemanticsNodes().map { it.boundsInWindow }
-            val over = texts.filter { it.top < screenHeight && it.bottom > bandTop }
-            if (over.isEmpty()) {
-                Log.i("CaptureClearNav", "$label: no text below ${bandTop.toInt()} (navigation bar from $navTop, screen $screenHeight)")
+            val after = texts().associateBy { it.id }
+            return before.firstNotNullOfOrNull { b -> after[b.id]?.let { b.boundsInWindow.top - it.boundsInWindow.top } } ?: dy
+        }
+        // LargeTopAppBar collapses by 88 dp (152 dp expanded, 64 dp collapsed).
+        val barRange = 88 * px
+        var listOffset = move(barRange + 4 * px) - barRange
+        repeat(16) {
+            val nodes = texts()
+            val snack = nodes.filter { n -> n.config[SemanticsProperties.Text].any { it.text == "Task deleted" || it.text == "Undo" } }
+                .map { it.boundsInWindow }
+            val snackTop = snack.minOfOrNull { it.top }?.minus(14 * px)
+            val snackBottom = snack.maxOfOrNull { it.bottom }?.plus(14 * px)
+            val rects = nodes.map { it.boundsInWindow }.filter { r -> snack.none { it == r } }
+            fun clear(d: Float) = rects.all { r ->
+                val top = r.top - d
+                val bottom = r.bottom - d
+                val navClear = top >= screenHeight || bottom <= navTop
+                val snackClear = snackTop == null || snackBottom == null ||
+                    bottom <= snackTop || top >= snackBottom || (top >= snackTop && bottom <= snackBottom)
+                navClear && snackClear
+            }
+            if (clear(0f)) {
+                Log.i("CaptureClearNav", "$label: clear (navigation bar from $navTop of $screenHeight, list offset ${listOffset.toInt()})")
                 return
             }
-            drag(over.maxOf { it.bottom } - bandTop + 2)
+            val lowest = -(listOffset - 8 * px)
+            val d = (0..1500).asSequence().flatMap { sequenceOf(it.toFloat(), -it.toFloat()) }
+                .firstOrNull { it >= lowest && it != 0f && clear(it) }
+                ?: throw AssertionError("$label: no scroll position leaves the text clear")
+            listOffset += move(d)
         }
-        throw AssertionError("$label: text still reaches the navigation bar after 12 drags")
+        throw AssertionError("$label: text still reaches the navigation bar after 16 steps")
     }
 
     @Test fun welcome() {
@@ -131,14 +186,19 @@ class ScreenshotTest {
         compose.waitForText("Renew car registration")
         screenshot(compose, "android-12-today-dark")
         // Case study: the same All list scrolled so no text sits under the gesture indicator, light then dark.
-        demo()
-        compose.waitForText("Renew car registration")
-        scrollTextClearOfNavigationBar("android-16-today-clear-nav")
-        screenshot(compose, "android-16-today-clear-nav")
-        demo(theme = "dark")
-        compose.waitForText("Renew car registration")
-        scrollTextClearOfNavigationBar("android-17-today-dark-clear-nav")
-        screenshot(compose, "android-17-today-dark-clear-nav")
+        val clock = pinCaptureDay()
+        try {
+            demo()
+            compose.waitForText("Renew car registration")
+            scrollTextClearOfNavigationBar("android-16-today-clear-nav")
+            screenshot(compose, "android-16-today-clear-nav")
+            demo(theme = "dark")
+            compose.waitForText("Renew car registration")
+            scrollTextClearOfNavigationBar("android-17-today-dark-clear-nav")
+            screenshot(compose, "android-17-today-dark-clear-nav")
+        } finally {
+            restoreClock(clock)
+        }
     }
 
     @Test fun taskForm() {
@@ -162,6 +222,12 @@ class ScreenshotTest {
     }
 
     @Test fun detailsEditAndDelete() {
+        // Case study: android-37 below uses the same capture day as android-16 and -17.
+        val clock = pinCaptureDay()
+        try { detailsEditAndDeleteFlow() } finally { restoreClock(clock) }
+    }
+
+    private fun detailsEditAndDeleteFlow() {
         demo(screen = "detail")
         compose.waitForDescription("Edit task")
         screenshot(compose, "android-30-details")
